@@ -165,11 +165,39 @@
   .is-phone .hero .diagram,
   .is-phone .hero-actions .cta-primary,
   .is-phone header.hero ~ *{ display: none; }
-  .is-phone .hero{ padding: 8px 0 40px; }
+  .is-phone nav.wrap{
+    justify-content: center;
+    padding-top: 32px;
+    padding-bottom: 20px;
+  }
+  .is-phone .hero{
+    padding: 8px 24px 48px;
+    text-align: center;
+    justify-items: center;
+  }
+  .is-phone .hero > div{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+  }
   .is-phone .hero .sub{
-    margin: 0 0 18px;
-    font-size: 15px;
+    margin: 0 auto 24px;
+    font-size: 15.5px;
+    max-width: 34ch;
+    text-align: center;
     word-break: keep-all;
+  }
+  .is-phone .hero-actions{
+    margin-top: 0;
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+  }
+  .is-phone .mobile-share-group{
+    margin: 0 auto;
   }
   .is-phone .mobile-share-group + .hero-note{
     margin-top: 4px;

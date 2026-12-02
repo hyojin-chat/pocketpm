@@ -127,9 +127,9 @@
     font-weight: 700;
     font-size: 15px;
     padding: 13px 18px;
-    border: 0;
+    border: 1px solid var(--line);
     border-radius: 3px;
-    background: var(--clay);
+    background: #fff;
     color: var(--ink);
     cursor: pointer;
     text-align: center;
@@ -139,13 +139,13 @@
     justify-content: center;
     transition: background 0.15s ease;
   }
-  .mobile-share-btn:hover{ background: #F2906E; }
-  .mobile-share-btn.secondary{
-    background: #fff;
+  .mobile-share-btn:hover{ background: var(--paper-deep); }
+  .mobile-share-btn.primary-orange{
+    background: var(--clay);
     color: var(--ink);
-    border: 1px solid var(--line);
+    border: 0;
   }
-  .mobile-share-btn.secondary:hover{ background: var(--paper-deep); }
+  .mobile-share-btn.primary-orange:hover{ background: #F2906E; }
   .mobile-status-badge{
     display: none;
     margin-top: 4px;
@@ -342,8 +342,8 @@
     <p class="sub" data-en="Pocket PM is a Chrome extension that pulls the current chat thread and directly connects key context to another AI." data-ja="Pocket PM は、現在のチャット画面の会話を読み込み、別の AI に主要な文脈をすぐつなげる Chrome 拡張機能です。" data-es="Pocket PM es una extensión de Chrome que descarga la conversación del chat actual y conecta el contexto clave a otra IA.">Pocket PM은 현재 대화창의 대화를 내려받아, 다른 AI에 주요 맥락을 바로 연결하는 크롬 확장 프로그램입니다.</p>
     <div class="hero-actions">
       <div class="mobile-share-group" id="mobile-share-group">
-        <button type="button" class="mobile-share-btn" id="mobile-share-kakao" data-en="Send myself the link" data-ja="自分にリンクを送る" data-es="Enviarme el enlace">나에게 카톡 보내놓기</button>
-        <button type="button" class="mobile-share-btn secondary" id="mobile-share-email" data-en="Email it to myself" data-ja="自分にメールで送る" data-es="Enviármelo por correo">나에게 이메일 보내놓기</button>
+        <button type="button" class="mobile-share-btn primary-orange" id="mobile-share-email" data-en="Email it to myself" data-ja="自分にメールで送る" data-es="Enviármelo por correo">나에게 이메일 보내놓기</button>
+        <button type="button" class="mobile-share-btn" id="mobile-share-kakao" data-en="Copy link" data-ja="リンクをコピー" data-es="Copiar enlace">나에게 카톡 보내놓기</button>
         <div class="mobile-status-badge" id="mobile-copy-badge" role="status" aria-live="polite" data-en="✓ Link copied! Paste it into your chat or notes." data-ja="✓ リンクをコピーしました！トークやメモに貼り付けてください。" data-es="✓ ¡Enlace copiado! Pégalo en tu chat o notas.">✓ 링크 복사 완료! 카카오톡에서 바로 붙여넣으세요</div>
       </div>
       <a class="cta-primary" href="https://chromewebstore.google.com/detail/mhknenefecbpbbkjcmnpojmobiglbehi?utm_source=item-share-cb" data-goatcounter-click="install-hero" data-en="Install from the Chrome Web Store" data-ja="Chrome ウェブストアからインストール" data-es="Instalar desde Chrome Web Store">Chrome 웹스토어에서 설치</a>
@@ -640,42 +640,14 @@
       if (onDone) onDone();
     }
 
-    function launchKakaoApp() {
-      var scheme = "kakaotalk://";
-      try {
-        window.location.href = scheme;
-      } catch (e) {
-        try {
-          var a = document.createElement("a");
-          a.href = scheme;
-          a.click();
-        } catch (e2) {}
-      }
-    }
-
     kakaoBtn.addEventListener("click", function () {
       var lang = document.documentElement.lang || "ko";
       var say = words[lang] || words.en;
       var eventName = lang === "ko" ? "mobile-share-kakao/" + label : "mobile-share/" + label;
-      count(eventName, "폰에서 나에게 카톡 보내기");
-
-      var canUseShareSheet =
-        typeof navigator.share === "function" &&
-        !/KAKAOTALK|Instagram|FBAN|FBAV|Line|NAVER/i.test(ua);
-
-      if (canUseShareSheet) {
-        navigator.share({ title: "Pocket PM", text: say.text, url: SHARE_URL }).catch(function () {
-          copyTextFallback(SHARE_URL, function () {
-            showCopiedBadge(say);
-            launchKakaoApp();
-          });
-        });
-        return;
-      }
+      count(eventName, "링크 복사");
 
       copyTextFallback(SHARE_URL, function () {
         showCopiedBadge(say);
-        launchKakaoApp();
       });
     });
 

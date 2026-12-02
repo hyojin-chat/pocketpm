@@ -110,51 +110,72 @@
     display:inline-block;
   }
   .cta-primary:hover{ background:#F2906E; }
-  /* Phone-only heads-up: installing works, but using it needs a desktop. */
-  .mobile-tip{
-    display:none;
-    margin-top: 28px;
-    padding: 16px 18px;
-    max-width: 46ch;
-    background: #fff;
-    border: 1px solid var(--line);
-    border-left: 3px solid var(--clay);
-    border-radius: 3px;
-    font-size: 14.5px;
-    color: var(--ink-soft);
+  /* Phone-only flow: clean demo + two send-to-self actions without install clutter. */
+  .mobile-share-group{
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    max-width: 360px;
   }
-  .mobile-tip.on{ display:block; }
-  .is-phone .nav-cta{ display: none; }
-  .mobile-tip strong{ display:block; margin-bottom: 8px; font-size: 15.5px; color: var(--ink); }
-  .mobile-tip p{ margin: 4px 0; }
-  .mobile-tip .tip-pc{ color: var(--ink); font-weight: 600; }
-  .mobile-tip button{
-    margin-top: 12px;
+  .is-phone .mobile-share-group{
+    display: flex;
+  }
+  .mobile-share-btn{
+    width: 100%;
     font: inherit;
     font-weight: 700;
-    padding: 10px 16px;
+    font-size: 15px;
+    padding: 13px 18px;
     border: 0;
     border-radius: 3px;
     background: var(--clay);
     color: var(--ink);
     cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s ease;
   }
-  .mobile-tip button:hover{ background: #F2906E; }
-  .is-phone .cta-primary{
-    background: transparent;
-    border: 1px solid var(--ink);
-    padding: 12px 23px;
+  .mobile-share-btn:hover{ background: #F2906E; }
+  .mobile-share-btn.secondary{
+    background: #fff;
+    color: var(--ink);
+    border: 1px solid var(--line);
   }
-  .is-phone .cta-primary:hover{ background: var(--ink); color: var(--paper); }
-  /* On a phone, show only the logo, one line about the product, the notice and
-     the install button, so the notice is not lost among the rest of the page. */
+  .mobile-share-btn.secondary:hover{ background: var(--paper-deep); }
+  .mobile-status-badge{
+    display: none;
+    margin-top: 4px;
+    padding: 8px 12px;
+    border-radius: 3px;
+    background: #E7F5EC;
+    border: 1px solid #B7E0C4;
+    color: #166534;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+  }
+  .mobile-status-badge.on{ display: block; }
+  .is-phone .nav-cta,
   .is-phone .hero h1,
   .is-phone .hero .diagram,
+  .is-phone .hero-actions .cta-primary,
   .is-phone header.hero ~ *{ display: none; }
   .is-phone .hero{ padding: 8px 0 40px; }
-  .is-phone .hero .sub{ margin: 0 0 18px; font-size: 15px; }
-  .is-phone .mobile-tip{ margin-top: 0; }
-  .is-phone .hero-actions{ margin-top: 22px; }
+  .is-phone .hero .sub{
+    margin: 0 0 18px;
+    font-size: 15px;
+    word-break: keep-all;
+  }
+  .is-phone .mobile-share-group + .hero-note{
+    margin-top: 4px;
+    text-align: center;
+    width: 100%;
+    max-width: 360px;
+  }
   .hero-note{
     font-size: 14px;
     color: var(--ink-soft);
@@ -318,15 +339,13 @@
 <header class="hero wrap">
   <div>
     <h1 data-en="Do you explain your ChatGPT conversation all over again in Claude?" data-ja="ChatGPT で話した内容を、Claude でも一から説明していませんか？" data-es="¿Vuelves a explicar en Claude lo que ya hablaste en ChatGPT?">ChatGPT에서 나눈 대화, Claude에서도 처음부터 다시 설명하시나요?</h1>
-    <p class="sub" data-en="Pocket PM is a Chrome extension that turns the conversation so far into a single handoff document, so your context survives the move to another AI." data-ja="Pocket PM は、これまでの会話を 1 枚の引き継ぎ書にまとめ、別の AI に移っても文脈が途切れないようにする Chrome 拡張機能です。" data-es="Pocket PM es una extensión de Chrome que resume la conversación en un solo documento de traspaso, para que el contexto no se pierda al cambiar de IA.">Pocket PM은 지금까지의 대화를 인계서 한 장으로 정리해, 다른 AI로 넘어가도 맥락이 끊기지 않게 해주는 크롬 확장 프로그램입니다.</p>
-    <div class="mobile-tip" id="mobile-tip">
-      <strong data-en="Installing from your phone works, but it turns into a quest." data-ja="スマホからのインストールもできますが、ちょっとした冒険になります。" data-es="Instalar desde el móvil se puede, pero se convierte en una aventura.">폰에서 설치, 되긴 되는데 모험이 됩니다.</strong>
-      <p data-en="Phone route: sign in → verify → “Add to desktop” → “Added to desktop” → you still need a PC to actually use it." data-ja="スマホコース: ログイン → 認証 →「デスクトップに追加」→「デスクトップに追加しました」→ 結局、使うには PC が必要" data-es="Ruta móvil: iniciar sesión → verificar → «Añadir al escritorio» → «Añadido al escritorio» → y para usarlo igual necesitas un PC.">폰 코스: 로그인 → 인증 → ‘바탕화면에 추가’ → ‘데스크탑에 추가됨’ → 그래도 쓰려면 PC가 필요</p>
-      <p class="tip-pc" data-en="PC route: install → puzzle icon → pin Pocket PM. Done." data-ja="PC コース: インストール → パズルのアイコン → Pocket PM をピン留め。以上。" data-es="Ruta PC: instalar → icono del puzle → fijar Pocket PM. Listo.">PC 코스: 설치 → 퍼즐 아이콘 → Pocket PM 핀 고정. 끝.</p>
-      <p data-en="So do it once you are at your computer. Send yourself the link now." data-ja="なので、パソコンの前で一度に済ませるのがおすすめ。リンクは今、自分に送っておきましょう。" data-es="Así que hazlo cuando estés frente al ordenador. Envíate el enlace ahora.">그러니 PC 앞에 앉았을 때 한 번에 하세요. 링크는 지금 나에게 보내두면 됩니다.</p>
-      <button type="button" id="mobile-share" data-en="Send myself the link" data-ja="自分にリンクを送る" data-es="Enviarme el enlace">나에게 링크 보내기</button>
-    </div>
+    <p class="sub" data-en="Pocket PM is a Chrome extension that pulls the current chat thread and directly connects key context to another AI." data-ja="Pocket PM は、現在のチャット画面の会話を読み込み、別の AI に主要な文脈をすぐつなげる Chrome 拡張機能です。" data-es="Pocket PM es una extensión de Chrome que descarga la conversación del chat actual y conecta el contexto clave a otra IA.">Pocket PM은 현재 대화창의 대화를 내려받아, 다른 AI에 주요 맥락을 바로 연결하는 크롬 확장 프로그램입니다.</p>
     <div class="hero-actions">
+      <div class="mobile-share-group" id="mobile-share-group">
+        <button type="button" class="mobile-share-btn" id="mobile-share-kakao" data-en="Send myself the link" data-ja="自分にリンクを送る" data-es="Enviarme el enlace">나에게 카톡 보내놓기</button>
+        <button type="button" class="mobile-share-btn secondary" id="mobile-share-email" data-en="Email it to myself" data-ja="自分にメールで送る" data-es="Enviármelo por correo">나에게 이메일 보내놓기</button>
+        <div class="mobile-status-badge" id="mobile-copy-badge" role="status" aria-live="polite" data-en="✓ Link copied! Paste it into your chat or notes." data-ja="✓ リンクをコピーしました！トークやメモに貼り付けてください。" data-es="✓ ¡Enlace copiado! Pégalo en tu chat o notas.">✓ 링크 복사 완료! 카카오톡에서 바로 붙여넣으세요</div>
+      </div>
       <a class="cta-primary" href="https://chromewebstore.google.com/detail/mhknenefecbpbbkjcmnpojmobiglbehi?utm_source=item-share-cb" data-goatcounter-click="install-hero" data-en="Install from the Chrome Web Store" data-ja="Chrome ウェブストアからインストール" data-es="Instalar desde Chrome Web Store">Chrome 웹스토어에서 설치</a>
       <span class="hero-note" data-en="No API key · No Pocket PM server · Free" data-ja="API キー不要 · Pocket PM のサーバーなし · 無料" data-es="Sin clave de API · Sin servidor de Pocket PM · Gratis">API 키 없음 · Pocket PM 서버 없음 · 무료</span>
     </div>
@@ -551,50 +570,125 @@
     }
 
     if (!phone) return;
-    var tip = document.getElementById("mobile-tip");
-    var button = document.getElementById("mobile-share");
-    if (!tip || !button) return;
-    tip.classList.add("on");
+    var kakaoBtn = document.getElementById("mobile-share-kakao");
+    var emailBtn = document.getElementById("mobile-share-email");
+    var badge = document.getElementById("mobile-copy-badge");
+    if (!kakaoBtn || !emailBtn) return;
+
+    document.documentElement.classList.add("is-phone");
     window.addEventListener("load", function () {
       count("mobile-notice-seen/" + label, "폰 안내 노출");
     });
 
     var words = {
-      ko: { text: "PC 크롬에서 열어서 설치하세요", copied: "링크를 복사했어요", install: "그래도 폰에서 크롬에 추가해놓기" },
-      en: { text: "Open this on desktop Chrome to install it", copied: "Link copied", install: "Add to Chrome on my phone anyway" },
-      ja: { text: "パソコンの Chrome で開いてインストールしてください", copied: "リンクをコピーしました", install: "それでもスマホで Chrome に追加しておく" },
-      es: { text: "Ábrelo en Chrome de escritorio para instalarlo", copied: "Enlace copiado", install: "Añadir a Chrome en el móvil igualmente" }
+      ko: {
+        text: "PC 크롬에서 열어서 설치하세요",
+        copiedBadge: "✓ 링크 복사 완료! 카카오톡에서 바로 붙여넣으세요",
+        emailSubject: "Pocket PM — PC 크롬 설치 링크",
+        emailBodyPrefix: "PC 크롬에서 아래 링크를 열어 Pocket PM을 설치하세요:\n"
+      },
+      en: {
+        text: "Open this on desktop Chrome to install it",
+        copiedBadge: "✓ Link copied! Paste it into your chat or notes.",
+        emailSubject: "Pocket PM — Desktop Chrome install link",
+        emailBodyPrefix: "Open this link on desktop Chrome to install Pocket PM:\n"
+      },
+      ja: {
+        text: "パソコンの Chrome で開いてインストールしてください",
+        copiedBadge: "✓ リンクをコピーしました！トークやメモに貼り付けてください。",
+        emailSubject: "Pocket PM — PC Chrome インストール用リンク",
+        emailBodyPrefix: "PC の Chrome で以下のリンクを開いて Pocket PM をインストールしてください:\n"
+      },
+      es: {
+        text: "Ábrelo en Chrome de escritorio para instalarlo",
+        copiedBadge: "✓ ¡Enlace copiado! Pégalo en tu chat o notas.",
+        emailSubject: "Pocket PM — Enlace para instalar en Chrome de escritorio",
+        emailBodyPrefix: "Abre este enlace en Chrome de escritorio para instalar Pocket PM:\n"
+      }
     };
 
-    // On a phone the top button is hidden, and the one below the box reads
-    // as the choice: read the box, then add it to Chrome anyway.
-    document.documentElement.classList.add("is-phone");
-    var labels = words[document.documentElement.lang] || words.en;
-    document.querySelectorAll(".cta-primary").forEach(function (el) {
-      el.textContent = labels.install;
-    });
+    function showCopiedBadge(say) {
+      if (!badge) return;
+      badge.textContent = say.copiedBadge;
+      badge.classList.add("on");
+    }
 
-    button.addEventListener("click", function () {
-      var lang = document.documentElement.lang;
+    function copyTextFallback(text, onDone) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          if (onDone) onDone();
+        }, function () {
+          legacyCopy(text, onDone);
+        });
+      } else {
+        legacyCopy(text, onDone);
+      }
+    }
+
+    function legacyCopy(text, onDone) {
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      } catch (e) {}
+      if (onDone) onDone();
+    }
+
+    function launchKakaoApp() {
+      var scheme = "kakaotalk://";
+      try {
+        window.location.href = scheme;
+      } catch (e) {
+        try {
+          var a = document.createElement("a");
+          a.href = scheme;
+          a.click();
+        } catch (e2) {}
+      }
+    }
+
+    kakaoBtn.addEventListener("click", function () {
+      var lang = document.documentElement.lang || "ko";
       var say = words[lang] || words.en;
-      count("mobile-share/" + label, "폰에서 나에게 보내기");
+      var eventName = lang === "ko" ? "mobile-share-kakao/" + label : "mobile-share/" + label;
+      count(eventName, "폰에서 나에게 카톡 보내기");
 
-      if (navigator.share) {
-        navigator.share({ title: "Pocket PM", text: say.text, url: SHARE_URL }).catch(function () {});
+      var canUseShareSheet =
+        typeof navigator.share === "function" &&
+        !/KAKAOTALK|Instagram|FBAN|FBAV|Line|NAVER/i.test(ua);
+
+      if (canUseShareSheet) {
+        navigator.share({ title: "Pocket PM", text: say.text, url: SHARE_URL }).catch(function () {
+          copyTextFallback(SHARE_URL, function () {
+            showCopiedBadge(say);
+            launchKakaoApp();
+          });
+        });
         return;
       }
 
-      var buttonText = button.textContent;
-      function copied() {
-        button.textContent = say.copied;
-        setTimeout(function () { button.textContent = buttonText; }, 2500);
-      }
-      function manual() { window.prompt("", SHARE_URL); }
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(SHARE_URL).then(copied, manual);
-      } else {
-        manual();
-      }
+      copyTextFallback(SHARE_URL, function () {
+        showCopiedBadge(say);
+        launchKakaoApp();
+      });
+    });
+
+    emailBtn.addEventListener("click", function () {
+      var lang = document.documentElement.lang || "ko";
+      var say = words[lang] || words.en;
+      count("mobile-share-email/" + label, "폰에서 나에게 이메일 보내기");
+      var mailto =
+        "mailto:?subject=" +
+        encodeURIComponent(say.emailSubject) +
+        "&body=" +
+        encodeURIComponent(say.emailBodyPrefix + SHARE_URL);
+      window.location.href = mailto;
     });
   })();
 </script>

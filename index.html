@@ -110,6 +110,7 @@
     display:inline-block;
   }
   .cta-primary:hover{ background:#F2906E; }
+
   /* Phone-only flow: clean demo + two send-to-self actions without install clutter. */
   .mobile-share-group{
     display: none;
@@ -237,7 +238,17 @@
   .step h3{ font-size: 19px; margin-bottom: 8px; font-weight: 700; }
   .step p{ color: var(--ink-soft); font-size: 15.5px; margin:0; }
   .step-extra{ margin-top: 44px; max-width: 62ch; }
+
+  /* Side-by-side Demo & Shots */
   .demo{ padding: 0 0 72px; }
+  .demo-row{
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 36px;
+    align-items: center;
+  }
+  .demo-copy h2{ font-size: 25px; margin-bottom: 12px; }
+  .demo-copy p{ color: var(--ink-soft); margin: 0; }
   .demo .shot{ margin: 0; }
   .shot{ margin: 40px 0 0; background: #FFFFFF; padding: 10px; border-radius: 16px; border: 1px solid var(--line); }
   .shot img{ width: 100%; height: auto; display: block; border-radius: 10px; }
@@ -278,33 +289,6 @@
     border-radius: 50%;
   }
 
-  /* Proof */
-  .proof{
-    padding: 72px 0;
-    border-top: 1px solid var(--line);
-    display:grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 48px;
-    align-items: start;
-  }
-  .proof h2{ font-size: 25px; }
-  .proof-figure{
-    font-family:'Fraunces', serif;
-    font-size: 46px;
-    color: var(--clay);
-  }
-  .proof-figure span{ color: var(--ink-soft); font-size: 20px; font-family:'Source Sans 3', sans-serif; }
-  .proof p{ color: var(--ink-soft); margin-top: 14px; max-width: 48ch; }
-
-  /* Final CTA */
-  .final{
-    padding: 76px 0 88px;
-    border-top: 1px solid var(--line);
-    text-align:left;
-  }
-  .final h2{ font-size: 30px; max-width: 20ch; }
-  .final .hero-actions{ margin-top: 28px; }
-
   footer{
     border-top: 1px solid var(--line);
     padding: 28px 0 40px;
@@ -317,8 +301,8 @@
   }
 
   @media (max-width: 760px){
-    .hero{ grid-template-columns: 1fr; padding-top: 24px; }
-    .problem-inner, .privacy-inner, .proof{ grid-template-columns: 1fr; }
+    .hero, .demo-row{ grid-template-columns: 1fr; padding-top: 24px; }
+    .problem-inner, .privacy-inner{ grid-template-columns: 1fr; }
     .step-list{ grid-template-columns: 1fr; }
     .diagram{ order: -1; max-width: 320px; margin: 0 auto; }
   }
@@ -343,8 +327,8 @@
     <div class="hero-actions">
       <div class="mobile-share-group" id="mobile-share-group">
         <button type="button" class="mobile-share-btn primary-orange" id="mobile-share-email" data-en="Email it to myself" data-ja="自分にメールで送る" data-es="Enviármelo por correo">나에게 이메일 보내놓기</button>
-        <button type="button" class="mobile-share-btn" id="mobile-share-kakao" data-en="Copy link" data-ja="リンクをコピー" data-es="Copiar enlace">나에게 카톡 보내놓기</button>
-        <div class="mobile-status-badge" id="mobile-copy-badge" role="status" aria-live="polite" data-en="✓ Link copied! Paste it into your chat or notes." data-ja="✓ リンクをコピーしました！トークやメモに貼り付けてください。" data-es="✓ ¡Enlace copiado! Pégalo en tu chat o notas.">✓ 링크 복사 완료! 카카오톡에서 바로 붙여넣으세요</div>
+        <button type="button" class="mobile-share-btn" id="mobile-share-kakao" data-en="Copy link for PC only" data-ja="PC 用のリンクのみコピー" data-es="Solo copiar enlace para PC">PC에서 볼 주소 복사만 하기</button>
+        <div class="mobile-status-badge" id="mobile-copy-badge" role="status" aria-live="polite" data-en="✓ Link copied! Paste it into KakaoTalk or notes for now." data-ja="✓ リンクをコピーしました！まずはカカオトークなどに貼り付けてください。" data-es="✓ ¡Enlace copiado! Pégalo por ahora en KakaoTalk o notas.">✓ 주소 복사 완료! 일단 카톡 등에 붙여넣으세요</div>
       </div>
       <a class="cta-primary" href="https://chromewebstore.google.com/detail/mhknenefecbpbbkjcmnpojmobiglbehi?utm_source=item-share-cb" data-goatcounter-click="install-hero" data-en="Install from the Chrome Web Store" data-ja="Chrome ウェブストアからインストール" data-es="Instalar desde Chrome Web Store">Chrome 웹스토어에서 설치</a>
       <span class="hero-note" data-en="No API key · No Pocket PM server · Free" data-ja="API キー不要 · Pocket PM のサーバーなし · 無料" data-es="Sin clave de API · Sin servidor de Pocket PM · Gratis">API 키 없음 · Pocket PM 서버 없음 · 무료</span>
@@ -377,9 +361,15 @@
 </header>
 
 <section class="demo wrap">
-  <figure class="shot">
-    <img src="assets/triangle_diagram_ko.gif" data-en-src="assets/triangle_diagram_en.gif" width="960" height="600" loading="lazy" alt="Pocket PM 미리보기: 대화잇기로 인계서를 받고, 3 AI 의견 종합 결과를 보는 화면이 번갈아 나옵니다" data-en-alt="Pocket PM preview: the handoff received through Continue chat, then the Ask 3 AIs result, alternating" data-ja-alt="Pocket PM のプレビュー：会話の引き継ぎで受け取った引き継ぎ書と、3 AI 意見まとめの結果が交互に表示されます" data-es-alt="Vista previa de Pocket PM: el traspaso recibido con Continuar conversación y el resultado de Opinión de 3 IA, en alternancia">
-  </figure>
+  <div class="demo-row">
+    <div class="demo-copy">
+      <h2 data-en="Continue chat &amp; 3 AI synthesis at a glance" data-ja="会話の引き継ぎと 3 AI 意見まとめを一目で" data-es="Continuar chat y síntesis de 3 IA de un vistazo">대화잇기와 3 AI 의견 종합을 한눈에</h2>
+      <p data-en="Switch between sequential handoffs across AIs and parallel multi-AI synthesis from a single prompt." data-ja="AI 間の順次引き継ぎと、1 つの質問から 3 つの AI の意見を並べて比べる流れを切り替えながら確認できます。" data-es="Alterna entre el traspaso secuencial entre IA y la síntesis paralela de tres IA desde una misma pregunta.">AI 간 순차 대화잇기와 한 번의 질문으로 세 AI의 의견을 종합하는 흐름을 나란히 보여줍니다.</p>
+    </div>
+    <figure class="shot">
+      <img src="assets/triangle_diagram_ko.gif" data-en-src="assets/triangle_diagram_en.gif" width="960" height="600" loading="lazy" alt="Pocket PM 미리보기: 대화잇기로 인계서를 받고, 3 AI 의견 종합 결과를 보는 화면이 번갈아 나옵니다" data-en-alt="Pocket PM preview: the handoff received through Continue chat, then the Ask 3 AIs result, alternating" data-ja-alt="Pocket PM のプレビュー：会話の引き継ぎで受け取った引き継ぎ書と、3 AI 意見まとめの結果が交互に表示されます" data-es-alt="Vista previa de Pocket PM: el traspaso recibido con Continuar conversación y el resultado de Opinión de 3 IA, en alternancia">
+    </figure>
+  </div>
 </section>
 
 <section class="problem wrap">
@@ -447,9 +437,6 @@
 </footer>
 
 <script>
-  // Korean is the written copy; en / ja / es ride along in data-* attributes
-  // and swap in for everyone else. ?lang=xx overrides the guess, and any
-  // language we have not translated reads the English.
   (function () {
     var titles = {
       en: "Pocket PM — carry a conversation from one AI to the next",
@@ -469,7 +456,6 @@
           ? base
           : "en";
     if (lang === "ko") return;
-    // Not Korean: swap the Korean banners for the English ones.
     document.querySelectorAll("[data-en-src]").forEach(function (el) {
       el.src = el.dataset.enSrc;
     });
@@ -477,8 +463,6 @@
     document.title = titles[lang];
     document.querySelectorAll("[data-" + lang + "]").forEach(function (el) {
       var value = el.dataset[lang];
-      // textContent keeps SVG and plain nodes safe; only our own markup
-      // (a <br> or the mail link) goes through innerHTML.
       if (value.indexOf("<") >= 0) el.innerHTML = value;
       else el.textContent = value;
     });
@@ -489,11 +473,6 @@
 </script>
 
 <script>
-  // Remember which channel this visit came from, in one tidy spelling
-  // (lowercase, a-z 0-9 - _), so GoatCounter lists every channel the same way.
-  // The welcome page, shown once after install, reads it back and counts the
-  // install against it. The install buttons carry the channel on to the Web
-  // Store, whose dashboard otherwise files every visitor under item-share-cb.
   (function () {
     window.ppmClean = function (value) {
       return String(value || "")
@@ -519,7 +498,6 @@
         var base = link.getAttribute("data-goatcounter-click");
         if (base) link.setAttribute("data-goatcounter-click", base + "/" + label);
       });
-    // One landing-visit event per load, for every channel: visit/<channel>/<campaign>.
     window.addEventListener("load", function () {
       if (window.goatcounter && window.goatcounter.count) {
         window.goatcounter.count({
@@ -533,8 +511,6 @@
 </script>
 
 <script>
-  // Phones can install the extension but not use it, so on a phone we say so
-  // and offer to send the link to wherever the person reads on a computer.
   (function () {
     var params = new URLSearchParams(location.search);
     var fromUrl = window.ppmClean(params.get("utm_source"));
@@ -543,8 +519,6 @@
       try { label = window.ppmClean(localStorage.getItem("pocketpm_source")); } catch (error) {}
     }
     label = label || "direct";
-    // The link a phone sends itself keeps the channel it came from (you
-    // stays you-share, insta-bio stays insta-bio-share) and the campaign.
     var origin = label.replace(/-share$/, "");
     var campaign = window.ppmClean(params.get("utm_campaign")) || "phoneshare";
     var SHARE_URL =
@@ -553,7 +527,7 @@
     var phone =
       /Android|iPhone|iPad|iPod/i.test(ua) ||
       (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
-    if (params.get("mobile") === "1") phone = true; // for testing on a computer
+    if (params.get("mobile") === "1") phone = true;
 
     function count(path, title) {
       if (window.goatcounter && window.goatcounter.count) {
@@ -561,8 +535,6 @@
       }
     }
 
-    // Arrivals through a link that someone sent themselves from a phone:
-    // share-opened/<pc|phone>/<channel>. "pc" is the one we hoped for.
     if (/-share$/.test(fromUrl)) {
       window.addEventListener("load", function () {
         count("share-opened/" + (phone ? "phone" : "pc") + "/" + origin, "공유 링크로 다시 열림");
@@ -583,25 +555,25 @@
     var words = {
       ko: {
         text: "PC 크롬에서 열어서 설치하세요",
-        copiedBadge: "✓ 링크 복사 완료! 카카오톡에서 바로 붙여넣으세요",
+        copiedBadge: "✓ 주소 복사 완료! 일단 카톡 등에 붙여넣으세요",
         emailSubject: "Pocket PM — PC 크롬 설치 링크",
         emailBodyPrefix: "PC 크롬에서 아래 링크를 열어 Pocket PM을 설치하세요:\n"
       },
       en: {
         text: "Open this on desktop Chrome to install it",
-        copiedBadge: "✓ Link copied! Paste it into your chat or notes.",
+        copiedBadge: "✓ Link copied! Paste it into KakaoTalk or notes for now.",
         emailSubject: "Pocket PM — Desktop Chrome install link",
         emailBodyPrefix: "Open this link on desktop Chrome to install Pocket PM:\n"
       },
       ja: {
         text: "パソコンの Chrome で開いてインストールしてください",
-        copiedBadge: "✓ リンクをコピーしました！トークやメモに貼り付けてください。",
+        copiedBadge: "✓ リンクをコピーしました！まずはカカオトークなどに貼り付けてください。",
         emailSubject: "Pocket PM — PC Chrome インストール用リンク",
         emailBodyPrefix: "PC の Chrome で以下のリンクを開いて Pocket PM をインストールしてください:\n"
       },
       es: {
         text: "Ábrelo en Chrome de escritorio para instalarlo",
-        copiedBadge: "✓ ¡Enlace copiado! Pégalo en tu chat o notas.",
+        copiedBadge: "✓ ¡Enlace copiado! Pégalo por ahora en KakaoTalk o notas.",
         emailSubject: "Pocket PM — Enlace para instalar en Chrome de escritorio",
         emailBodyPrefix: "Abre este enlace en Chrome de escritorio para instalar Pocket PM:\n"
       }

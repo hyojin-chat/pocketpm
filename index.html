@@ -164,7 +164,26 @@
   .is-phone .hero h1,
   .is-phone .hero .diagram,
   .is-phone .hero-actions .cta-primary,
-  .is-phone header.hero ~ *{ display: none; }
+  .is-phone header.hero ~ :not(section.demo){ display: none; }
+  .is-phone section.demo{
+    width: 100%;
+    max-width: 420px;
+    padding: 0 24px 48px;
+  }
+  .is-phone .demo-copy{
+    text-align: center;
+  }
+  .is-phone .demo-copy h2{
+    font-size: 20px;
+    margin-bottom: 8px;
+  }
+  .is-phone .demo-copy p{
+    font-size: 14.5px;
+    word-break: keep-all;
+  }
+  .is-phone .demo .shot{
+    margin-top: 16px;
+  }
   .is-phone nav.wrap{
     justify-content: center;
     padding-top: 32px;
@@ -585,25 +604,29 @@
         text: "PC 크롬에서 열어서 설치하세요",
         copiedBadge: "✓ 주소 복사 완료! 일단 카톡 등에 붙여넣으세요",
         emailSubject: "Pocket PM — PC 크롬 설치 링크",
-        emailBodyPrefix: "PC 크롬에서 아래 링크를 열어 Pocket PM을 설치하세요:\n"
+        emailBodyPrefix: "PC 크롬에서 아래 링크를 열어 Pocket PM을 설치하세요:
+"
       },
       en: {
         text: "Open this on desktop Chrome to install it",
         copiedBadge: "✓ Link copied! Paste it into KakaoTalk or notes for now.",
         emailSubject: "Pocket PM — Desktop Chrome install link",
-        emailBodyPrefix: "Open this link on desktop Chrome to install Pocket PM:\n"
+        emailBodyPrefix: "Open this link on desktop Chrome to install Pocket PM:
+"
       },
       ja: {
         text: "パソコンの Chrome で開いてインストールしてください",
         copiedBadge: "✓ リンクをコピーしました！まずはカカオトークなどに貼り付けてください。",
         emailSubject: "Pocket PM — PC Chrome インストール用リンク",
-        emailBodyPrefix: "PC の Chrome で以下のリンクを開いて Pocket PM をインストールしてください:\n"
+        emailBodyPrefix: "PC の Chrome で以下のリンクを開いて Pocket PM をインストールしてください:
+"
       },
       es: {
         text: "Ábrelo en Chrome de escritorio para instalarlo",
         copiedBadge: "✓ ¡Enlace copiado! Pégalo por ahora en KakaoTalk o notas.",
         emailSubject: "Pocket PM — Enlace para instalar en Chrome de escritorio",
-        emailBodyPrefix: "Abre este enlace en Chrome de escritorio para instalar Pocket PM:\n"
+        emailBodyPrefix: "Abre este enlace en Chrome de escritorio para instalar Pocket PM:
+"
       }
     };
 

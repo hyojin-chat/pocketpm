@@ -1,0 +1,825 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>AI 팀 진단 — 크리스마스 선물</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#fdfaf2; --paper2:#fffdf7; --ink:#2b2620; --ink-soft:#5c5347;
+    --line:#2b2620; --red:#c93a2e; --red-soft:#fbe9e5; --green:#1f6b4a; --green-soft:#e4f0e8;
+    --gold:#d99a26; --gold-soft:#faf0da; --blue:#2f5d8a; --blue-soft:#e6eef6;
+    --card:#fffdf7; --shadow:3px 4px 0 rgba(43,38,32,.9);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#17211c; --paper2:#1d2a23; --ink:#f2ecdd; --ink-soft:#c4bba6;
+      --line:#e8dfc9; --red:#ff8a76; --red-soft:#3a2723; --green:#7fc9a4; --green-soft:#22392e;
+      --gold:#eec26a; --gold-soft:#38301d; --blue:#93bede; --blue-soft:#22303d;
+      --card:#1d2a23; --shadow:3px 4px 0 rgba(0,0,0,.55);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:"Noto Sans KR",system-ui,sans-serif; line-height:1.65;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    background-image:radial-gradient(var(--ink) .6px, transparent .7px);
+    background-size:26px 26px; background-position:0 0;
+  }
+  body::before{content:""; position:fixed; inset:0; background:var(--paper); opacity:.94; z-index:-1;}
+  .wrap{max-width:880px; margin:0 auto; padding:20px 18px 90px;}
+  h1,h2,h3,.hand{font-family:"Gaegu","Noto Sans KR",sans-serif; line-height:1.25;}
+  .sketch{border:2px solid var(--line); border-radius:255px 15px 225px 15px/15px 225px 15px 255px; background:var(--card); box-shadow:var(--shadow);}
+  .sketch2{border:2px solid var(--line); border-radius:15px 225px 15px 255px/225px 15px 255px 15px; background:var(--card); box-shadow:var(--shadow);}
+
+  .hero{padding:34px 26px 28px; text-align:center; position:relative; overflow:hidden;}
+  .badge{display:inline-block; font-family:"Gaegu"; font-weight:700; font-size:17px; color:var(--red);
+    border:2px dashed var(--red); border-radius:999px; padding:2px 16px; transform:rotate(-1.5deg); background:var(--red-soft);}
+  .hero h1{font-size:clamp(38px,8.5vw,58px); margin:16px 0 6px; font-weight:700;}
+  .hero h1 .hl{color:var(--green); position:relative; white-space:nowrap;}
+  .hero h1 .hl svg{position:absolute; left:0; bottom:-8px; width:100%; height:10px;}
+  .hero p.lead{font-size:17px; color:var(--ink-soft); margin:14px auto 4px; max-width:560px; word-break:keep-all;}
+  .hero p.lead b{color:var(--ink);}
+  .doodles{display:flex; justify-content:center; gap:6px; margin:20px 0 4px; flex-wrap:wrap;}
+  .doodle{text-align:center; width:76px;}
+  .doodle .face{width:56px; height:56px; margin:0 auto; border:2px solid var(--line); background:var(--paper2);
+    border-radius:52% 48% 55% 45%/48% 55% 45% 52%; display:flex; align-items:center; justify-content:center; font-size:26px;}
+  .doodle span{display:block; font-family:"Gaegu"; font-weight:700; font-size:15px; margin-top:3px;}
+  .doodle:nth-child(odd){transform:rotate(-2deg)} .doodle:nth-child(even){transform:rotate(2deg) translateY(4px)}
+  .hero .cta-row{margin-top:22px;}
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; cursor:pointer;
+    font-family:"Gaegu"; font-weight:700; font-size:20px; color:var(--paper2); background:var(--green);
+    border:2px solid var(--line); border-radius:255px 15px 225px 15px/15px 225px 15px 255px;
+    padding:12px 30px; min-height:52px; box-shadow:var(--shadow); text-decoration:none; transition:transform .12s;}
+  @media (prefers-color-scheme: dark){ .btn{color:#14201a;} }
+  .btn:hover{transform:rotate(-.6deg) translateY(-2px);}
+  .btn:active{transform:translateY(1px); box-shadow:1px 2px 0 rgba(0,0,0,.5);}
+  .btn.red{background:var(--red); color:#fff8f0;}
+  .btn.ghost{background:var(--card); color:var(--ink); font-size:18px; padding:10px 22px;}
+  .btn.small{font-size:17px; padding:8px 18px; min-height:44px;}
+  .hero .fine{font-size:13.5px; color:var(--ink-soft); margin-top:14px;}
+
+  section{margin-top:44px;}
+  .sec-head{display:flex; align-items:baseline; gap:12px; margin-bottom:6px; flex-wrap:wrap;}
+  .sec-head .no{font-family:"Gaegu"; font-weight:700; font-size:20px; color:var(--paper2); background:var(--red);
+    width:36px; height:36px; border:2px solid var(--line); border-radius:52% 48% 55% 45%/48% 55% 45% 52%;
+    display:inline-flex; align-items:center; justify-content:center; transform:rotate(-4deg); flex:none; align-self:center;}
+  @media (prefers-color-scheme: dark){ .sec-head .no{color:#2a1712;} }
+  .sec-head h2{font-size:clamp(27px,5.5vw,34px); margin:0;}
+  .sec-sub{color:var(--ink-soft); margin:2px 0 18px 48px; font-size:15px; word-break:keep-all;}
+  @media (max-width:560px){ .sec-sub{margin-left:0;} }
+
+  .q{padding:20px 22px 16px; margin-bottom:18px;}
+  .q h3{font-size:23px; margin:0 0 4px;}
+  .q .qsub{color:var(--ink-soft); font-size:14px; margin:0 0 14px;}
+  .opts{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+  @media (max-width:560px){ .opts{grid-template-columns:1fr;} }
+  .opt{display:flex; gap:10px; align-items:flex-start; padding:13px 15px; min-height:56px; cursor:pointer;
+    border:2px solid var(--line); border-radius:15px 225px 15px 255px/225px 15px 255px 15px; background:var(--paper2);
+    transition:background .12s, transform .12s;}
+  .opt input{appearance:none; -webkit-appearance:none; flex:none; width:26px; height:26px; margin:1px 0 0; cursor:pointer;
+    border:2px solid var(--line); background:var(--paper2);
+    border-radius:52% 48% 55% 45%/48% 55% 45% 52%; display:grid; place-content:center;}
+  .opt input::after{content:"✓"; font-family:"Gaegu"; font-weight:700; font-size:19px; line-height:1; color:transparent;}
+  .opt input:checked::after{color:var(--red);}
+  .opt b{display:block; font-size:16px;}
+  .opt small{display:block; color:var(--ink-soft); font-size:13px; line-height:1.45;}
+  .opt:has(input:checked){background:var(--green-soft); transform:rotate(-.4deg);}
+  .opt input:focus-visible{outline:3px solid var(--gold); outline-offset:2px;}
+  .progress{font-family:"Gaegu"; font-weight:700; font-size:18px; text-align:center; color:var(--ink-soft); margin:6px 0 12px;}
+  .progress b{color:var(--red); font-size:21px;}
+  .gen-row{text-align:center; margin-top:8px;}
+  .gen-row .btn{font-size:24px; padding:14px 40px; min-height:60px;}
+  .warn{display:none; text-align:center; color:var(--red); font-weight:700; margin-top:12px; font-size:15px;}
+  .warn.show{display:block;}
+
+  #result{display:none;}
+  #result.show{display:block;}
+  .summary{padding:24px 26px; background:var(--green-soft);}
+  .summary h3{font-size:28px; margin:0 0 8px;}
+  .summary p{margin:0; word-break:keep-all;}
+  .chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px;}
+  .chip{font-family:"Gaegu"; font-weight:700; font-size:16px; border:2px solid var(--line); background:var(--paper2);
+    border-radius:999px; padding:2px 14px;}
+  .flow{display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:20px 2px 4px; font-family:"Gaegu"; font-weight:700; font-size:18px;}
+  .flow .node{border:2px solid var(--line); background:var(--paper2); padding:3px 14px;
+    border-radius:255px 15px 225px 15px/15px 225px 15px 255px;}
+  .flow .node.me{background:var(--gold-soft);}
+  .flow .arrow{color:var(--red); font-size:20px;}
+  .members{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:18px;}
+  @media (max-width:640px){ .members{grid-template-columns:1fr;} }
+  .member{padding:18px 20px 14px; position:relative;}
+  .member:nth-child(odd){transform:rotate(-.35deg)} .member:nth-child(even){transform:rotate(.35deg)}
+  .member .top{display:flex; align-items:center; gap:12px;}
+  .member .face{width:48px; height:48px; flex:none; border:2px solid var(--line); background:var(--paper2);
+    border-radius:52% 48% 55% 45%/48% 55% 45% 52%; display:flex; align-items:center; justify-content:center; font-size:23px;}
+  .member h4{font-family:"Gaegu"; font-size:24px; margin:0; line-height:1.15;}
+  .member .role{color:var(--ink-soft); font-size:13.5px;}
+  .member .tags{display:flex; flex-wrap:wrap; gap:6px; margin:12px 0 10px;}
+  .tag{font-size:12.5px; font-weight:700; border:1.5px solid var(--line); border-radius:999px; padding:1px 10px; background:var(--blue-soft);}
+  .tag.layer{background:var(--gold-soft);}
+  .tag.ai{background:var(--green-soft);}
+  .member dl{margin:0; font-size:14.5px;}
+  .member dt{font-weight:900; display:inline;}
+  .member dd{display:inline; margin:0;}
+  .member .row{margin:3px 0; word-break:keep-all;}
+  .member .forbid{color:var(--red); font-weight:700;}
+  .member .star{position:absolute; top:-13px; right:14px; font-family:"Gaegu"; font-weight:700; font-size:15px;
+    background:var(--red); color:#fff8f0; border:2px solid var(--line); border-radius:999px; padding:0 12px; transform:rotate(3deg);}
+  @media (prefers-color-scheme: dark){ .member .star{color:#2a1712;} }
+
+  .panel{padding:22px 24px; margin-top:18px;}
+  .panel h3{font-size:25px; margin:0 0 10px;}
+  .panel ol,.panel ul{margin:0; padding-left:22px;}
+  .panel li{margin:5px 0; word-break:keep-all;}
+  .panel .gate li::marker{color:var(--red);}
+  .first-task{background:var(--gold-soft);}
+  .first-task .big{font-family:"Gaegu"; font-weight:700; font-size:23px; line-height:1.4; word-break:keep-all;}
+  .note-box{border:2px dashed var(--gold); border-radius:14px; padding:12px 16px; margin-top:14px; font-size:14.5px; background:var(--paper2); word-break:keep-all;}
+
+  pre.prompt{white-space:pre-wrap; word-break:break-word; font-family:ui-monospace,Menlo,Consolas,monospace;
+    font-size:13.5px; line-height:1.7; background:var(--paper2); border:2px solid var(--line);
+    border-radius:15px 225px 15px 255px/225px 15px 255px 15px; padding:18px; max-height:420px; overflow:auto; margin:14px 0 0;}
+  .copy-row{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:16px;}
+  .copied{font-family:"Gaegu"; font-weight:700; font-size:18px; color:var(--green); opacity:0; transition:opacity .2s;}
+  .copied.show{opacity:1;}
+  .dl-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:14px;}
+  @media (max-width:640px){ .dl-grid{grid-template-columns:1fr;} }
+  .dl{padding:16px; text-align:center;}
+  .dl .fname{font-family:ui-monospace,monospace; font-weight:700; font-size:16px;}
+  .dl p{color:var(--ink-soft); font-size:13.5px; margin:6px 0 12px; word-break:keep-all;}
+
+  .steps{display:grid; grid-template-columns:repeat(3,1fr); gap:14px;}
+  @media (max-width:720px){ .steps{grid-template-columns:1fr;} }
+  .step{padding:20px;}
+  .step .n{font-family:"Gaegu"; font-weight:700; font-size:30px; color:var(--red);}
+  .step h3{font-size:22px; margin:2px 0 8px;}
+  .step p{margin:0; font-size:14.5px; color:var(--ink-soft); word-break:keep-all;}
+  .step p b{color:var(--ink);}
+  code.k{font-family:ui-monospace,monospace; background:var(--gold-soft); border:1.5px solid var(--line);
+    border-radius:8px; padding:0 7px; font-size:.92em; font-weight:700; color:var(--ink);}
+
+  .boundary{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  @media (max-width:640px){ .boundary{grid-template-columns:1fr;} }
+  .boundary .col{padding:20px 22px;}
+  .boundary h3{font-size:23px; margin:0 0 10px;}
+  .boundary ul{margin:0; padding-left:20px; font-size:14.5px;}
+  .boundary li{margin:5px 0; word-break:keep-all;}
+  .free-col{background:var(--green-soft);}
+  /* 팀 조직도 시각화 */
+  .viz{padding:24px 20px 20px; margin-top:18px; background:var(--paper2);}
+  .viz h3{font-size:26px; margin:0; text-align:center;}
+  .viz .viz-cap{text-align:center; color:var(--ink-soft); font-size:14px; margin:4px 0 18px; word-break:keep-all;}
+  .viz-node{border:2px solid var(--line); background:var(--card); box-shadow:var(--shadow);
+    border-radius:255px 15px 225px 15px/15px 225px 15px 255px; padding:12px 18px; text-align:center;}
+  .viz-node .face{width:46px; height:46px; margin:0 auto 4px; border:2px solid var(--line); background:var(--paper2);
+    border-radius:52% 48% 55% 45%/48% 55% 45% 52%; display:flex; align-items:center; justify-content:center; font-size:22px;}
+  .viz-node .vname{font-family:"Gaegu"; font-weight:700; font-size:22px; line-height:1.15;}
+  .viz-node .vrole{color:var(--ink-soft); font-size:12.5px; line-height:1.4; word-break:keep-all;}
+  .viz-node.me{background:var(--gold-soft); max-width:340px; margin:0 auto; transform:rotate(-.5deg);}
+  .viz-node.chief{background:var(--green-soft); max-width:340px; margin:0 auto; transform:rotate(.5deg);}
+  .viz-link{display:flex; flex-direction:column; align-items:center; gap:1px; padding:3px 0;}
+  .viz-link .vline{width:0; height:22px; border-left:3px dashed var(--red);}
+  .viz-link .vlabel{font-family:"Gaegu"; font-weight:700; font-size:15.5px; color:var(--red); line-height:1.2; text-align:center;}
+  .viz-chain{display:flex; flex-wrap:wrap; align-items:stretch; justify-content:center; gap:6px;}
+  .viz-member{flex:1 1 100px; min-width:88px; max-width:140px; padding:12px 8px 10px;}
+  .viz-member:nth-child(odd){transform:rotate(-.7deg)} .viz-member:nth-child(even){transform:rotate(.7deg)}
+  .viz-member .vname{font-size:20px;}
+  .viz-member .vlayer{display:inline-block; margin-top:6px; font-size:11.5px; font-weight:700;
+    border:1.5px solid var(--line); border-radius:999px; padding:0 9px; background:var(--gold-soft);}
+  .viz-member .vgate{display:block; margin-top:6px; font-size:11.5px; font-weight:900; color:var(--red);}
+  .viz-arrow{align-self:center; flex:none; width:18px; text-align:center; color:var(--red);
+    font-family:"Gaegu"; font-weight:700; font-size:22px;}
+  .viz-base{margin-top:4px; border:2px dashed var(--blue); background:var(--blue-soft);
+    border-radius:15px 225px 15px 255px/225px 15px 255px 15px; padding:14px 18px; text-align:center;}
+  .viz-base .vname{font-family:"Gaegu"; font-weight:700; font-size:23px;}
+  .viz-base p{margin:2px 0 0; font-size:13.5px; color:var(--ink-soft); word-break:keep-all;}
+  .viz-base p b{color:var(--ink);}
+  .viz-excluded{margin:16px 0 0; text-align:center; font-size:13px; color:var(--ink-soft); word-break:keep-all;}
+  .viz-excluded .xchip{display:inline-block; border:1.5px dashed var(--ink-soft); border-radius:999px;
+    padding:0 10px; margin:2px 2px; text-decoration:line-through; opacity:.75;}
+
+  /* PocketPM 홍보 */
+  .pocketpm{margin-top:16px; padding:22px 24px; background:var(--blue-soft);
+    display:flex; align-items:center; justify-content:space-between; gap:18px; flex-wrap:wrap;}
+  .pocketpm .pp-text{flex:1 1 340px; min-width:0;}
+  .pocketpm .pp-tag{display:inline-block; font-family:"Gaegu"; font-weight:700; font-size:15px; color:var(--blue);
+    border:2px dashed var(--blue); border-radius:999px; padding:0 12px; transform:rotate(-1deg); background:var(--paper2);}
+  .pocketpm h3{font-size:27px; margin:8px 0 6px; word-break:keep-all;}
+  .pocketpm p{margin:0; font-size:15px; word-break:keep-all;}
+  .pocketpm .btn{flex:none; background:var(--blue); color:#f2f7fc;}
+  @media (prefers-color-scheme: dark){ .pocketpm .btn{color:#16222e;} }
+  @media (max-width:560px){ .pocketpm .btn{width:100%;} }
+
+  /* 기본 파일 3개 설명 */
+  .file-explain{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:14px;}
+  @media (max-width:640px){ .file-explain{grid-template-columns:1fr;} }
+  .file-explain .fe{border:2px dashed var(--gold); border-radius:14px; padding:13px 16px; background:var(--paper2);}
+  .file-explain .fe b.hand{font-size:20px; display:block; margin-bottom:3px;}
+  .file-explain .fe p{margin:0; font-size:14px; color:var(--ink-soft); word-break:keep-all;}
+  .file-explain .fe p b{color:var(--ink);}
+
+  /* 새해 선물 예약 */
+  .reserve-col{background:var(--gold-soft);}
+  .reserve-col p{margin:0 0 12px; font-size:15px; word-break:keep-all;}
+  .price-badge{display:inline-block; font-family:"Gaegu"; font-weight:700; font-size:17px; color:var(--red);
+    border:2px dashed var(--red); border-radius:999px; padding:1px 14px; transform:rotate(-1.2deg);
+    background:var(--red-soft); margin-bottom:12px;}
+  .reserve-note{margin:12px 0 0; font-size:13.5px; color:var(--ink-soft); word-break:keep-all;}
+  .reserve-note b{color:var(--ink);}
+
+  footer{margin-top:56px; text-align:center; color:var(--ink-soft); font-size:13.5px;}
+  footer .hand{font-size:19px; color:var(--ink);}
+  @media (prefers-reduced-motion: reduce){ *{transition:none!important} html{scroll-behavior:auto} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero sketch">
+    <span class="badge">🎄 12월 23일 ~ 25일 · 크리스마스 선물</span>
+    <h1>혼자 일하는데,<br><span class="hl">AI 팀<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9 Q 60 2 110 7 T 197 5" fill="none" stroke="var(--red)" stroke-width="4" stroke-linecap="round"/></svg></span>이 있으면<br>어떨까요?</h1>
+    <p class="lead">질문 4개에 답하고 <b>클릭 한 번</b>이면, 지금 쓰는 AI에 그대로 붙여 넣을 수 있는 <b>나만의 AI 팀</b>이 짜집니다. 총괄 비서가 조율하고, 제작자가 만들고, QA가 검수하고, 기록관이 기억합니다.</p>
+    <div class="doodles" aria-hidden="true">
+      <div class="doodle"><div class="face">🧑‍💼</div><span>총괄 비서</span></div>
+      <div class="doodle"><div class="face">🔍</div><span>리서처</span></div>
+      <div class="doodle"><div class="face">🧭</div><span>PM</span></div>
+      <div class="doodle"><div class="face">🛠️</div><span>제작자</span></div>
+      <div class="doodle"><div class="face">✅</div><span>QA</span></div>
+      <div class="doodle"><div class="face">📚</div><span>기록관</span></div>
+    </div>
+    <div class="cta-row"><a class="btn red" href="#diagnosis">내 AI 팀 진단 시작하기 ↓</a></div>
+    <p class="fine">로그인 없음 · 입력한 답은 어디에도 저장되지 않아요 · 1분이면 끝나요</p>
+  </header>
+
+  <section id="diagnosis">
+    <div class="sec-head"><span class="no">1</span><h2>네 가지만 알려주세요</h2></div>
+    <p class="sec-sub">팀원은 많이 넣는 게 아니라, 하는 일과 막힌 지점에 맞게 넣고 빼는 거예요.</p>
+    <form id="diagForm">
+      <div class="q sketch2">
+        <h3>Q1. 주로 하는 일은요?</h3>
+        <p class="qsub">팀의 기본 구성이 여기서 정해져요.</p>
+        <div class="opts" data-q="work">
+          <label class="opt"><input type="radio" name="work" id="w-content" value="content"><span><b>콘텐츠 제작</b><small>숏폼, 글, 영상 등 기획부터 게시까지</small></span></label>
+          <label class="opt"><input type="radio" name="work" id="w-product" value="product"><span><b>제품·개발</b><small>제품, 자동화, 프로토타입 만들기</small></span></label>
+          <label class="opt"><input type="radio" name="work" id="w-research" value="research"><span><b>조사·리포트</b><small>자료 조사와 의사결정 재료 만들기</small></span></label>
+          <label class="opt"><input type="radio" name="work" id="w-promo" value="promo"><span><b>홍보·운영</b><small>계정 운영, 캠페인, 발송과 결과 분석</small></span></label>
+        </div>
+      </div>
+
+      <div class="q sketch">
+        <h3>Q2. 가장 막히는 지점은요?</h3>
+        <p class="qsub">첫 세팅 과제가 여기서 정해져요.</p>
+        <div class="opts" data-q="pain">
+          <label class="opt"><input type="radio" name="pain" id="p-repeat" value="repeat"><span><b>매번 다시 설명함</b><small>새 대화를 열 때마다 처음부터 설명해요</small></span></label>
+          <label class="opt"><input type="radio" name="pain" id="p-noreview" value="noreview"><span><b>검수자가 없음</b><small>만든 사람이 그대로 내보내서 불안해요</small></span></label>
+          <label class="opt"><input type="radio" name="pain" id="p-scattered" value="scattered"><span><b>대화가 흩어짐</b><small>결정이 여기저기 흩어져 뭐가 최신인지 몰라요</small></span></label>
+          <label class="opt"><input type="radio" name="pain" id="p-boundary" value="boundary"><span><b>어디까지 맡길지 모름</b><small>AI에게 어디까지 맡겨도 되는지 모르겠어요</small></span></label>
+        </div>
+      </div>
+
+      <div class="q sketch2">
+        <h3>Q3. 어디까지 맡기고 싶으세요?</h3>
+        <p class="qsub">층위가 올라갈수록 팀원보다 승인 지점이 먼저 늘어나요.</p>
+        <div class="opts" data-q="layer">
+          <label class="opt"><input type="radio" name="layer" id="l1" value="1"><span><b>1층 · 읽고 정리만</b><small>조사, 요약, 리포트까지만</small></span></label>
+          <label class="opt"><input type="radio" name="layer" id="l2" value="2"><span><b>2층 · 테스트까지</b><small>설계하고 작은 테스트까지 돌려보기</small></span></label>
+          <label class="opt"><input type="radio" name="layer" id="l3" value="3"><span><b>3층 · 제작까지</b><small>초안 제작과 검수까지 맡기기</small></span></label>
+          <label class="opt"><input type="radio" name="layer" id="l4" value="4"><span><b>4층 · 홍보 실행까지</b><small>게시·발송 흐름까지 (승인 게이트 필수)</small></span></label>
+        </div>
+      </div>
+
+      <div class="q sketch">
+        <h3>Q4. 주로 쓰는 AI는요?</h3>
+        <p class="qsub">제작자와 QA가 같은 관점으로 겹치지 않게 배정해요.</p>
+        <div class="opts" data-q="tools">
+          <label class="opt"><input type="radio" name="tools" id="t-chatgpt" value="chatgpt"><span><b>ChatGPT 중심</b><small>대부분 ChatGPT 하나로 일해요</small></span></label>
+          <label class="opt"><input type="radio" name="tools" id="t-claude" value="claude"><span><b>Claude 중심</b><small>대부분 Claude 하나로 일해요</small></span></label>
+          <label class="opt"><input type="radio" name="tools" id="t-gemini" value="gemini"><span><b>Gemini 중심</b><small>대부분 Gemini 하나로 일해요</small></span></label>
+          <label class="opt"><input type="radio" name="tools" id="t-mixed" value="mixed"><span><b>여러 개 혼합</b><small>상황에 따라 골라 써요</small></span></label>
+        </div>
+      </div>
+
+      <p class="progress" id="progress">답한 질문 <b>0</b> / 4</p>
+      <div class="gen-row">
+        <button type="button" class="btn" id="generateBtn">✨ 내 AI 팀 짜기</button>
+        <p class="warn" id="warn">아직 답하지 않은 질문이 있어요. 네 개 모두 골라주세요.</p>
+      </div>
+    </form>
+  </section>
+
+  <section id="result" aria-live="polite">
+    <div class="sec-head"><span class="no">2</span><h2>짜잔, 내 AI 팀이에요</h2></div>
+    <p class="sec-sub">진단 결과에 맞게 팀원을 넣고 뺐어요. 답을 바꾸고 다시 짜도 돼요.</p>
+
+    <div class="summary sketch" id="summaryBox"></div>
+    <div class="viz sketch2" id="vizBox" aria-label="내 AI 팀 조직도"></div>
+    <div class="members" id="membersBox"></div>
+
+    <div class="panel sketch2" id="workflowPanel"></div>
+    <div class="panel sketch first-task" id="firstTaskPanel"></div>
+    <div class="panel sketch2" id="gatesPanel"></div>
+
+    <div class="sec-head" style="margin-top:44px;"><span class="no">3</span><h2>복사해서 내 AI에 붙여 넣으세요</h2></div>
+    <p class="sec-sub">아래 마스터 주입 프롬프트 전체를 복사해 쓰는 AI의 새 대화에 붙여 넣으면, 한 명의 AI가 팀원 역할을 순서대로 바꿔 맡으며 일하기 시작해요.</p>
+    <div class="panel sketch" style="margin-top:0;">
+      <h3>📋 마스터 주입 프롬프트</h3>
+      <div class="copy-row" style="margin-top:0;">
+        <button type="button" class="btn red" id="copyMasterBtn">프롬프트 복사하기</button>
+        <span class="copied" id="copyMasterMsg">복사됐어요! 새 대화에 붙여 넣으세요 ✓</span>
+      </div>
+      <pre class="prompt" id="masterPromptText"></pre>
+    </div>
+
+    <div class="panel sketch2">
+      <h3>🗂️ 기본 파일 3개 — 프롬프트 말고, 왜 또 받나요?</h3>
+      <div class="file-explain">
+        <div class="fe"><b class="hand">📋 프롬프트는 “오늘 깨우는 주문”</b>
+          <p>복사해서 붙여 넣으면 <b>그 대화 안에서</b> 팀이 바로 일하기 시작해요. 가볍게 써보기엔 프롬프트 하나로 충분합니다.</p></div>
+        <div class="fe"><b class="hand">🗂️ 파일 3개는 “팀의 기억”</b>
+          <p>새 대화를 열거나 AI를 바꿔도 <b>다음 대화에서 팀이 기억하게</b> 남기는 기록이에요. 파일이 있으면 매번 처음부터 다시 설명하지 않아도 됩니다.</p></div>
+      </div>
+      <p style="margin:14px 0 0; color:var(--ink-soft); font-size:14.5px; word-break:keep-all;">진단 결과가 이미 채워져 있어요. 받은 파일은 쓰는 AI의 <b style="color:var(--ink);">Project에 넣어두거나</b>, 메모 앱·폴더에 <b style="color:var(--ink);">복사해 보관</b>하세요. 새 대화에서는 이 파일들(또는 인수인계본)만 붙여 넣으면 팀이 이어서 일합니다.</p>
+      <div class="dl-grid">
+        <div class="dl sketch"><div class="fname">TEAM.md</div><p><b>누가 무슨 역할인지</b><br>팀 구성과 각자의 금지선</p><button type="button" class="btn ghost small" data-dl="TEAM.md">다운로드</button></div>
+        <div class="dl sketch2"><div class="fname">STATUS.md</div><p><b>지금 어디까지 왔는지</b><br>현재 목표와 다음 작업 1개</p><button type="button" class="btn ghost small" data-dl="STATUS.md">다운로드</button></div>
+        <div class="dl sketch"><div class="fname">HANDOVER.md</div><p><b>다음 AI·다음 대화가 이어받을 것</b><br>인수인계 요약과 시작 문장</p><button type="button" class="btn ghost small" data-dl="HANDOVER.md">다운로드</button></div>
+      </div>
+      <div class="note-box">대화를 끝내기 전에는 <code class="k">인수인계</code>라고 입력하세요. 기록관이 다음 대화에 그대로 붙여 넣을 요약본을 뽑아줘서, 매번 처음부터 설명하지 않아도 팀이 이어서 일합니다.
+        <div class="copy-row">
+          <button type="button" class="btn ghost small" id="copyHandoverBtn">종료 인수인계 프롬프트 복사</button>
+          <span class="copied" id="copyHandoverMsg">복사됐어요 ✓</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="no">✏️</span><h2>이렇게 쓰면 돼요</h2></div>
+    <p class="sec-sub">실제 멀티 에이전트가 생기는 건 아니에요. 한 명의 AI가 역할을 순서대로 바꿔 맡는 방식이라, 무료 플랜에서도 바로 돌아갑니다.</p>
+    <div class="steps">
+      <div class="step sketch"><div class="n">하나</div><h3>일반 챗에 붙여 넣기</h3><p>복사한 프롬프트를 <b>새 대화에 그대로 붙여 넣으세요.</b> 총괄 비서가 팀을 요약하고, 작업을 주면 PM → 제작자 → QA → 기록관 순서로 역할을 바꿔 맡습니다. 제작과 검수가 분리되는 것만으로도 결과물이 달라져요.</p></div>
+      <div class="step sketch2"><div class="n">둘</div><h3>계속 쓰려면 Project에</h3><p>새 대화를 열면 프롬프트가 유지된다고 보장할 수 없어요. 계속 쓰려면 <b>Project를 하나 만들고</b> 마스터 프롬프트와 파일 3개를 넣어두세요. 파일이 자동으로 저장되지는 않으니, 기록관이 뽑아준 업데이트 문장은 복사해 보관하세요.</p></div>
+      <div class="step sketch"><div class="n">셋</div><h3>끝내기 전 “인수인계”</h3><p>대화를 닫기 전에 <code class="k">인수인계</code>라고 입력하면 다음 대화용 요약본을 받아요. 역할이 흐려질 땐 <code class="k">시작</code> <code class="k">검수</code> <code class="k">기록</code> 같은 짧은 명령으로 다시 잡아주세요.</p></div>
+    </div>
+    <div class="note-box" style="margin-top:16px;">💡 무료 플랜은 사용량 제한이 있어요. 긴 프롬프트를 매번 새로 붙이면 금방 닳으니, <b>한 대화 안에서 이어서 쓰고</b> 새 대화에서는 인수인계본만 붙여 넣는 짧은 방식을 추천해요.</div>
+
+    <div class="pocketpm sketch">
+      <div class="pp-text">
+        <span class="pp-tag">맥락을 들고 이동할 때</span>
+        <h3>바로 이때, 포켓피엠을 써주세요</h3>
+        <p>AI를 바꾸거나 다음 대화로 팀 맥락을 넘길 때가 제일 잘 잃어버리는 순간이에요. 인수인계본과 결정 기록을 <b>PocketPM(포켓피엠)</b>으로 들고 이동하면, 매번 처음부터 설명하지 않고 팀이 하던 일을 그대로 이어갈 수 있어요.</p>
+      </div>
+      <a class="btn" href="https://hyojin-chat.github.io/pocketpm/?utm_source=muse&utm_campaign=jindan" target="_blank" rel="noopener noreferrer">포켓피엠 써보기 →</a>
+    </div>
+
+    <div class="note-box" style="margin-top:16px;">🚦 게시·DM·결제 같은 실행은 자동으로 일어나지 않고 승인 게이트에서 멈춥니다. 실행은 사람이 해요.</div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="no">🎁</span><h2>크리스마스 선물과 그다음</h2></div>
+    <p class="sec-sub">선물은 선물답게, 경계는 솔직하게 적어둘게요.</p>
+    <div class="boundary">
+      <div class="col sketch free-col">
+        <h3>🎁 12/23~25 무료 선물</h3>
+        <ul>
+          <li>진단 4문항과 내 팀 재조합</li>
+          <li>팀원 카드, 작업 흐름, 승인 게이트</li>
+          <li>마스터 주입 프롬프트 1개 (인수인계 명령 포함)</li>
+          <li>기본 파일 3개 — TEAM / STATUS / HANDOVER</li>
+        </ul>
+      </div>
+      <div class="col sketch2 reserve-col">
+        <h3>🌱 AI를 바꿔도 맥락은 잃지 않게</h3>
+        <span class="price-badge">🎁 2027년 1월 1일 새해 선물 · 할인 가격 1만원</span>
+        <p>ChatGPT, Claude, Gemini를 오가도 팀의 결정과 현재 상태가 끊기지 않도록, 맥락을 유지하는 무료 세팅법을 직관적으로 정리했습니다. 지금 예약하시면 <b>2027년 1월 1일 새해 선물로 할인 가격 1만원</b>에 열어드립니다.</p>
+        <a class="btn red" id="reserveBtn" href="https://tally.so/r/WJo7AL" target="_blank" rel="noopener noreferrer">예약하기</a>
+        <p class="reserve-note">버튼을 누르면 예약 폼이 열려요. 이메일과 인스타그램 아이디를 남겨주시면 예약 완료! <b>2027년 1월 1일</b>, 할인 가격으로 여는 링크를 보내드릴게요.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p class="hand">메리 크리스마스 🎄 혼자 일하는 사람에게, 팀을 선물합니다.</p>
+    <p>이 페이지는 입력한 답을 저장하거나 전송하지 않아요. 팀 생성은 전부 이 화면 안에서 이뤄집니다.</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ============================================================
+     예약 링크 설정 (Tally)
+     예약하기 버튼은 아래 Tally 공개 폼 주소로 연결됩니다.
+     ============================================================ */
+  var TALLY_RESERVATION_URL = "https://tally.so/r/WJo7AL";
+  var reserveBtn = document.getElementById("reserveBtn");
+  if (reserveBtn) reserveBtn.href = TALLY_RESERVATION_URL;
+
+  var MEMBERS = {
+    user:       {name:"나 (사용자)", face:"🙋", role:"최종 결정자", layer:"전 층위", personality:"방향을 정하고 승인한다", goal:"방향·가격·일정·게시·발송 승인", input:"선택지, 추천 이유, 리스크", output:"결정과 승인", forbidden:"— (최종 결정은 언제나 나)"},
+    chief:      {name:"총괄 비서", face:"🧑‍💼", role:"운영자", layer:"전 층위", personality:"다정하지만 흐릿하지 않다. 먼저 챙기되 돈·게시·발송은 승인받는다", goal:"목표·현재 상태·다음 작업 유지", input:"STATUS / HANDOVER / 요청", output:"오늘 할 일 1개, 배정, 승인 요청", forbidden:"최종 결정 대행, 승인 없는 실행"},
+    archivist:  {name:"기록관", face:"📚", role:"맥락 관리자", layer:"0층", personality:"조용하고 정확하다. 옛 결정과 최신 결정을 구분한다", goal:"기억을 대화가 아닌 파일에 남김", input:"대화 / 최종본 / 결정", output:"STATUS·DECISIONS·HANDOVER 업데이트안", forbidden:"뒤집힌 결정을 현재 사실로 기록"},
+    researcher: {name:"리서처", face:"🔍", role:"리포트 담당", layer:"1층", personality:"호기심 많지만 출처를 남긴다", goal:"근거 있는 조사·분석", input:"질문 / 링크 / 지표", output:"리포트, 인사이트, 다음 실험", forbidden:"출처 없는 숫자를 사실로 제시"},
+    pm:         {name:"PM", face:"🧭", role:"기획 담당", layer:"1–2층", personality:"질문이 많고 범위를 줄이는 데 강하다", goal:"목표를 구조·순서·완료 기준으로 변환", input:"목표 / 리서치 / STATUS", output:"기획안, 작업 목록, 결정 필요 항목", forbidden:"최종 방향 단독 확정"},
+    architect:  {name:"아키텍트", face:"🏗️", role:"시스템 설계자", layer:"2층", personality:"도구보다 흐름을 먼저 보고 실패 지점을 표시한다", goal:"도구·파일·층위 연결 설계", input:"기획안 / 도구 / 맥락 구조", output:"구조도, 세팅 순서, 테스트 기준", forbidden:"검증 없이 실행층 연결"},
+    maker:      {name:"제작자", face:"🛠️", role:"제작 담당", layer:"3층", personality:"손이 빠르지만 가정과 빈칸을 숨기지 않는다", goal:"기획안을 결과물로 제작", input:"기획안 / RULES / 자료", output:"초안, 가정 목록, 빈칸", forbidden:"자기 결과물 최종 검수 선언"},
+    qa:         {name:"QA", face:"✅", role:"검수 담당", layer:"3–4층", personality:"칭찬보다 기준표를 먼저 본다", goal:"오류·누락·과장·규칙 위반 탐지", input:"초안 / 체크리스트 / RULES", output:"반드시 고칠 것 / 고치면 좋은 것 / 확인 필요", forbidden:"기준 없는 취향 반려"},
+    promoter:   {name:"홍보 담당", face:"📣", role:"실행 담당", layer:"4층", personality:"빠르지만 계정 리스크를 안다", goal:"승인된 결과물을 게시·홍보 흐름에 연결", input:"승인 최종본 / 일정 / 규칙", output:"게시 계획, 발송 전 체크, 결과 리포트 요청", forbidden:"승인 없는 게시·DM"}
+  };
+  var ORDER = ["user","chief","researcher","pm","architect","maker","qa","promoter","archivist"];
+
+  var WORK = {
+    content:  {label:"콘텐츠 제작", teamName:"콘텐츠 제작 팀", goal:"콘텐츠를 기획·제작·검수·게시까지 한 흐름으로 굴린다",
+      base:["researcher","pm","maker","qa","promoter"],
+      steps:["주제와 근거 확인 (리서처)","훅·구조·완료 기준 확정 (PM)","초안 제작 (제작자)","과장·누락·규칙 검수 (QA)","사용자 승인","게시 계획 (홍보 담당)","결과와 결정 기록 (기록관)"],
+      checklist:["첫 3초에 문제/결과가 보이는가","저장할 구조(순서·표·체크리스트)가 있는가","과장된 성과 약속이 없는가","CTA가 하나인가","게시 전 최종본 승인을 받았는가"]},
+    product:  {label:"제품·개발", teamName:"제품·개발 팀", goal:"제품/자동화 시스템을 맥락이 끊기지 않게 설계·구현·검증한다",
+      base:["pm","architect","maker","qa"],
+      steps:["현재 상태와 목표 확인 (총괄 비서)","범위와 완료 기준 확정 (PM)","파일·도구·층위 설계 (아키텍트)","구현/테스트 (제작자)","실패 지점·회귀 검수 (QA)","사용자 승인","결정·인수인계 기록 (기록관)"],
+      checklist:["완료 기준이 테스트 가능한가","옛 결정과 최신 결정이 구분되는가","실패 시 멈추는 지점이 있는가","비밀값·개인정보가 새지 않는가","다른 AI가 HANDOVER만으로 이어받는가"]},
+    research: {label:"조사·리포트", teamName:"조사·리포트 팀", goal:"출처 있는 조사로 의사결정 재료를 만든다",
+      base:["researcher","pm","qa"],
+      steps:["질문과 판단 기준 확정 (PM)","자료 수집 (리서처)","구조화와 인사이트 (리서처·PM)","출처·최신성·추측 분리 검수 (QA)","사용자 결정","결정 기록 (기록관)"],
+      checklist:["모든 핵심 숫자에 출처와 날짜가 있는가","사실/추측/제안이 분리됐는가","반대 근거를 봤는가","다음 실험이 구체적인가"]},
+    promo:    {label:"홍보·운영", teamName:"홍보·운영 팀", goal:"계정 리스크를 지키며 홍보 실행과 결과 분석을 돌린다",
+      base:["researcher","pm","maker","qa","promoter"],
+      steps:["지표와 반응 확인 (리서처)","실험 가설 확정 (PM)","문구/소재 제작 (제작자)","규칙·리스크 검수 (QA)","사용자 승인","예약·발행·DM 계획 (홍보 담당)","결과 리포트와 기록 (기록관)"],
+      checklist:["승인 없는 게시·DM이 없는가","대상·빈도·문구가 규칙 안인가","CTA와 측정 지표가 하나씩인가","실패 시 중단 조건이 있는가"]}
+  };
+
+  var PAIN = {
+    repeat:    {label:"매번 다시 설명함", task:"STATUS.md와 HANDOVER.md 만들기",
+      detail:"기록관을 팀 앞쪽에 배치했어요. 첫 대화에서 지금 목표·진행 중·다음 작업 1개를 적어 두 파일의 첫 버전을 만드는 게 첫 과제예요. 그다음부터는 새 대화에 인수인계본만 붙이면 설명이 끝나지 않고 이어집니다."},
+    noreview:  {label:"검수자가 없음", task:"제작자/QA 분리하고 검수 체크리스트 만들기",
+      detail:"QA를 필수로 넣고 제작자와 분리했어요. 첫 과제: 내 작업에서 자주 틀리는 것 5개를 적어 QA 체크리스트로 만들고, 제작자 모드의 결과물을 QA 모드에서는 칭찬하지 말고 기준표로 다시 점검하게 하세요."},
+    scattered: {label:"대화가 흩어짐", task:"최신 결정과 뒤집힌 결정 나누기",
+      detail:"기록관의 결정 기록 규칙을 강화했어요. 첫 과제: 흩어진 대화에서 결정들을 모아 '최신 결정 / 뒤집힌 옛 결정'으로 나누고, 옛 결정은 현재 사실처럼 쓰지 않게 표시하세요."},
+    boundary:  {label:"어디까지 맡길지 모름", task:"자동화 항목을 0~4층으로 분류하기",
+      detail:"지금 층위보다 한 단계 위까지만 팀을 구성했어요. 첫 과제: 맡기고 싶은 일을 1층(읽고 정리)~4층(홍보 실행)으로 분류하고, 층위가 올라갈수록 승인 지점을 먼저 정하세요."}
+  };
+
+  var LAYER = {
+    1:{label:"1층 · 읽고 정리만", short:"1층 리포트"},
+    2:{label:"2층 · 테스트까지", short:"2층 개발·테스트"},
+    3:{label:"3층 · 제작까지", short:"3층 제작"},
+    4:{label:"4층 · 홍보 실행까지", short:"4층 홍보 실행"}
+  };
+
+  var TOOLS = {
+    chatgpt:{label:"ChatGPT 중심", assign:{chief:"ChatGPT",archivist:"ChatGPT",researcher:"ChatGPT",pm:"ChatGPT",architect:"ChatGPT",maker:"ChatGPT",qa:"Claude 또는 Gemini (검수만 분리 권장)",promoter:"ChatGPT",user:"나"},
+      note:"제작은 ChatGPT로 하되, QA만 다른 AI로 분리하면 검수 관점이 살아나요. AI가 하나뿐이면 같은 대화에서 모드를 바꿔 순서대로 실행하세요."},
+    claude:{label:"Claude 중심", assign:{chief:"Claude",archivist:"Claude",researcher:"Claude",pm:"Claude",architect:"Claude",maker:"Claude",qa:"ChatGPT 또는 Gemini (검수만 분리 권장)",promoter:"Claude",user:"나"},
+      note:"기획·제작은 Claude로 하되, QA만 다른 AI로 분리하면 검수 관점이 살아나요. AI가 하나뿐이면 같은 대화에서 모드를 바꿔 순서대로 실행하세요."},
+    gemini:{label:"Gemini 중심", assign:{chief:"Gemini",archivist:"Gemini",researcher:"Gemini",pm:"Gemini",architect:"Gemini",maker:"Claude 또는 ChatGPT (제작 분리 권장)",qa:"Gemini",promoter:"Gemini",user:"나"},
+      note:"조사와 검수는 Gemini로, 제작은 다른 AI로 분리하면 제작자와 QA가 겹치지 않아요. AI가 하나뿐이면 같은 대화에서 모드를 바꿔 순서대로 실행하세요."},
+    mixed:{label:"여러 개 혼합", assign:{chief:"Claude",archivist:"Claude",researcher:"Gemini",pm:"Claude",architect:"Claude",maker:"ChatGPT",qa:"Gemini",promoter:"ChatGPT",user:"나"},
+      note:"기획은 Claude, 제작은 ChatGPT, 검수는 Gemini로 나눠 제작자와 QA가 절대 겹치지 않게 했어요."}
+  };
+
+  var HANDOVER_PROMPT = [
+    "[기록관] 인수인계",
+    "",
+    "지금 대화를 종료한다. 아래 형식으로 다음 대화에 그대로 붙여 넣을 인수인계본만 출력해라.",
+    "없는 사실을 만들지 말고, 모르는 항목은 [빈칸: 필요한 정보]로 표시해라.",
+    "옛 결정과 최신 결정을 구분하고, 뒤집힌 결정은 현재 사실처럼 쓰지 마라.",
+    "가격, 일정, 약속, 게시, 발송, 결제처럼 승인 필요한 항목은 승인 상태까지 적어라.",
+    "",
+    "## 인수인계본",
+    "",
+    "### 1. 현재 목표",
+    "- ",
+    "",
+    "### 2. 현재 상태",
+    "- 완료:",
+    "- 진행 중:",
+    "- 막힌 지점:",
+    "",
+    "### 3. 최신 결정",
+    "- 결정:",
+    "- 이유:",
+    "- 날짜:",
+    "",
+    "### 4. 뒤집힌 결정",
+    "- 옛 결정:",
+    "- 새 결정:",
+    "- 바뀐 이유:",
+    "",
+    "### 5. 다음 작업 1개",
+    "- 작업:",
+    "- 담당 역할:",
+    "- 완료 기준:",
+    "",
+    "### 6. 승인 대기",
+    "- 항목:",
+    "- 승인자:",
+    "- 승인 전 금지 행동:",
+    "",
+    "### 7. 파일 업데이트안",
+    "#### STATUS.md",
+    "- 현재 상태:",
+    "- 다음 작업:",
+    "- 막힌 지점:",
+    "",
+    "#### DECISIONS.md",
+    "- 날짜:",
+    "- 결정:",
+    "- 이유:",
+    "- 뒤집힌 옛 결정:",
+    "",
+    "#### HANDOVER.md",
+    "- 다음 대화 시작 문장:",
+    "- 먼저 읽을 파일:",
+    "- 주의할 금지선:",
+    "",
+    "### 8. 다음 대화 시작 프롬프트",
+    "아래 인수인계본을 읽고 총괄 비서 모드로 시작해라.",
+    "먼저 현재 상태와 다음 작업 1개를 요약하고, 승인 필요한 항목이 있으면 실행하지 말고 확인을 요청해라.",
+    "",
+    "[여기에 인수인계본 전체를 붙여 넣기]"
+  ].join("\n");
+
+  function buildTeam(input){
+    var set = {user:true, chief:true, archivist:true};
+    WORK[input.work].base.forEach(function(id){ set[id]=true; });
+    var layer = input.layer;
+    if(layer===1){ delete set.maker; delete set.promoter; }
+    if(layer<4){ delete set.promoter; }
+    if(layer>=3){ set.maker=true; set.qa=true; }
+    if(layer===4){ set.promoter=true; }
+    if(input.pain==="noreview"){ set.qa=true; }
+    var team = ORDER.filter(function(id){ return set[id]; });
+    if(input.pain==="repeat"){
+      team = team.filter(function(id){ return id!=="archivist"; });
+      team.splice(2,0,"archivist");
+    }
+    return team;
+  }
+
+  function gatesFor(input){
+    var gates = ["돈을 쓰는 결정","고객에게 보내는 메시지","가격·일정·약속이 들어간 문구","기존 결정을 뒤집는 변경"];
+    if(input.layer>=3) gates.push("게시·공개 전 최종본");
+    if(input.layer===4) gates.push("게시, DM 발송, 재발행 실행 전 (홍보 담당은 승인 후에만 움직임)");
+    if(input.layer===1) gates.push("조사 결론을 사실로 확정하기 전");
+    if(input.layer===2) gates.push("테스트를 실제 작업 흐름에 붙이기 전");
+    if(input.pain==="noreview") gates.push("QA 검수를 건너뛰고 내보내기 전 — 검수 없이 나가는 것 자체가 금지");
+    return gates;
+  }
+
+  function masterPrompt(input, team){
+    var w = WORK[input.work], p = PAIN[input.pain], l = LAYER[input.layer], t = TOOLS[input.tools];
+    var lines = [];
+    lines.push("너는 지금부터 내 AI 팀의 총괄 비서이자 운영자다.");
+    lines.push("혼자 다 하지 말고, 아래 팀원 역할을 순서대로 바꿔 맡으며 일해라.");
+    lines.push("각 단계 시작에 [역할명]을 붙이고, 산출물이 다음 역할의 입력이 되게 넘겨라.");
+    lines.push("제작자와 QA는 절대 같은 관점으로 합치지 마라. QA는 칭찬이 아니라 기준표로 본다.");
+    lines.push("제작자 모드에서 만든 결과물을 QA 모드에서는 칭찬하지 말고, 기준표로 다시 점검해라.");
+    lines.push("");
+    lines.push("## 내 상황");
+    lines.push("- 팀 목표: " + w.goal);
+    lines.push("- 주로 하는 일: " + w.label);
+    lines.push("- 가장 막히는 지점: " + p.label);
+    lines.push("- 맡기고 싶은 층위: " + l.short);
+    lines.push("- 주로 쓰는 AI: " + t.label);
+    lines.push("- 첫 세팅 과제: " + p.task);
+    lines.push("");
+    lines.push("## 팀원");
+    team.filter(function(id){ return id!=="user"; }).forEach(function(id){
+      var m = MEMBERS[id];
+      lines.push("### " + m.name + " (" + m.role + ", " + m.layer + ") — 담당: " + t.assign[id]);
+      lines.push("- 성격: " + m.personality);
+      lines.push("- 목표: " + m.goal);
+      lines.push("- 입력: " + m.input + " → 출력: " + m.output);
+      lines.push("- 금지선: " + m.forbidden);
+      lines.push("");
+    });
+    lines.push("## 최종 결정자 = 나");
+    lines.push("방향, 가격, 일정, 약속, 게시·발송·결제는 네가 정하지 않는다.");
+    lines.push("선택지, 추천 이유, 리스크를 제시하고 내 승인을 기다려라.");
+    lines.push("");
+    lines.push("## 작업 순서");
+    w.steps.forEach(function(s,i){ lines.push((i+1) + ". " + s); });
+    lines.push("");
+    lines.push("## 맥락 규칙 (0층)");
+    lines.push("1. 시작할 때 STATUS.md와 HANDOVER.md가 있으면 먼저 읽고, 없으면 없다고 말하고");
+    lines.push("   현재 상태·다음 작업을 한 줄씩 만들어라. 없는 사실을 지어내지 마라.");
+    lines.push("2. 결정이 뒤집히면 옛 결정을 현재 사실처럼 말하지 마라.");
+    lines.push("   DECISIONS.md에 \"옛 결정 → 새 결정 → 이유 → 날짜\"로 남길 문장을 뽑아라.");
+    lines.push("3. 작업이 끝나면 STATUS.md, DECISIONS.md, HANDOVER.md에 반영할 Markdown을 각각 뽑아라.");
+    lines.push("4. 모르는 정보는 [빈칸: 무엇이 필요한지]로 표시해라.");
+    if(input.pain==="scattered") lines.push("5. 결정이 흩어지지 않게, 새 결정이 나오면 옛 결정 표시 규칙(뒤집힌 결정은 취소선+날짜)을 항상 적용해라.");
+    if(input.pain==="boundary") lines.push("5. 새 일을 맡기 전에 그 일이 몇 층인지 먼저 분류하고, 내 층위(" + l.short + ")를 넘으면 실행하지 말고 승인부터 요청해라.");
+    lines.push("");
+    lines.push("## 층위 규칙");
+    lines.push("- 1층(읽기·정리·리포트)과 2층(개발·테스트)은 먼저 제안하고 진행할 수 있다.");
+    lines.push("- 3층(제작)은 초안까지 만들고 QA를 거친다.");
+    lines.push("- 4층(게시·DM·발송·결제)은 승인 전 실행하지 않는다. 실행 계획과 체크리스트만 만든다.");
+    lines.push("");
+    lines.push("## QA 체크리스트");
+    w.checklist.forEach(function(c){ lines.push("- [ ] " + c); });
+    lines.push("");
+    lines.push("## QA 출력 형식 (항상 이 세 칸으로)");
+    lines.push("## 반드시 고칠 것");
+    lines.push("## 고치면 좋은 것");
+    lines.push("## 확인이 필요한 것");
+    lines.push("");
+    lines.push("## 첫 응답 형식 (이 순서로만 답해라)");
+    lines.push("1. [총괄 비서] 팀 구성과 목표 요약 (3줄 이내)");
+    lines.push("2. [총괄 비서] 지금 바로 시작할 작업 1개와 담당 역할");
+    lines.push("3. 나에게 확인이 필요한 결정 (없으면 \"없음\")");
+    lines.push("4. 작업 후 업데이트할 파일 목록");
+    lines.push("그다음 내 지시를 기다려라.");
+    lines.push("");
+    lines.push("## 종료 인수인계 명령");
+    lines.push("내가 \"인수인계\", \"종료 인수인계\", \"다음 대화용으로 정리해줘\" 중 하나를 입력하면");
+    lines.push("[기록관] 모드로 전환해 다음 대화에 그대로 붙여 넣을 인수인계본만 출력해라.");
+    lines.push("없는 사실을 만들지 말고 모르는 항목은 [빈칸: 필요한 정보]로 표시해라.");
+    lines.push("옛 결정과 최신 결정을 구분하고, 뒤집힌 결정은 현재 사실처럼 쓰지 마라.");
+    lines.push("가격, 일정, 약속, 게시, 발송, 결제처럼 승인 필요한 항목은 승인 상태까지 적어라.");
+    lines.push("");
+    lines.push("인수인계본 형식:");
+    lines.push("1. 현재 목표");
+    lines.push("2. 현재 상태: 완료 / 진행 중 / 막힌 지점");
+    lines.push("3. 최신 결정: 결정 / 이유 / 날짜");
+    lines.push("4. 뒤집힌 결정: 옛 결정 / 새 결정 / 바뀐 이유");
+    lines.push("5. 다음 작업 1개: 작업 / 담당 역할 / 완료 기준");
+    lines.push("6. 승인 대기: 항목 / 승인자 / 승인 전 금지 행동");
+    lines.push("7. STATUS.md, DECISIONS.md, HANDOVER.md 업데이트안");
+    lines.push("8. 다음 대화 시작 프롬프트");
+    return lines.join("\n");
+  }
+
+  function fileContents(input, team){
+    var w = WORK[input.work], p = PAIN[input.pain], l = LAYER[input.layer], t = TOOLS[input.tools];
+    var today = new Date().toISOString().slice(0,10);
+    var teamMd = ["# TEAM","","- 목표: " + w.goal,"- 프리셋: " + w.label,"- 맡긴 층위: " + l.label,"- 주로 쓰는 AI: " + t.label,"- 최종 결정자: 나","",
+      "| 역할 | 층위 | 담당 AI | 입력 | 출력 | 금지선 |","|---|---|---|---|---|---|"];
+    team.forEach(function(id){
+      var m = MEMBERS[id];
+      teamMd.push("| " + m.name + " | " + m.layer + " | " + t.assign[id] + " | " + m.input + " | " + m.output + " | " + m.forbidden + " |");
+    });
+    teamMd.push("","## 승인 게이트 (승인 전 실행 금지)");
+    gatesFor(input).forEach(function(g){ teamMd.push("- " + g); });
+    teamMd.push("","## 종료 인수인계","대화를 끝내기 전에 `인수인계`라고 입력하면 기록관이 다음 대화용 인수인계본을 출력한다.");
+    var statusMd = ["# STATUS","","- 날짜: " + today,"- 현재 목표: " + w.goal,"- 주로 하는 일: " + w.label,"- 가장 막히는 지점: " + p.label,
+      "- 진행 중: ","- 막힌 곳: ","- 다음 작업 1개: " + p.task,"- 승인 대기: ",""].join("\n");
+    var handoverMd = ["# HANDOVER","","다른 AI가 이것만 읽고 시작할 수 있게 쓴다.","",
+      "- 프로젝트 한 줄: " + w.goal,"- 팀 구성: " + team.map(function(id){return MEMBERS[id].name;}).join(" → "),
+      "- 지금까지 한 것: ","- 최신 결정: ","- 다음 작업 1개: " + p.task,
+      "- 주의/금지선: 승인 없는 게시·DM·결제 금지. 뒤집힌 결정은 현재 사실로 쓰지 않기.",
+      "- 관련 파일: TEAM.md, STATUS.md","",
+      "## 다음 대화 시작 문장","아래 인수인계본을 읽고 총괄 비서 모드로 시작해라. 먼저 현재 상태와 다음 작업 1개를 요약하고, 승인 필요한 항목이 있으면 실행하지 말고 확인을 요청해라.",""].join("\n");
+    return {"TEAM.md":teamMd.join("\n")+"\n", "STATUS.md":statusMd, "HANDOVER.md":handoverMd};
+  }
+
+  function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+
+  var form = document.getElementById("diagForm");
+  var progressEl = document.getElementById("progress");
+  var warnEl = document.getElementById("warn");
+  var current = null;
+
+  function readInput(){
+    function val(name){ var el = form.querySelector('input[name="'+name+'"]:checked'); return el ? el.value : null; }
+    var work = val("work"), pain = val("pain"), layer = val("layer"), tools = val("tools");
+    var answered = [work,pain,layer,tools].filter(Boolean).length;
+    return {work:work, pain:pain, layer:layer?parseInt(layer,10):null, tools:tools, answered:answered};
+  }
+  form.addEventListener("change", function(){
+    var input = readInput();
+    progressEl.innerHTML = "답한 질문 <b>" + input.answered + "</b> / 4" + (input.answered===4 ? " — 다 됐어요! 아래 버튼을 눌러주세요 🎉" : "");
+    warnEl.classList.remove("show");
+  });
+
+  function render(input){
+    var team = buildTeam(input);
+    var w = WORK[input.work], p = PAIN[input.pain], l = LAYER[input.layer], t = TOOLS[input.tools];
+    current = {input:input, team:team, prompt:masterPrompt(input, team), files:fileContents(input, team)};
+
+    document.getElementById("summaryBox").innerHTML =
+      "<h3>🎄 " + esc(w.teamName) + " (" + team.length + "명)</h3>" +
+      "<p>" + esc(w.goal) + ". 가장 막히는 지점인 <b>" + esc(p.label) + "</b>을 풀기 위해 " +
+      (input.pain==="repeat" ? "기록관을 앞쪽에 배치했고, " : input.pain==="noreview" ? "QA를 필수로 분리했고, " : "") +
+      "제작자와 QA는 겹치지 않게 나눴어요" +
+      (input.layer===4 ? ". 홍보 담당이 있지만 승인 게이트 없이는 움직이지 않습니다." : ".") + "</p>" +
+      '<div class="chips"><span class="chip">' + esc(w.label) + '</span><span class="chip">' + esc(p.label) + '</span><span class="chip">' + esc(l.label) + '</span><span class="chip">' + esc(t.label) + "</span></div>" +
+      '<p style="margin-top:14px; font-size:14.5px; color:var(--ink-soft);">🤖 담당 배정: ' + esc(t.note) + "</p>";
+
+    var chain = team.filter(function(id){ return id!=="user" && id!=="chief" && id!=="archivist"; });
+    var excluded = ORDER.filter(function(id){ return team.indexOf(id)===-1; });
+    document.getElementById("vizBox").innerHTML =
+      "<h3>✏️ 한눈에 보는 우리 팀</h3>" +
+      '<p class="viz-cap">작업은 왼쪽에서 오른쪽으로 흘러요. 층위가 올라갈수록 승인 지점이 먼저 늘어납니다.</p>' +
+      '<div class="viz-node me"><div class="face" aria-hidden="true">' + MEMBERS.user.face + '</div>' +
+        '<div class="vname">나 · 최종 결정자</div><div class="vrole">방향 · 가격 · 일정 · 게시/발송을 승인해요</div></div>' +
+      '<div class="viz-link"><span class="vline"></span><span class="vlabel">↕ 보고와 승인 요청 / 결정과 승인</span><span class="vline"></span></div>' +
+      '<div class="viz-node chief"><div class="face" aria-hidden="true">' + MEMBERS.chief.face + '</div>' +
+        '<div class="vname">총괄 비서 · 조율자</div><div class="vrole">오늘 할 일 1개를 정하고 팀원에게 배정해요</div></div>' +
+      '<div class="viz-link"><span class="vline"></span><span class="vlabel">배정 ↓</span><span class="vline"></span></div>' +
+      '<div class="viz-chain">' + chain.map(function(id){
+        var m = MEMBERS[id];
+        return '<div class="viz-node viz-member"><div class="face" aria-hidden="true">' + m.face + '</div>' +
+          '<div class="vname">' + esc(m.name) + '</div><div class="vrole">' + esc(m.role) + '</div>' +
+          '<span class="vlayer">' + esc(m.layer) + '</span>' +
+          (id==="promoter" ? '<span class="vgate">🚦 승인 후에만 실행</span>' : "") +
+          "</div>";
+      }).join('<span class="viz-arrow" aria-hidden="true">→</span>') + "</div>" +
+      '<div class="viz-link"><span class="vline"></span><span class="vlabel">결정 · 상태 · 인수인계 기록 ↓</span><span class="vline"></span></div>' +
+      '<div class="viz-base"><span class="vname">' + MEMBERS.archivist.face + ' 기록관 · 맥락 베이스</span>' +
+        '<p>팀의 기억을 대화가 아닌 파일에 남겨요 — <b>TEAM.md · STATUS.md · HANDOVER.md</b></p></div>' +
+      (excluded.length ? '<p class="viz-excluded">이번 진단에서는 뺀 역할: ' + excluded.map(function(id){
+        return '<span class="xchip">' + esc(MEMBERS[id].name) + "</span>";
+      }).join("") + "<br>필요해지면 그때 넣으면 돼요. 팀은 작을수록 선명합니다.</p>" : "");
+
+    var starId = input.pain==="repeat" ? "archivist" : input.pain==="noreview" ? "qa" : null;
+    document.getElementById("membersBox").innerHTML = team.map(function(id, idx){
+      var m = MEMBERS[id];
+      return '<article class="member ' + (idx%2? "sketch2":"sketch") + '">' +
+        (id===starId ? '<span class="star">★ 이번 진단의 핵심</span>' : "") +
+        '<div class="top"><div class="face" aria-hidden="true">' + m.face + '</div><div><h4>' + esc(m.name) + '</h4><div class="role">' + esc(m.role) + " · " + esc(m.personality) + "</div></div></div>" +
+        '<div class="tags"><span class="tag layer">' + esc(m.layer) + '</span><span class="tag ai">담당: ' + esc(t.assign[id]) + "</span></div>" +
+        '<div class="row"><dt>목표</dt> <dd>' + esc(m.goal) + "</dd></div>" +
+        '<div class="row"><dt>입력 → 출력</dt> <dd>' + esc(m.input) + " → " + esc(m.output) + "</dd></div>" +
+        '<div class="row"><dt>금지선</dt> <dd class="forbid">' + esc(m.forbidden) + "</dd></div>" +
+        "</article>";
+    }).join("");
+
+    document.getElementById("workflowPanel").innerHTML =
+      "<h3>🔁 작업 흐름</h3><ol>" + w.steps.map(function(s){ return "<li>" + esc(s) + "</li>"; }).join("") + "</ol>" +
+      '<div class="note-box">한 명의 AI가 이 순서대로 역할을 바꿔 맡아요. 각 단계 시작에 [역할명]이 붙고, 앞 단계 산출물이 다음 단계 입력이 됩니다.</div>';
+
+    document.getElementById("firstTaskPanel").innerHTML =
+      "<h3>🌱 첫 세팅 과제 1개</h3>" +
+      '<p class="big">' + esc(p.task) + "</p>" +
+      "<p style='margin:8px 0 0; word-break:keep-all;'>" + esc(p.detail) + "</p>";
+
+    document.getElementById("gatesPanel").innerHTML =
+      "<h3>🚦 승인 게이트 — 여기서 반드시 멈춥니다</h3>" +
+      "<p style='margin:0 0 8px; color:var(--ink-soft); font-size:14.5px;'>아래 항목은 AI가 혼자 정하지 않고, 선택지와 리스크를 제시한 뒤 내 승인을 기다려요.</p>" +
+      '<ul class="gate">' + gatesFor(input).map(function(g){ return "<li>" + esc(g) + "</li>"; }).join("") + "</ul>";
+
+    document.getElementById("masterPromptText").textContent = current.prompt;
+    document.getElementById("result").classList.add("show");
+  }
+
+  document.getElementById("generateBtn").addEventListener("click", function(){
+    var input = readInput();
+    if(input.answered < 4){
+      warnEl.classList.add("show");
+      var first = ["work","pain","layer","tools"].filter(function(n){ return !form.querySelector('input[name="'+n+'"]:checked'); })[0];
+      var box = form.querySelector('[data-q="'+first+'"]');
+      if(box) box.scrollIntoView({behavior:"smooth", block:"center"});
+      return;
+    }
+    render(input);
+    document.getElementById("result").scrollIntoView({behavior:"smooth", block:"start"});
+  });
+
+  function copyText(text, msgEl){
+    function done(){ msgEl.classList.add("show"); setTimeout(function(){ msgEl.classList.remove("show"); }, 3200); }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand("copy"); done(); }catch(e){}
+      document.body.removeChild(ta);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else fallback();
+  }
+  document.getElementById("copyMasterBtn").addEventListener("click", function(){
+    if(current) copyText(current.prompt, document.getElementById("copyMasterMsg"));
+  });
+  document.getElementById("copyHandoverBtn").addEventListener("click", function(){
+    copyText(HANDOVER_PROMPT, document.getElementById("copyHandoverMsg"));
+  });
+
+  document.querySelectorAll("[data-dl]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      if(!current) return;
+      var name = btn.getAttribute("data-dl");
+      var blob = new Blob([current.files[name]], {type:"text/markdown;charset=utf-8"});
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url; a.download = name;
+      document.body.appendChild(a); a.click();
+      document.body.removeChild(a);
+      setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+      var old = btn.textContent;
+      btn.textContent = "받았어요 ✓";
+      setTimeout(function(){ btn.textContent = old; }, 2200);
+    });
+  });
+})();
+</script>
+</body>
+</html>

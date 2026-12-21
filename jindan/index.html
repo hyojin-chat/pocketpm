@@ -102,7 +102,7 @@
 
   #result{display:none;}
   #result.show{display:block;}
-  .summary{padding:24px 26px; background:var(--green-soft);}
+  .summary{padding:20px 24px 18px; background:var(--green-soft);}
   .summary h3{font-size:28px; margin:0 0 8px;}
   .summary p{margin:0; word-break:keep-all;}
   .chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px;}
@@ -169,22 +169,22 @@
   .boundary li{margin:5px 0; word-break:keep-all;}
   .free-col{background:var(--green-soft);}
   /* 팀 조직도 시각화 */
-  .viz{padding:24px 20px 20px; margin-top:18px; background:var(--paper2);}
-  .viz h3{font-size:26px; margin:0; text-align:center;}
-  .viz .viz-cap{text-align:center; color:var(--ink-soft); font-size:14px; margin:4px 0 18px; word-break:keep-all;}
+  .viz{padding:18px 18px 16px; margin-top:14px; background:var(--paper2);}
+  .viz h3{font-size:25px; margin:0; text-align:center;}
+  .viz .viz-cap{text-align:center; color:var(--ink-soft); font-size:13.5px; margin:3px 0 12px; word-break:keep-all;}
   .viz-node{border:2px solid var(--line); background:var(--card); box-shadow:var(--shadow);
-    border-radius:255px 15px 225px 15px/15px 225px 15px 255px; padding:12px 18px; text-align:center;}
-  .viz-node .face{width:46px; height:46px; margin:0 auto 4px; border:2px solid var(--line); background:var(--paper2);
-    border-radius:52% 48% 55% 45%/48% 55% 45% 52%; display:flex; align-items:center; justify-content:center; font-size:22px;}
-  .viz-node .vname{font-family:"Gaegu"; font-weight:700; font-size:22px; line-height:1.15;}
+    border-radius:255px 15px 225px 15px/15px 225px 15px 255px; padding:9px 16px; text-align:center;}
+  .viz-node .face{width:40px; height:40px; margin:0 auto 3px; border:2px solid var(--line); background:var(--paper2);
+    border-radius:52% 48% 55% 45%/48% 55% 45% 52%; display:flex; align-items:center; justify-content:center; font-size:20px;}
+  .viz-node .vname{font-family:"Gaegu"; font-weight:700; font-size:21px; line-height:1.15;}
   .viz-node .vrole{color:var(--ink-soft); font-size:12.5px; line-height:1.4; word-break:keep-all;}
   .viz-node.me{background:var(--gold-soft); max-width:340px; margin:0 auto; transform:rotate(-.5deg);}
   .viz-node.chief{background:var(--green-soft); max-width:340px; margin:0 auto; transform:rotate(.5deg);}
-  .viz-link{display:flex; flex-direction:column; align-items:center; gap:1px; padding:3px 0;}
-  .viz-link .vline{width:0; height:22px; border-left:3px dashed var(--red);}
+  .viz-link{display:flex; flex-direction:column; align-items:center; gap:1px; padding:2px 0;}
+  .viz-link .vline{width:0; height:13px; border-left:3px dashed var(--red);}
   .viz-link .vlabel{font-family:"Gaegu"; font-weight:700; font-size:15.5px; color:var(--red); line-height:1.2; text-align:center;}
   .viz-chain{display:flex; flex-wrap:wrap; align-items:stretch; justify-content:center; gap:6px;}
-  .viz-member{flex:1 1 100px; min-width:88px; max-width:140px; padding:12px 8px 10px;}
+  .viz-member{flex:1 1 100px; min-width:88px; max-width:140px; padding:10px 8px 8px;}
   .viz-member:nth-child(odd){transform:rotate(-.7deg)} .viz-member:nth-child(even){transform:rotate(.7deg)}
   .viz-member .vname{font-size:20px;}
   .viz-member .vlayer{display:inline-block; margin-top:6px; font-size:11.5px; font-weight:700;
@@ -192,14 +192,29 @@
   .viz-member .vgate{display:block; margin-top:6px; font-size:11.5px; font-weight:900; color:var(--red);}
   .viz-arrow{align-self:center; flex:none; width:18px; text-align:center; color:var(--red);
     font-family:"Gaegu"; font-weight:700; font-size:22px;}
-  .viz-base{margin-top:4px; border:2px dashed var(--blue); background:var(--blue-soft);
-    border-radius:15px 225px 15px 255px/225px 15px 255px 15px; padding:14px 18px; text-align:center;}
-  .viz-base .vname{font-family:"Gaegu"; font-weight:700; font-size:23px;}
-  .viz-base p{margin:2px 0 0; font-size:13.5px; color:var(--ink-soft); word-break:keep-all;}
+  .viz-base{margin-top:2px; border:2px dashed var(--blue); background:var(--blue-soft);
+    border-radius:15px 225px 15px 255px/225px 15px 255px 15px; padding:11px 16px; text-align:center;}
+  .viz-base .vname{font-family:"Gaegu"; font-weight:700; font-size:22px;}
+  .viz-base p{margin:2px 0 0; font-size:13px; color:var(--ink-soft); word-break:keep-all;}
   .viz-base p b{color:var(--ink);}
-  .viz-excluded{margin:16px 0 0; text-align:center; font-size:13px; color:var(--ink-soft); word-break:keep-all;}
-  .viz-excluded .xchip{display:inline-block; border:1.5px dashed var(--ink-soft); border-radius:999px;
+  .xchip{display:inline-block; border:1.5px dashed var(--ink-soft); border-radius:999px;
     padding:0 10px; margin:2px 2px; text-decoration:line-through; opacity:.75;}
+  .excluded-line{margin:14px 0 0; font-size:13.5px; color:var(--ink-soft); word-break:keep-all;}
+
+  /* 간략 구조: 팀원 한 줄 목록 + 자세히 토글 */
+  .brief{padding:16px 20px 14px; margin-top:14px;}
+  .brief h3{font-size:23px; margin:0 0 10px;}
+  .brief-list{list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:8px;}
+  .brief-list li{display:inline-flex; align-items:center; gap:7px; border:2px solid var(--line); background:var(--paper2);
+    border-radius:255px 15px 225px 15px/15px 225px 15px 255px; padding:4px 13px; font-size:14.5px; line-height:1.4;}
+  .brief-list li:nth-child(odd){transform:rotate(-.4deg)} .brief-list li:nth-child(even){transform:rotate(.4deg)}
+  .brief-list b{font-family:"Gaegu"; font-size:18px; line-height:1.2;}
+  .brief-list .brole{color:var(--ink-soft);}
+  .brief-list .bstar{color:var(--red); font-weight:900; font-size:12.5px; white-space:nowrap;}
+  .detail-toggle-row{text-align:center; margin:20px 0 2px;}
+  .detail-toggle-row .hint{margin:8px auto 0; font-size:13.5px; color:var(--ink-soft); word-break:keep-all; max-width:520px;}
+  #detailBox[hidden]{display:none;}
+  .detail-close-row{text-align:center; margin-top:20px;}
 
   /* PocketPM 홍보 */
   .pocketpm{margin-top:16px; padding:22px 24px; background:var(--blue-soft);
@@ -306,15 +321,27 @@
 
   <section id="result" aria-live="polite">
     <div class="sec-head"><span class="no">2</span><h2>짜잔, 내 AI 팀이에요</h2></div>
-    <p class="sec-sub">진단 결과에 맞게 팀원을 넣고 뺐어요. 답을 바꾸고 다시 짜도 돼요.</p>
+    <p class="sec-sub">먼저 간략한 팀 구조만 보여드려요. 팀원 카드와 작업 흐름은 “자세히 보기”를 누르면 펼쳐져요.</p>
 
     <div class="summary sketch" id="summaryBox"></div>
     <div class="viz sketch2" id="vizBox" aria-label="내 AI 팀 조직도"></div>
-    <div class="members" id="membersBox"></div>
+    <div class="brief sketch" id="briefBox" aria-label="팀원 이름과 역할 한 줄 목록"></div>
 
-    <div class="panel sketch2" id="workflowPanel"></div>
-    <div class="panel sketch first-task" id="firstTaskPanel"></div>
-    <div class="panel sketch2" id="gatesPanel"></div>
+    <div class="detail-toggle-row">
+      <button type="button" class="btn ghost" id="detailToggleBtn" aria-expanded="false" aria-controls="detailBox">자세히 보기 ↓</button>
+      <p class="hint" id="detailHint">팀원 상세 카드, 작업 흐름, 첫 세팅 과제, 승인 게이트 설명이 펼쳐져요.</p>
+    </div>
+
+    <div id="detailBox" hidden>
+      <div class="panel sketch" id="detailIntroBox"></div>
+      <div class="members" id="membersBox"></div>
+      <div class="panel sketch2" id="workflowPanel"></div>
+      <div class="panel sketch first-task" id="firstTaskPanel"></div>
+      <div class="panel sketch2" id="gatesPanel"></div>
+      <div class="detail-close-row">
+        <button type="button" class="btn ghost small" id="detailCloseBtn" aria-expanded="false" aria-controls="detailBox">자세히 접기 ↑</button>
+      </div>
+    </div>
 
     <div class="sec-head" style="margin-top:44px;"><span class="no">3</span><h2>복사해서 내 AI에 붙여 넣으세요</h2></div>
     <p class="sec-sub" id="masterPromptSub">아래 마스터 주입 프롬프트 전체를 복사해 쓰는 AI의 새 대화에 붙여 넣으면, 한 명의 AI가 팀원 역할을 순서대로 바꿔 맡으며 일하기 시작해요.</p>
@@ -590,17 +617,26 @@
     var w = WORK[input.work], p = PAIN[input.pain], l = LAYER[input.layer], t = TOOLS[input.tools];
     current = {input:input, team:team, prompt:masterPrompt(input, team)};
 
+    var starId = input.pain==="repeat" ? "archivist" : input.pain==="noreview" ? "qa" : null;
+    var excluded = ORDER.filter(function(id){ return team.indexOf(id)===-1; });
+
     document.getElementById("summaryBox").innerHTML =
       "<h3>🎄 " + esc(w.teamName) + " (" + team.length + "명)</h3>" +
-      "<p>" + esc(w.goal) + ". 가장 막히는 지점인 <b>" + esc(p.label) + "</b>을 풀기 위해 " +
+      "<p>" + esc(w.goal) + ".</p>" +
+      '<div class="chips"><span class="chip">' + esc(w.label) + '</span><span class="chip">' + esc(p.label) + '</span><span class="chip">' + esc(l.label) + '</span><span class="chip">' + esc(t.label) + "</span></div>";
+
+    document.getElementById("detailIntroBox").innerHTML =
+      "<h3>✏️ 왜 이렇게 짰어요?</h3>" +
+      "<p style='margin:0; word-break:keep-all;'>가장 막히는 지점인 <b>" + esc(p.label) + "</b>을 풀기 위해 " +
       (input.pain==="repeat" ? "기록관을 앞쪽에 배치했고, " : input.pain==="noreview" ? "QA를 필수로 분리했고, " : "") +
       "제작자와 QA는 겹치지 않게 나눴어요" +
       (input.layer===4 ? ". 홍보 담당이 있지만 승인 게이트 없이는 움직이지 않습니다." : ".") + "</p>" +
-      '<div class="chips"><span class="chip">' + esc(w.label) + '</span><span class="chip">' + esc(p.label) + '</span><span class="chip">' + esc(l.label) + '</span><span class="chip">' + esc(t.label) + "</span></div>" +
-      '<p style="margin-top:14px; font-size:14.5px; color:var(--ink-soft);">🤖 담당 배정: ' + esc(t.note) + "</p>";
+      '<p style="margin:12px 0 0; font-size:14.5px; color:var(--ink-soft); word-break:keep-all;">🤖 담당 배정: ' + esc(t.note) + "</p>" +
+      (excluded.length ? '<p class="excluded-line">이번 진단에서는 뺀 역할: ' + excluded.map(function(id){
+        return '<span class="xchip">' + esc(MEMBERS[id].name) + "</span>";
+      }).join("") + "<br>필요해지면 그때 넣으면 돼요. 팀은 작을수록 선명합니다.</p>" : "");
 
     var chain = team.filter(function(id){ return id!=="user" && id!=="chief" && id!=="archivist"; });
-    var excluded = ORDER.filter(function(id){ return team.indexOf(id)===-1; });
     document.getElementById("vizBox").innerHTML =
       "<h3>✏️ 한눈에 보는 우리 팀</h3>" +
       '<p class="viz-cap">작업은 왼쪽에서 오른쪽으로 흘러요. 층위가 올라갈수록 승인 지점이 먼저 늘어납니다.</p>' +
@@ -620,12 +656,15 @@
       }).join('<span class="viz-arrow" aria-hidden="true">→</span>') + "</div>" +
       '<div class="viz-link"><span class="vline"></span><span class="vlabel">결정 · 현재 상태 정리 ↓</span><span class="vline"></span></div>' +
       '<div class="viz-base"><span class="vname">' + MEMBERS.archivist.face + ' 기록관 · 맥락 정리</span>' +
-        '<p>결정과 현재 상태를 정리해, 새 대화나 다른 AI에서도 <b>포켓피엠으로 맥락을 이어갈 수 있게</b> 해요</p></div>' +
-      (excluded.length ? '<p class="viz-excluded">이번 진단에서는 뺀 역할: ' + excluded.map(function(id){
-        return '<span class="xchip">' + esc(MEMBERS[id].name) + "</span>";
-      }).join("") + "<br>필요해지면 그때 넣으면 돼요. 팀은 작을수록 선명합니다.</p>" : "");
+        '<p>결정과 현재 상태를 정리해, 새 대화나 다른 AI에서도 <b>포켓피엠으로 맥락을 이어갈 수 있게</b> 해요</p></div>';
 
-    var starId = input.pain==="repeat" ? "archivist" : input.pain==="noreview" ? "qa" : null;
+    document.getElementById("briefBox").innerHTML =
+      "<h3>👥 팀원 한 줄 소개</h3>" +
+      '<ul class="brief-list">' + team.map(function(id){
+        var m = MEMBERS[id];
+        return "<li><span aria-hidden=\"true\">" + m.face + "</span><b>" + esc(m.name) + '</b><span class="brole">· ' + esc(m.role) + "</span>" +
+          (id===starId ? '<span class="bstar">★ 핵심</span>' : "") + "</li>";
+      }).join("") + "</ul>";
     document.getElementById("membersBox").innerHTML = team.map(function(id, idx){
       var m = MEMBERS[id];
       return '<article class="member ' + (idx%2? "sketch2":"sketch") + '">' +
@@ -666,8 +705,30 @@
       '<ul class="gate">' + gatesFor(input).map(function(g){ return "<li>" + esc(g) + "</li>"; }).join("") + "</ul>";
 
     document.getElementById("masterPromptText").textContent = current.prompt;
+    setDetail(false);
     document.getElementById("result").classList.add("show");
   }
+
+  var detailBox = document.getElementById("detailBox");
+  var detailToggleBtn = document.getElementById("detailToggleBtn");
+  var detailCloseBtn = document.getElementById("detailCloseBtn");
+  var detailHint = document.getElementById("detailHint");
+  function setDetail(open){
+    detailBox.hidden = !open;
+    detailToggleBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    detailCloseBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    detailToggleBtn.textContent = open ? "자세히 접기 ↑" : "자세히 보기 ↓";
+    detailHint.textContent = open
+      ? "자세한 내용이 펼쳐졌어요. 다시 누르면 간략한 구조만 남아요."
+      : "팀원 상세 카드, 작업 흐름, 첫 세팅 과제, 승인 게이트 설명이 펼쳐져요.";
+  }
+  detailToggleBtn.addEventListener("click", function(){
+    setDetail(detailBox.hidden);
+  });
+  detailCloseBtn.addEventListener("click", function(){
+    setDetail(false);
+    detailToggleBtn.scrollIntoView({behavior:"smooth", block:"center"});
+  });
 
   document.getElementById("generateBtn").addEventListener("click", function(){
     var input = readInput();

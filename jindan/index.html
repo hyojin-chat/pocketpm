@@ -150,11 +150,6 @@
   .copy-row{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:16px;}
   .copied{font-family:"Gaegu"; font-weight:700; font-size:18px; color:var(--green); opacity:0; transition:opacity .2s;}
   .copied.show{opacity:1;}
-  .dl-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:14px;}
-  @media (max-width:640px){ .dl-grid{grid-template-columns:1fr;} }
-  .dl{padding:16px; text-align:center;}
-  .dl .fname{font-family:ui-monospace,monospace; font-weight:700; font-size:16px;}
-  .dl p{color:var(--ink-soft); font-size:13.5px; margin:6px 0 12px; word-break:keep-all;}
 
   .steps{display:grid; grid-template-columns:repeat(3,1fr); gap:14px;}
   @media (max-width:720px){ .steps{grid-template-columns:1fr;} }
@@ -218,13 +213,6 @@
   @media (prefers-color-scheme: dark){ .pocketpm .btn{color:#16222e;} }
   @media (max-width:560px){ .pocketpm .btn{width:100%;} }
 
-  /* 기본 파일 3개 설명 */
-  .file-explain{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:14px;}
-  @media (max-width:640px){ .file-explain{grid-template-columns:1fr;} }
-  .file-explain .fe{border:2px dashed var(--gold); border-radius:14px; padding:13px 16px; background:var(--paper2);}
-  .file-explain .fe b.hand{font-size:20px; display:block; margin-bottom:3px;}
-  .file-explain .fe p{margin:0; font-size:14px; color:var(--ink-soft); word-break:keep-all;}
-  .file-explain .fe p b{color:var(--ink);}
 
   /* 새해 선물 예약 */
   .reserve-col{background:var(--gold-soft);}
@@ -247,7 +235,7 @@
   <header class="hero sketch">
     <span class="badge">🎄 12월 23일 ~ 25일 · 크리스마스 선물</span>
     <h1>혼자 일하는데,<br><span class="hl">AI 팀<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9 Q 60 2 110 7 T 197 5" fill="none" stroke="var(--red)" stroke-width="4" stroke-linecap="round"/></svg></span>이 있으면<br>어떨까요?</h1>
-    <p class="lead">질문 4개에 답하고 <b>클릭 한 번</b>이면, 지금 쓰는 AI에 그대로 붙여 넣을 수 있는 <b>나만의 AI 팀</b>이 짜집니다. 총괄 비서가 조율하고, 제작자가 만들고, QA가 검수하고, 기록관이 기억합니다.</p>
+    <p class="lead">질문 4개에 답하고 <b>클릭 한 번</b>이면, 지금 쓰는 AI에 그대로 붙여 넣을 수 있는 <b>나만의 AI 팀</b>이 짜집니다. 총괄 비서가 조율하고, 제작자가 만들고, QA가 검수하고, 기록관이 결정과 현재 상태를 정리합니다.</p>
     <div class="doodles" aria-hidden="true">
       <div class="doodle"><div class="face">🧑‍💼</div><span>총괄 비서</span></div>
       <div class="doodle"><div class="face">🔍</div><span>리서처</span></div>
@@ -339,27 +327,6 @@
       <pre class="prompt" id="masterPromptText"></pre>
     </div>
 
-    <div class="panel sketch2">
-      <h3>🗂️ 기본 파일 3개 — 프롬프트 말고, 왜 또 받나요?</h3>
-      <div class="file-explain">
-        <div class="fe"><b class="hand">📋 프롬프트는 “오늘 깨우는 주문”</b>
-          <p>복사해서 붙여 넣으면 <b>그 대화 안에서</b> 팀이 바로 일하기 시작해요. 가볍게 써보기엔 프롬프트 하나로 충분합니다.</p></div>
-        <div class="fe"><b class="hand">🗂️ 파일 3개는 “팀의 기억”</b>
-          <p>새 대화를 열거나 AI를 바꿔도 <b>다음 대화에서 팀이 기억하게</b> 남기는 기록이에요. 파일이 있으면 매번 처음부터 다시 설명하지 않아도 됩니다.</p></div>
-      </div>
-      <p style="margin:14px 0 0; color:var(--ink-soft); font-size:14.5px; word-break:keep-all;">진단 결과가 이미 채워져 있어요. 받은 파일은 쓰는 AI의 <b style="color:var(--ink);">Project에 넣어두거나</b>, 메모 앱·폴더에 <b style="color:var(--ink);">복사해 보관</b>하세요. 새 대화에서는 이 파일들(또는 인수인계본)만 붙여 넣으면 팀이 이어서 일합니다.</p>
-      <div class="dl-grid">
-        <div class="dl sketch"><div class="fname">TEAM.md</div><p><b>누가 무슨 역할인지</b><br>팀 구성과 각자의 금지선</p><button type="button" class="btn ghost small" data-dl="TEAM.md">다운로드</button></div>
-        <div class="dl sketch2"><div class="fname">STATUS.md</div><p><b>지금 어디까지 왔는지</b><br>현재 목표와 다음 작업 1개</p><button type="button" class="btn ghost small" data-dl="STATUS.md">다운로드</button></div>
-        <div class="dl sketch"><div class="fname">HANDOVER.md</div><p><b>다음 AI·다음 대화가 이어받을 것</b><br>인수인계 요약과 시작 문장</p><button type="button" class="btn ghost small" data-dl="HANDOVER.md">다운로드</button></div>
-      </div>
-      <div class="note-box">대화를 끝내기 전에는 <code class="k">인수인계</code>라고 입력하세요. 기록관이 다음 대화에 그대로 붙여 넣을 요약본을 뽑아줘서, 매번 처음부터 설명하지 않아도 팀이 이어서 일합니다.
-        <div class="copy-row">
-          <button type="button" class="btn ghost small" id="copyHandoverBtn">종료 인수인계 프롬프트 복사</button>
-          <span class="copied" id="copyHandoverMsg">복사됐어요 ✓</span>
-        </div>
-      </div>
-    </div>
   </section>
 
   <section>
@@ -367,16 +334,16 @@
     <p class="sec-sub" id="howToSub">실제 멀티 에이전트가 생기는 건 아니에요. 한 명의 AI가 역할을 순서대로 바꿔 맡는 방식이라, 무료 플랜에서도 바로 돌아갑니다.</p>
     <div class="steps">
       <div class="step sketch"><div class="n">하나</div><h3>일반 챗에 붙여 넣기</h3><p id="stepOneText">복사한 프롬프트를 <b>새 대화에 그대로 붙여 넣으세요.</b> 총괄 비서가 팀을 요약하고, 작업을 주면 PM → 제작자 → QA → 기록관 순서로 역할을 바꿔 맡습니다. 제작과 검수가 분리되는 것만으로도 결과물이 달라져요.</p></div>
-      <div class="step sketch2"><div class="n">둘</div><h3>계속 쓰려면 Project에</h3><p>새 대화를 열면 프롬프트가 유지된다고 보장할 수 없어요. 계속 쓰려면 <b>Project를 하나 만들고</b> 마스터 프롬프트와 파일 3개를 넣어두세요. 파일이 자동으로 저장되지는 않으니, 기록관이 뽑아준 업데이트 문장은 복사해 보관하세요.</p></div>
-      <div class="step sketch"><div class="n">셋</div><h3>끝내기 전 “인수인계”</h3><p>대화를 닫기 전에 <code class="k">인수인계</code>라고 입력하면 다음 대화용 요약본을 받아요. 역할이 흐려질 땐 <code class="k">시작</code> <code class="k">검수</code> <code class="k">기록</code> 같은 짧은 명령으로 다시 잡아주세요.</p></div>
+      <div class="step sketch2"><div class="n">둘</div><h3>새 대화·다른 AI로 옮길 때</h3><p>AI를 바꾸거나 새 대화를 열면 맥락이 끊기기 쉬워요. 그럴 땐 <b>포켓피엠으로 팀 맥락을 이어가세요.</b> 매번 처음부터 다시 설명하지 않고 하던 일을 계속할 수 있어요.</p></div>
+      <div class="step sketch"><div class="n">셋</div><h3>역할이 흐려질 때 다시 잡기</h3><p>역할이 흐려질 땐 <code class="k">시작</code> <code class="k">검수</code> <code class="k">기록</code> 같은 짧은 명령으로 다시 잡아주세요. 결정이 바뀌면 옛 결정과 새 결정을 구분해 남기게 하세요.</p></div>
     </div>
-    <div class="note-box" style="margin-top:16px;">💡 무료 플랜은 사용량 제한이 있어요. 긴 프롬프트를 매번 새로 붙이면 금방 닳으니, <b>한 대화 안에서 이어서 쓰고</b> 새 대화에서는 인수인계본만 붙여 넣는 짧은 방식을 추천해요.</div>
+    <div class="note-box" style="margin-top:16px;">💡 무료 플랜은 사용량 제한이 있어요. 긴 프롬프트를 매번 새로 붙이면 금방 닳으니, <b>한 대화 안에서 이어서 쓰고</b> 새 대화나 다른 AI로 옮길 때는 포켓피엠으로 맥락을 이어가세요.</div>
 
     <div class="pocketpm sketch">
       <div class="pp-text">
-        <span class="pp-tag">맥락을 들고 이동할 때</span>
+        <span class="pp-tag">맥락 연결은 포켓피엠으로</span>
         <h3>바로 이때, 포켓피엠을 써주세요</h3>
-        <p>AI를 바꾸거나 다음 대화로 팀 맥락을 넘길 때가 제일 잘 잃어버리는 순간이에요. 인수인계본과 결정 기록을 <b>PocketPM(포켓피엠)</b>으로 들고 이동하면, 매번 처음부터 설명하지 않고 팀이 하던 일을 그대로 이어갈 수 있어요.</p>
+        <p>AI를 바꾸거나 새 대화를 열 때가 팀 맥락을 제일 잘 잃어버리는 순간이에요. 그럴 땐 처음부터 다시 설명하지 말고, <b>PocketPM(포켓피엠)</b>으로 팀 맥락을 이어가세요. 여러 AI를 나눠 쓰는 경우도 마찬가지예요. 역할마다 담당 AI가 달라도, 맥락은 포켓피엠으로 넘기면 하던 일을 그대로 이어갈 수 있어요.</p>
       </div>
       <a class="btn" href="https://hyojin-chat.github.io/pocketpm/?utm_source=team&utm_campaign=Christtopp" data-goatcounter-click="christtopp" target="_blank" rel="noopener noreferrer">포켓피엠 써보기 →</a>
     </div>
@@ -393,8 +360,8 @@
         <ul>
           <li>진단 4문항과 내 팀 재조합</li>
           <li>팀원 카드, 작업 흐름, 승인 게이트</li>
-          <li>마스터 주입 프롬프트 1개 (인수인계 명령 포함)</li>
-          <li>기본 파일 3개 — TEAM / STATUS / HANDOVER</li>
+          <li>마스터 주입 프롬프트 1개</li>
+          <li>AI를 바꿀 때 맥락을 잇는 포켓피엠 안내</li>
         </ul>
       </div>
       <div class="col sketch2 reserve-col">
@@ -427,11 +394,11 @@
 
   var MEMBERS = {
     user:       {name:"나 (사용자)", face:"🙋", role:"최종 결정자", layer:"전 층위", personality:"방향을 정하고 승인한다", goal:"방향·가격·일정·게시·발송 승인", input:"선택지, 추천 이유, 리스크", output:"결정과 승인", forbidden:"— (최종 결정은 언제나 나)"},
-    chief:      {name:"총괄 비서", face:"🧑‍💼", role:"운영자", layer:"전 층위", personality:"다정하지만 흐릿하지 않다. 먼저 챙기되 돈·게시·발송은 승인받는다", goal:"목표·현재 상태·다음 작업 유지", input:"STATUS / HANDOVER / 요청", output:"오늘 할 일 1개, 배정, 승인 요청", forbidden:"최종 결정 대행, 승인 없는 실행"},
-    archivist:  {name:"기록관", face:"📚", role:"맥락 관리자", layer:"0층", personality:"조용하고 정확하다. 옛 결정과 최신 결정을 구분한다", goal:"기억을 대화가 아닌 파일에 남김", input:"대화 / 최종본 / 결정", output:"STATUS·DECISIONS·HANDOVER 업데이트안", forbidden:"뒤집힌 결정을 현재 사실로 기록"},
+    chief:      {name:"총괄 비서", face:"🧑‍💼", role:"운영자", layer:"전 층위", personality:"다정하지만 흐릿하지 않다. 먼저 챙기되 돈·게시·발송은 승인받는다", goal:"목표·현재 상태·다음 작업 유지", input:"현재 상태 / 다음 작업 / 요청", output:"오늘 할 일 1개, 배정, 승인 요청", forbidden:"최종 결정 대행, 승인 없는 실행"},
+    archivist:  {name:"기록관", face:"📚", role:"맥락 관리자", layer:"0층", personality:"조용하고 정확하다. 옛 결정과 최신 결정을 구분한다", goal:"결정과 현재 상태를 정리해 맥락이 끊기지 않게 함", input:"대화 / 최종본 / 결정", output:"최신 결정·현재 상태·다음 작업 정리", forbidden:"뒤집힌 결정을 현재 사실로 기록"},
     researcher: {name:"리서처", face:"🔍", role:"리포트 담당", layer:"1층", personality:"호기심 많지만 출처를 남긴다", goal:"근거 있는 조사·분석", input:"질문 / 링크 / 지표", output:"리포트, 인사이트, 다음 실험", forbidden:"출처 없는 숫자를 사실로 제시"},
-    pm:         {name:"PM", face:"🧭", role:"기획 담당", layer:"1–2층", personality:"질문이 많고 범위를 줄이는 데 강하다", goal:"목표를 구조·순서·완료 기준으로 변환", input:"목표 / 리서치 / STATUS", output:"기획안, 작업 목록, 결정 필요 항목", forbidden:"최종 방향 단독 확정"},
-    architect:  {name:"아키텍트", face:"🏗️", role:"시스템 설계자", layer:"2층", personality:"도구보다 흐름을 먼저 보고 실패 지점을 표시한다", goal:"도구·파일·층위 연결 설계", input:"기획안 / 도구 / 맥락 구조", output:"구조도, 세팅 순서, 테스트 기준", forbidden:"검증 없이 실행층 연결"},
+    pm:         {name:"PM", face:"🧭", role:"기획 담당", layer:"1–2층", personality:"질문이 많고 범위를 줄이는 데 강하다", goal:"목표를 구조·순서·완료 기준으로 변환", input:"목표 / 리서치 / 현재 상태", output:"기획안, 작업 목록, 결정 필요 항목", forbidden:"최종 방향 단독 확정"},
+    architect:  {name:"아키텍트", face:"🏗️", role:"시스템 설계자", layer:"2층", personality:"도구보다 흐름을 먼저 보고 실패 지점을 표시한다", goal:"도구·맥락·층위 연결 설계", input:"기획안 / 도구 / 맥락 구조", output:"구조도, 세팅 순서, 테스트 기준", forbidden:"검증 없이 실행층 연결"},
     maker:      {name:"제작자", face:"🛠️", role:"제작 담당", layer:"3층", personality:"손이 빠르지만 가정과 빈칸을 숨기지 않는다", goal:"기획안을 결과물로 제작", input:"기획안 / RULES / 자료", output:"초안, 가정 목록, 빈칸", forbidden:"자기 결과물 최종 검수 선언"},
     qa:         {name:"QA", face:"✅", role:"검수 담당", layer:"3–4층", personality:"칭찬보다 기준표를 먼저 본다", goal:"오류·누락·과장·규칙 위반 탐지", input:"초안 / 체크리스트 / RULES", output:"반드시 고칠 것 / 고치면 좋은 것 / 확인 필요", forbidden:"기준 없는 취향 반려"},
     promoter:   {name:"홍보 담당", face:"📣", role:"실행 담당", layer:"4층", personality:"빠르지만 계정 리스크를 안다", goal:"승인된 결과물을 게시·홍보 흐름에 연결", input:"승인 최종본 / 일정 / 규칙", output:"게시 계획, 발송 전 체크, 결과 리포트 요청", forbidden:"승인 없는 게시·DM"}
@@ -445,8 +412,8 @@
       checklist:["첫 3초에 문제/결과가 보이는가","저장할 구조(순서·표·체크리스트)가 있는가","과장된 성과 약속이 없는가","CTA가 하나인가","게시 전 최종본 승인을 받았는가"]},
     product:  {label:"제품·개발", teamName:"제품·개발 팀", goal:"제품/자동화 시스템을 맥락이 끊기지 않게 설계·구현·검증한다",
       base:["pm","architect","maker","qa"],
-      steps:["현재 상태와 목표 확인 (총괄 비서)","범위와 완료 기준 확정 (PM)","파일·도구·층위 설계 (아키텍트)","구현/테스트 (제작자)","실패 지점·회귀 검수 (QA)","사용자 승인","결정·인수인계 기록 (기록관)"],
-      checklist:["완료 기준이 테스트 가능한가","옛 결정과 최신 결정이 구분되는가","실패 시 멈추는 지점이 있는가","비밀값·개인정보가 새지 않는가","다른 AI가 HANDOVER만으로 이어받는가"]},
+      steps:["현재 상태와 목표 확인 (총괄 비서)","범위와 완료 기준 확정 (PM)","도구·맥락·층위 설계 (아키텍트)","구현/테스트 (제작자)","실패 지점·회귀 검수 (QA)","사용자 승인","결정·현재 상태 정리 (기록관)"],
+      checklist:["완료 기준이 테스트 가능한가","옛 결정과 최신 결정이 구분되는가","실패 시 멈추는 지점이 있는가","비밀값·개인정보가 새지 않는가","결정과 현재 상태가 정리돼 있는가"]},
     research: {label:"조사·리포트", teamName:"조사·리포트 팀", goal:"출처 있는 조사로 의사결정 재료를 만든다",
       base:["researcher","pm","qa"],
       steps:["질문과 판단 기준 확정 (PM)","자료 수집 (리서처)","구조화와 인사이트 (리서처·PM)","출처·최신성·추측 분리 검수 (QA)","사용자 결정","결정 기록 (기록관)"],
@@ -458,8 +425,8 @@
   };
 
   var PAIN = {
-    repeat:    {label:"매번 다시 설명함", task:"STATUS.md와 HANDOVER.md 만들기",
-      detail:"기록관을 팀 앞쪽에 배치했어요. 첫 대화에서 지금 목표·진행 중·다음 작업 1개를 적어 두 파일의 첫 버전을 만드는 게 첫 과제예요. 그다음부터는 새 대화에 인수인계본만 붙이면 설명이 끝나지 않고 이어집니다."},
+    repeat:    {label:"매번 다시 설명함", task:"포켓피엠으로 맥락 이어가는 방법 정하기",
+      detail:"기록관을 팀 앞쪽에 배치했어요. 첫 대화에서 지금 목표·진행 중·다음 작업 1개를 분명히 정리하게 하고, 새 대화를 열거나 AI를 바꿀 때는 포켓피엠으로 팀 맥락을 이어가세요. 매번 처음부터 다시 설명하지 않아도 됩니다."},
     noreview:  {label:"검수자가 없음", task:"제작자/QA 분리하고 검수 체크리스트 만들기",
       detail:"QA를 필수로 넣고 제작자와 분리했어요. 첫 과제: 내 작업에서 자주 틀리는 것 5개를 적어 QA 체크리스트로 만들고, 제작자 모드의 결과물을 QA 모드에서는 칭찬하지 말고 기준표로 다시 점검하게 하세요.",
       detailMixed:"QA를 필수로 넣고 제작자와 다른 AI로 분리했어요. 첫 과제: 내 작업에서 자주 틀리는 것 5개를 적어 QA 체크리스트로 만들고, 제작 담당 AI의 결과물을 QA 담당 AI가 칭찬하지 말고 기준표로 다시 점검하게 하세요."},
@@ -486,68 +453,6 @@
     mixed:{label:"여러 개 혼합", assign:{chief:"Claude",archivist:"Claude",researcher:"Gemini",pm:"Claude",architect:"Claude",maker:"ChatGPT",qa:"Gemini",promoter:"ChatGPT",user:"나"},
       note:"기획은 Claude, 제작은 ChatGPT, 검수는 Gemini로 나눠 제작자와 QA가 절대 겹치지 않게 했어요."}
   };
-
-  var HANDOVER_PROMPT = [
-    "[기록관] 인수인계",
-    "",
-    "지금 대화를 종료한다. 아래 형식으로 다음 대화에 그대로 붙여 넣을 인수인계본만 출력해라.",
-    "없는 사실을 만들지 말고, 모르는 항목은 [빈칸: 필요한 정보]로 표시해라.",
-    "옛 결정과 최신 결정을 구분하고, 뒤집힌 결정은 현재 사실처럼 쓰지 마라.",
-    "가격, 일정, 약속, 게시, 발송, 결제처럼 승인 필요한 항목은 승인 상태까지 적어라.",
-    "",
-    "## 인수인계본",
-    "",
-    "### 1. 현재 목표",
-    "- ",
-    "",
-    "### 2. 현재 상태",
-    "- 완료:",
-    "- 진행 중:",
-    "- 막힌 지점:",
-    "",
-    "### 3. 최신 결정",
-    "- 결정:",
-    "- 이유:",
-    "- 날짜:",
-    "",
-    "### 4. 뒤집힌 결정",
-    "- 옛 결정:",
-    "- 새 결정:",
-    "- 바뀐 이유:",
-    "",
-    "### 5. 다음 작업 1개",
-    "- 작업:",
-    "- 담당 역할:",
-    "- 완료 기준:",
-    "",
-    "### 6. 승인 대기",
-    "- 항목:",
-    "- 승인자:",
-    "- 승인 전 금지 행동:",
-    "",
-    "### 7. 파일 업데이트안",
-    "#### STATUS.md",
-    "- 현재 상태:",
-    "- 다음 작업:",
-    "- 막힌 지점:",
-    "",
-    "#### DECISIONS.md",
-    "- 날짜:",
-    "- 결정:",
-    "- 이유:",
-    "- 뒤집힌 옛 결정:",
-    "",
-    "#### HANDOVER.md",
-    "- 다음 대화 시작 문장:",
-    "- 먼저 읽을 파일:",
-    "- 주의할 금지선:",
-    "",
-    "### 8. 다음 대화 시작 프롬프트",
-    "아래 인수인계본을 읽고 총괄 비서 모드로 시작해라.",
-    "먼저 현재 상태와 다음 작업 1개를 요약하고, 승인 필요한 항목이 있으면 실행하지 말고 확인을 요청해라.",
-    "",
-    "[여기에 인수인계본 전체를 붙여 넣기]"
-  ].join("\n");
 
   function buildTeam(input){
     var set = {user:true, chief:true, archivist:true};
@@ -584,10 +489,10 @@
       lines.push("너는 지금부터 내 AI 팀의 일원이다. 이 팀은 역할마다 담당 AI가 나뉘어 있다.");
       lines.push("아래 팀원 목록에서 담당 AI가 너인 역할만 맡아라. 네가 어떤 AI인지 확실하지 않으면 사용자에게 먼저 물어라.");
       lines.push("너는 다른 AI와 직접 연결되어 있지 않다. 다른 AI를 직접 부르거나 연결하려 하지 마라.");
-      lines.push("다른 역할의 일이 필요해지면 그 역할을 대신 맡지 말고, 인수인계 문서를 만들어 사용자에게 건네라.");
-      lines.push("사용자가 그 문서를 복사해 담당 AI의 대화에 붙여 넣으면 그 AI가 이어서 일한다.");
-      lines.push("인수인계 문서에는 지금까지 한 일, 최신 결정, 다음 역할이 할 일 1개와 완료 기준, 승인 대기 항목을 적어라.");
-      lines.push("각 응답 시작에 [역할명]을 붙이고, 산출물이 다음 역할의 입력이 되게 인수인계로 넘겨라.");
+      lines.push("다른 역할의 일이 필요해지면 그 역할을 대신 맡지 말고, 다음 역할·할 일 1개·완료 기준을 분명히 적어 사용자에게 알려라.");
+      lines.push("새 대화나 다른 AI로 맥락을 옮기는 일은 사용자가 포켓피엠으로 이어간다.");
+      lines.push("그러니 지금까지 한 일, 최신 결정, 승인 대기 항목을 응답 안에 분명히 남겨라.");
+      lines.push("각 응답 시작에 [역할명]을 붙이고, 산출물이 다음 역할의 입력이 되게 정리해라.");
       lines.push("제작자와 QA는 절대 같은 AI가 맡지 마라. QA는 칭찬이 아니라 기준표로 본다.");
       lines.push("제작 담당 AI가 만든 결과물을 QA 담당 AI는 칭찬하지 말고, 기준표로 다시 점검해라.");
     } else {
@@ -624,11 +529,12 @@
     w.steps.forEach(function(s,i){ lines.push((i+1) + ". " + s); });
     lines.push("");
     lines.push("## 맥락 규칙 (0층)");
-    lines.push("1. 시작할 때 STATUS.md와 HANDOVER.md가 있으면 먼저 읽고, 없으면 없다고 말하고");
-    lines.push("   현재 상태·다음 작업을 한 줄씩 만들어라. 없는 사실을 지어내지 마라.");
+    lines.push("1. 시작할 때 현재 목표·현재 상태·다음 작업 1개를 먼저 요약해라.");
+    lines.push("   없는 사실을 지어내지 말고, 모르는 항목은 모른다고 말해라.");
     lines.push("2. 결정이 뒤집히면 옛 결정을 현재 사실처럼 말하지 마라.");
-    lines.push("   DECISIONS.md에 \"옛 결정 → 새 결정 → 이유 → 날짜\"로 남길 문장을 뽑아라.");
-    lines.push("3. 작업이 끝나면 STATUS.md, DECISIONS.md, HANDOVER.md에 반영할 Markdown을 각각 뽑아라.");
+    lines.push("   \"옛 결정 → 새 결정 → 이유 → 날짜\"로 분명히 남겨라.");
+    lines.push("3. 작업이 끝나면 최신 결정·현재 상태·다음 작업 1개를 정리해 남겨라.");
+    lines.push("   새 대화나 다른 AI로 맥락을 옮기는 일은 사용자가 포켓피엠으로 이어간다.");
     lines.push("4. 모르는 정보는 [빈칸: 무엇이 필요한지]로 표시해라.");
     if(input.pain==="scattered") lines.push("5. 결정이 흩어지지 않게, 새 결정이 나오면 옛 결정 표시 규칙(뒤집힌 결정은 취소선+날짜)을 항상 적용해라.");
     if(input.pain==="boundary") lines.push("5. 새 일을 맡기 전에 그 일이 몇 층인지 먼저 분류하고, 내 층위(" + l.short + ")를 넘으면 실행하지 말고 승인부터 요청해라.");
@@ -649,57 +555,15 @@
     lines.push("## 첫 응답 형식 (이 순서로만 답해라)");
     if(mixed){
       lines.push("1. [네 담당 역할] 네가 맡은 역할과 팀 목표 요약 (3줄 이내)");
-      lines.push("2. [네 담당 역할] 지금 바로 시작할 작업 1개 (네 역할의 일이 아니면, 필요한 인수인계 문서를 만들어 건네라)");
+      lines.push("2. [네 담당 역할] 지금 바로 시작할 작업 1개 (네 역할의 일이 아니면, 필요한 다음 역할과 작업 1개를 분명히 알려라)");
     } else {
       lines.push("1. [총괄 비서] 팀 구성과 목표 요약 (3줄 이내)");
       lines.push("2. [총괄 비서] 지금 바로 시작할 작업 1개와 담당 역할");
     }
     lines.push("3. 나에게 확인이 필요한 결정 (없으면 \"없음\")");
-    lines.push("4. 작업 후 업데이트할 파일 목록");
+    lines.push("4. 작업 후 정리해 남길 것: 최신 결정·현재 상태·다음 작업 1개");
     lines.push("그다음 내 지시를 기다려라.");
-    lines.push("");
-    lines.push("## 종료 인수인계 명령");
-    lines.push("내가 \"인수인계\", \"종료 인수인계\", \"다음 대화용으로 정리해줘\" 중 하나를 입력하면");
-    lines.push(mixed
-      ? "네 담당 역할과 상관없이, 다음 담당 AI의 대화에 그대로 붙여 넣을 인수인계본만 출력해라."
-      : "[기록관] 모드로 전환해 다음 대화에 그대로 붙여 넣을 인수인계본만 출력해라.");
-    lines.push("없는 사실을 만들지 말고 모르는 항목은 [빈칸: 필요한 정보]로 표시해라.");
-    lines.push("옛 결정과 최신 결정을 구분하고, 뒤집힌 결정은 현재 사실처럼 쓰지 마라.");
-    lines.push("가격, 일정, 약속, 게시, 발송, 결제처럼 승인 필요한 항목은 승인 상태까지 적어라.");
-    lines.push("");
-    lines.push("인수인계본 형식:");
-    lines.push("1. 현재 목표");
-    lines.push("2. 현재 상태: 완료 / 진행 중 / 막힌 지점");
-    lines.push("3. 최신 결정: 결정 / 이유 / 날짜");
-    lines.push("4. 뒤집힌 결정: 옛 결정 / 새 결정 / 바뀐 이유");
-    lines.push("5. 다음 작업 1개: 작업 / 담당 역할 / 완료 기준");
-    lines.push("6. 승인 대기: 항목 / 승인자 / 승인 전 금지 행동");
-    lines.push("7. STATUS.md, DECISIONS.md, HANDOVER.md 업데이트안");
-    lines.push("8. 다음 대화 시작 프롬프트");
     return lines.join("\n");
-  }
-
-  function fileContents(input, team){
-    var w = WORK[input.work], p = PAIN[input.pain], l = LAYER[input.layer], t = TOOLS[input.tools];
-    var today = new Date().toISOString().slice(0,10);
-    var teamMd = ["# TEAM","","- 목표: " + w.goal,"- 프리셋: " + w.label,"- 맡긴 층위: " + l.label,"- 주로 쓰는 AI: " + t.label,"- 최종 결정자: 나","",
-      "| 역할 | 층위 | 담당 AI | 입력 | 출력 | 금지선 |","|---|---|---|---|---|---|"];
-    team.forEach(function(id){
-      var m = MEMBERS[id];
-      teamMd.push("| " + m.name + " | " + m.layer + " | " + t.assign[id] + " | " + m.input + " | " + m.output + " | " + m.forbidden + " |");
-    });
-    teamMd.push("","## 승인 게이트 (승인 전 실행 금지)");
-    gatesFor(input).forEach(function(g){ teamMd.push("- " + g); });
-    teamMd.push("","## 종료 인수인계","대화를 끝내기 전에 `인수인계`라고 입력하면 기록관이 다음 대화용 인수인계본을 출력한다.");
-    var statusMd = ["# STATUS","","- 날짜: " + today,"- 현재 목표: " + w.goal,"- 주로 하는 일: " + w.label,"- 가장 막히는 지점: " + p.label,
-      "- 진행 중: ","- 막힌 곳: ","- 다음 작업 1개: " + p.task,"- 승인 대기: ",""].join("\n");
-    var handoverMd = ["# HANDOVER","","다른 AI가 이것만 읽고 시작할 수 있게 쓴다.","",
-      "- 프로젝트 한 줄: " + w.goal,"- 팀 구성: " + team.map(function(id){return MEMBERS[id].name;}).join(" → "),
-      "- 지금까지 한 것: ","- 최신 결정: ","- 다음 작업 1개: " + p.task,
-      "- 주의/금지선: 승인 없는 게시·DM·결제 금지. 뒤집힌 결정은 현재 사실로 쓰지 않기.",
-      "- 관련 파일: TEAM.md, STATUS.md","",
-      "## 다음 대화 시작 문장","아래 인수인계본을 읽고 총괄 비서 모드로 시작해라. 먼저 현재 상태와 다음 작업 1개를 요약하고, 승인 필요한 항목이 있으면 실행하지 말고 확인을 요청해라.",""].join("\n");
-    return {"TEAM.md":teamMd.join("\n")+"\n", "STATUS.md":statusMd, "HANDOVER.md":handoverMd};
   }
 
   function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
@@ -724,7 +588,7 @@
   function render(input){
     var team = buildTeam(input);
     var w = WORK[input.work], p = PAIN[input.pain], l = LAYER[input.layer], t = TOOLS[input.tools];
-    current = {input:input, team:team, prompt:masterPrompt(input, team), files:fileContents(input, team)};
+    current = {input:input, team:team, prompt:masterPrompt(input, team)};
 
     document.getElementById("summaryBox").innerHTML =
       "<h3>🎄 " + esc(w.teamName) + " (" + team.length + "명)</h3>" +
@@ -754,9 +618,9 @@
           (id==="promoter" ? '<span class="vgate">🚦 승인 후에만 실행</span>' : "") +
           "</div>";
       }).join('<span class="viz-arrow" aria-hidden="true">→</span>') + "</div>" +
-      '<div class="viz-link"><span class="vline"></span><span class="vlabel">결정 · 상태 · 인수인계 기록 ↓</span><span class="vline"></span></div>' +
-      '<div class="viz-base"><span class="vname">' + MEMBERS.archivist.face + ' 기록관 · 맥락 베이스</span>' +
-        '<p>팀의 기억을 대화가 아닌 파일에 남겨요 — <b>TEAM.md · STATUS.md · HANDOVER.md</b></p></div>' +
+      '<div class="viz-link"><span class="vline"></span><span class="vlabel">결정 · 현재 상태 정리 ↓</span><span class="vline"></span></div>' +
+      '<div class="viz-base"><span class="vname">' + MEMBERS.archivist.face + ' 기록관 · 맥락 정리</span>' +
+        '<p>결정과 현재 상태를 정리해, 새 대화나 다른 AI에서도 <b>포켓피엠으로 맥락을 이어갈 수 있게</b> 해요</p></div>' +
       (excluded.length ? '<p class="viz-excluded">이번 진단에서는 뺀 역할: ' + excluded.map(function(id){
         return '<span class="xchip">' + esc(MEMBERS[id].name) + "</span>";
       }).join("") + "<br>필요해지면 그때 넣으면 돼요. 팀은 작을수록 선명합니다.</p>" : "");
@@ -776,19 +640,19 @@
 
     var mixed = input.tools === "mixed";
     document.getElementById("masterPromptSub").textContent = mixed
-      ? "아래 마스터 주입 프롬프트 전체를 복사하세요. 역할마다 담당 AI가 나뉘어 있어요. 각 AI의 새 대화에 같은 마스터 프롬프트를 붙여 넣으면 각자 맡은 역할을 알고 일해요. 다만 AI끼리 직접 연결되지는 않아서, 인수인계 문서를 사람이 복사해 다음 AI에 넘겨야 해요."
+      ? "아래 마스터 주입 프롬프트 전체를 복사하세요. 역할마다 담당 AI가 나뉘어 있어요. 각 AI의 새 대화에 같은 마스터 프롬프트를 붙여 넣으면 각자 맡은 역할을 알고 일해요. AI끼리 직접 연결되지는 않으니, 다른 AI나 새 대화로 옮길 때는 포켓피엠으로 팀 맥락을 이어가세요."
       : "아래 마스터 주입 프롬프트 전체를 복사해 쓰는 AI의 새 대화에 붙여 넣으면, 한 명의 AI가 팀원 역할을 순서대로 바꿔 맡으며 일하기 시작해요.";
     document.getElementById("howToSub").textContent = mixed
-      ? "실제 멀티 에이전트 시스템이 자동으로 연결되는 건 아니에요. 역할마다 담당 AI가 나뉘어 있고, AI끼리 직접 연결되지는 않아서 인수인계 문서를 사람이 복사해 다음 AI에 넘겨가며 일하는 방식이라 무료 플랜에서도 바로 돌아갑니다."
+      ? "실제 멀티 에이전트 시스템이 자동으로 연결되는 건 아니에요. 역할마다 담당 AI가 나뉘어 있고, AI끼리 직접 연결되지는 않아요. 다른 AI나 새 대화로 옮길 때는 포켓피엠으로 맥락을 이어가는 방식이라 무료 플랜에서도 바로 돌아갑니다."
       : "실제 멀티 에이전트가 생기는 건 아니에요. 한 명의 AI가 역할을 순서대로 바꿔 맡는 방식이라, 무료 플랜에서도 바로 돌아갑니다.";
     document.getElementById("stepOneText").innerHTML = mixed
-      ? "복사한 프롬프트를 <b>각 AI의 새 대화에 그대로 붙여 넣으세요.</b> 역할마다 담당 AI가 나뉘어 있어, 작업을 주면 PM → 제작자 → QA → 기록관 순서로 각 담당 AI가 맡습니다. AI끼리 직접 연결되지는 않아서, 인수인계 문서는 사람이 복사해 다음 AI에 넘겨야 해요. 제작과 검수가 분리되는 것만으로도 결과물이 달라져요."
+      ? "복사한 프롬프트를 <b>각 AI의 새 대화에 그대로 붙여 넣으세요.</b> 역할마다 담당 AI가 나뉘어 있어, 작업을 주면 PM → 제작자 → QA → 기록관 순서로 각 담당 AI가 맡습니다. 다른 AI나 새 대화로 옮길 때는 포켓피엠으로 팀 맥락을 이어가세요. 제작과 검수가 분리되는 것만으로도 결과물이 달라져요."
       : "복사한 프롬프트를 <b>새 대화에 그대로 붙여 넣으세요.</b> 총괄 비서가 팀을 요약하고, 작업을 주면 PM → 제작자 → QA → 기록관 순서로 역할을 바꿔 맡습니다. 제작과 검수가 분리되는 것만으로도 결과물이 달라져요.";
 
     document.getElementById("workflowPanel").innerHTML =
       "<h3>🔁 작업 흐름</h3><ol>" + w.steps.map(function(s){ return "<li>" + esc(s) + "</li>"; }).join("") + "</ol>" +
       '<div class="note-box">' + (mixed
-        ? "역할마다 담당 AI가 나뉘어 있어요. 각 단계는 담당 AI가 맡고, AI끼리 직접 연결되지는 않아서 앞 단계의 인수인계 문서를 사람이 복사해 다음 담당 AI에 넘기면 이어받아요."
+        ? "역할마다 담당 AI가 나뉘어 있어요. 각 단계는 담당 AI가 맡고, 다른 AI나 새 대화로 옮길 때는 포켓피엠으로 맥락을 이어가면 됩니다."
         : "한 명의 AI가 이 순서대로 역할을 바꿔 맡아요. 각 단계 시작에 [역할명]이 붙고, 앞 단계 산출물이 다음 단계 입력이 됩니다.") + "</div>";
 
     document.getElementById("firstTaskPanel").innerHTML =
@@ -818,8 +682,16 @@
     document.getElementById("result").scrollIntoView({behavior:"smooth", block:"start"});
   });
 
-  function copyText(text, msgEl){
-    function done(){ msgEl.classList.add("show"); setTimeout(function(){ msgEl.classList.remove("show"); }, 3200); }
+  function copyText(text, msgEl, btn){
+    function done(){
+      msgEl.classList.add("show");
+      setTimeout(function(){ msgEl.classList.remove("show"); }, 3200);
+      if(btn){
+        var old = btn.textContent;
+        btn.textContent = "복사됐어요 ✓";
+        setTimeout(function(){ btn.textContent = old; }, 2200);
+      }
+    }
     function fallback(){
       var ta = document.createElement("textarea");
       ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
@@ -833,26 +705,6 @@
   }
   document.getElementById("copyMasterBtn").addEventListener("click", function(){
     if(current) copyText(current.prompt, document.getElementById("copyMasterMsg"));
-  });
-  document.getElementById("copyHandoverBtn").addEventListener("click", function(){
-    copyText(HANDOVER_PROMPT, document.getElementById("copyHandoverMsg"));
-  });
-
-  document.querySelectorAll("[data-dl]").forEach(function(btn){
-    btn.addEventListener("click", function(){
-      if(!current) return;
-      var name = btn.getAttribute("data-dl");
-      var blob = new Blob([current.files[name]], {type:"text/markdown;charset=utf-8"});
-      var url = URL.createObjectURL(blob);
-      var a = document.createElement("a");
-      a.href = url; a.download = name;
-      document.body.appendChild(a); a.click();
-      document.body.removeChild(a);
-      setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
-      var old = btn.textContent;
-      btn.textContent = "받았어요 ✓";
-      setTimeout(function(){ btn.textContent = old; }, 2200);
-    });
   });
 })();
 </script>

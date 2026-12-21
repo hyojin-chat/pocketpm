@@ -216,17 +216,17 @@
   #detailBox[hidden]{display:none;}
   .detail-close-row{text-align:center; margin-top:20px;}
 
-  /* PocketPM 홍보 */
-  .pocketpm{margin-top:16px; padding:22px 24px; background:var(--blue-soft);
-    display:flex; align-items:center; justify-content:space-between; gap:18px; flex-wrap:wrap;}
-  .pocketpm .pp-text{flex:1 1 340px; min-width:0;}
-  .pocketpm .pp-tag{display:inline-block; font-family:"Gaegu"; font-weight:700; font-size:15px; color:var(--blue);
-    border:2px dashed var(--blue); border-radius:999px; padding:0 12px; transform:rotate(-1deg); background:var(--paper2);}
-  .pocketpm h3{font-size:27px; margin:8px 0 6px; word-break:keep-all;}
-  .pocketpm p{margin:0; font-size:15px; word-break:keep-all;}
-  .pocketpm .btn{flex:none; background:var(--blue); color:#f2f7fc;}
-  @media (prefers-color-scheme: dark){ .pocketpm .btn{color:#16222e;} }
-  @media (max-width:560px){ .pocketpm .btn{width:100%;} }
+  /* PocketPM 홍보 — "둘" 카드 안 남색 박스 */
+  .pocketpm{margin-top:14px; padding:18px 18px 16px; background:#1f3a5f; color:#eef4fb;
+    border:2px solid var(--line); border-radius:15px 225px 15px 255px/225px 15px 255px 15px;
+    box-shadow:var(--shadow); min-width:0;}
+  .pocketpm .pp-tag{display:inline-block; font-family:"Gaegu"; font-weight:700; font-size:14px; color:#cfe0f2;
+    border:2px dashed #8fb0d4; border-radius:999px; padding:0 10px; transform:rotate(-1deg); white-space:nowrap;}
+  .pocketpm h3{font-size:24px; margin:10px 0 6px; word-break:keep-all; color:#fff;}
+  .pocketpm p{margin:0; font-size:14.5px; line-height:1.6; word-break:keep-all; color:#dbe7f4;}
+  .pocketpm p b{color:#fff;}
+  .pocketpm .btn{display:flex; width:100%; margin-top:14px; padding:10px 16px;
+    background:#fdfaf2; color:#1f3a5f; font-size:19px; white-space:normal; text-align:center;}
 
 
   /* 새해 선물 예약 */
@@ -361,19 +361,17 @@
     <p class="sec-sub" id="howToSub">실제 멀티 에이전트가 생기는 건 아니에요. 한 명의 AI가 역할을 순서대로 바꿔 맡는 방식이라, 무료 플랜에서도 바로 돌아갑니다.</p>
     <div class="steps">
       <div class="step sketch"><div class="n">하나</div><h3>일반 챗에 붙여 넣기</h3><p id="stepOneText">복사한 프롬프트를 <b>새 대화에 그대로 붙여 넣으세요.</b> 총괄 비서가 팀을 요약하고, 작업을 주면 PM → 제작자 → QA → 기록관 순서로 역할을 바꿔 맡습니다. 제작과 검수가 분리되는 것만으로도 결과물이 달라져요.</p></div>
-      <div class="step sketch2"><div class="n">둘</div><h3>새 대화·다른 AI로 옮길 때</h3><p>AI를 바꾸거나 새 대화를 열면 맥락이 끊기기 쉬워요. 그럴 땐 <b>포켓피엠으로 팀 맥락을 이어가세요.</b> 매번 처음부터 다시 설명하지 않고 하던 일을 계속할 수 있어요.</p></div>
+      <div class="step sketch2"><div class="n">둘</div><h3>새 대화·다른 AI로 옮길 때</h3><p>AI를 바꾸거나 새 대화를 열면 팀 맥락이 끊기기 쉬워요.</p>
+        <div class="pocketpm">
+          <span class="pp-tag">맥락 연결은 포켓피엠으로</span>
+          <h3>바로 이때, 포켓피엠을 써주세요</h3>
+          <p>매번 처음부터 다시 설명하지 말고, <b>PocketPM(포켓피엠)</b>으로 팀 맥락을 이어가세요. 역할마다 담당 AI가 달라도 맥락을 넘기면 하던 일을 그대로 이어갈 수 있어요.</p>
+          <a class="btn" href="https://hyojin-chat.github.io/pocketpm/?utm_source=team&utm_campaign=Christtopp" data-goatcounter-click="christtopp" target="_blank" rel="noopener noreferrer">포켓피엠 써보기 →</a>
+        </div>
+      </div>
       <div class="step sketch"><div class="n">셋</div><h3>역할이 흐려질 때 다시 잡기</h3><p>역할이 흐려질 땐 <code class="k">시작</code> <code class="k">검수</code> <code class="k">기록</code> 같은 짧은 명령으로 다시 잡아주세요. 결정이 바뀌면 옛 결정과 새 결정을 구분해 남기게 하세요.</p></div>
     </div>
     <div class="note-box" style="margin-top:16px;">💡 무료 플랜은 사용량 제한이 있어요. 긴 프롬프트를 매번 새로 붙이면 금방 닳으니, <b>한 대화 안에서 이어서 쓰고</b> 새 대화나 다른 AI로 옮길 때는 포켓피엠으로 맥락을 이어가세요.</div>
-
-    <div class="pocketpm sketch">
-      <div class="pp-text">
-        <span class="pp-tag">맥락 연결은 포켓피엠으로</span>
-        <h3>바로 이때, 포켓피엠을 써주세요</h3>
-        <p>AI를 바꾸거나 새 대화를 열 때가 팀 맥락을 제일 잘 잃어버리는 순간이에요. 그럴 땐 처음부터 다시 설명하지 말고, <b>PocketPM(포켓피엠)</b>으로 팀 맥락을 이어가세요. 여러 AI를 나눠 쓰는 경우도 마찬가지예요. 역할마다 담당 AI가 달라도, 맥락은 포켓피엠으로 넘기면 하던 일을 그대로 이어갈 수 있어요.</p>
-      </div>
-      <a class="btn" href="https://hyojin-chat.github.io/pocketpm/?utm_source=team&utm_campaign=Christtopp" data-goatcounter-click="christtopp" target="_blank" rel="noopener noreferrer">포켓피엠 써보기 →</a>
-    </div>
 
     <div class="note-box" style="margin-top:16px;">🚦 게시·DM·결제 같은 실행은 자동으로 일어나지 않고 승인 게이트에서 멈춥니다. 실행은 사람이 해요.</div>
   </section>

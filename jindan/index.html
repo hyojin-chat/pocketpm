@@ -860,7 +860,7 @@
     ov.setAttribute("style","position:fixed;inset:0;z-index:9999;background:rgba(31,42,55,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;box-sizing:border-box;");
     ov.innerHTML='<p style="color:#fff;font-weight:700;font-size:17px;margin:0 0 14px;text-align:center;word-break:keep-all;">이미지를 길게 눌러 사진에 저장하세요</p>'
       +'<img alt="내 AI 팀 카드" style="max-width:100%;max-height:72vh;border-radius:14px;">'
-      +'<button type="button" style="margin-top:16px;padding:10px 28px;border:0;border-radius:999px;background:#fff;font-weight:700;font-size:15px;cursor:pointer;">닫기</button>';
+      +'<button type="button" style="margin-top:16px;padding:10px 28px;border:0;border-radius:999px;background:#fff;color:#1f2a37;-webkit-text-fill-color:#1f2a37;font-weight:700;font-size:15px;cursor:pointer;">닫기</button>';
     ov.querySelector("img").src=dataUrl;
     ov.querySelector("button").addEventListener("click", function(){ ov.parentNode.removeChild(ov); });
     ov.addEventListener("click", function(e){ if(e.target===ov) ov.parentNode.removeChild(ov); });

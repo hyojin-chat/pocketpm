@@ -239,24 +239,10 @@
   .reserve-note b{color:var(--ink);}
 
 
-  /* 공유 카드 */
-  .share-wrap{margin-top:44px; text-align:center;}
-  .share-card{max-width:340px; margin:0 auto; background:#fff8ec; color:#1f2a37;
-    border:2px solid #1f2a37; border-radius:18px; padding:20px 18px 18px; box-shadow:var(--shadow);}
-  .share-card .sc-kicker{font-size:13px; color:#b85c38; font-weight:700;}
-  .share-card .sc-title{font-family:"Gaegu","Noto Sans KR",sans-serif; font-size:30px; font-weight:700; margin:4px 0 0; line-height:1.2;}
-  .share-card .sc-chief{margin:16px auto 0; width:150px; background:#1f2a37; color:#fff;
-    border-radius:12px; padding:9px 6px; font-weight:700; font-size:16px;}
-  .share-card .sc-chief small{display:block; font-weight:400; font-size:12px; color:#cbd5e1;}
-  .share-card .sc-line{width:2px; height:16px; background:#1f2a37; margin:0 auto;}
-  .share-card .sc-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:7px;}
-  .share-card .sc-member{background:#fff; border:1.5px solid #1f2a37; border-radius:10px; padding:9px 3px; font-size:13px; line-height:1.35; word-break:keep-all;}
-  .share-card .sc-member b{display:block; font-size:15px;}
-  .share-card .sc-member span{color:#6b7a8d; font-size:11.5px;}
-  .share-card .sc-foot{font-size:12.5px; color:#6b7a8d; margin-top:16px;}
-  .share-card .sc-handle{font-size:13px; font-weight:700; margin-top:2px;}
-  .share-guide{margin:16px auto 10px; font-size:15px; color:var(--ink-soft); word-break:keep-all;}
-  .share-msg{font-family:"Gaegu"; font-weight:700; font-size:17px; color:var(--green); min-height:24px; margin-top:8px;}
+  /* 공유 버튼 (자세히 보기 옆) */
+  .detail-btn-row{display:flex; gap:10px; justify-content:center; flex-wrap:wrap;}
+  .share-guide{margin:8px auto 0; font-size:13.5px; color:var(--ink-soft); word-break:keep-all; max-width:520px;}
+  .share-msg{font-family:"Gaegu"; font-weight:700; font-size:17px; color:var(--green); min-height:24px; margin:4px auto 0;}
 
   footer{margin-top:56px; text-align:center; color:var(--ink-soft); font-size:13.5px;}
   footer .hand{font-size:19px; color:var(--ink);}
@@ -348,8 +334,13 @@
     <div class="brief sketch" id="briefBox" aria-label="팀원 이름과 역할 한 줄 목록"></div>
 
     <div class="detail-toggle-row">
-      <button type="button" class="btn ghost" id="detailToggleBtn" aria-expanded="false" aria-controls="detailBox">자세히 보기 ↓</button>
+      <div class="detail-btn-row">
+        <button type="button" class="btn ghost" id="detailToggleBtn" aria-expanded="false" aria-controls="detailBox">자세히 보기 ↓</button>
+        <button type="button" class="btn" id="shareBtn" data-goatcounter-click="share-team">내 팀 자랑하기</button>
+      </div>
       <p class="hint" id="detailHint">팀원 상세 카드, 작업 흐름, 첫 세팅 과제, 승인 게이트 설명이 펼쳐져요.</p>
+      <p class="share-guide">인스타그램에 내 팀을 자랑하고 계속 사용해 보세요</p>
+      <p class="share-msg" id="shareMsg" aria-live="polite"></p>
     </div>
 
     <div id="detailBox" hidden>
@@ -374,12 +365,6 @@
       <pre class="prompt" id="masterPromptText"></pre>
     </div>
 
-    <div class="share-wrap" id="shareWrap">
-      <div class="share-card" id="shareCard" aria-label="내 AI 팀 공유 카드"></div>
-      <p class="share-guide">인스타그램에 내 팀을 자랑하고 계속 사용해 보세요</p>
-      <button type="button" class="btn" id="shareBtn" data-goatcounter-click="share-team">공유하기</button>
-      <p class="share-msg" id="shareMsg" aria-live="polite"></p>
-    </div>
 
   </section>
 
@@ -730,18 +715,6 @@
       "<p style='margin:0 0 8px; color:var(--ink-soft); font-size:14.5px;'>아래 항목은 AI가 혼자 정하지 않고, 선택지와 리스크를 제시한 뒤 내 승인을 기다려요.</p>" +
       '<ul class="gate">' + gatesFor(input).map(function(g){ return "<li>" + esc(g) + "</li>"; }).join("") + "</ul>";
 
-
-    var shareMembers = team.filter(function(id){ return id!=="user" && id!=="chief"; });
-    document.getElementById("shareCard").innerHTML =
-      '<div class="sc-kicker">🎄 AI 팀 진단 결과</div>' +
-      '<div class="sc-title">내 AI 팀이 생겼어요</div>' +
-      '<div class="sc-chief">총괄 비서<small>' + esc(t.assign.chief) + '</small></div>' +
-      '<div class="sc-line"></div>' +
-      '<div class="sc-grid">' + shareMembers.map(function(id){
-        return '<div class="sc-member"><b>' + esc(MEMBERS[id].name) + '</b><span>' + esc(t.assign[id].split(" (")[0]) + '</span></div>';
-      }).join("") + '</div>' +
-      '<div class="sc-foot">질문 4개로 내 팀 짜기 · 12/25까지</div>' +
-      '<div class="sc-handle">hyojin-chat.github.io/pocketpm/jindan</div>';
 
     document.getElementById("masterPromptText").textContent = current.prompt;
     setDetail(false);

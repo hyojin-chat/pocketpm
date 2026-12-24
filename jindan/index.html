@@ -657,6 +657,7 @@
       "제작자와 QA는 겹치지 않게 나눴어요" +
       (input.layer===4 ? ". 홍보 담당이 있지만 승인 게이트 없이는 움직이지 않습니다." : ".") + "</p>" +
       '<p style="margin:12px 0 0; font-size:14.5px; color:var(--ink-soft); word-break:keep-all;">🤖 담당 배정: ' + esc(t.note) + "</p>" +
+      '<p style="margin:12px 0 0; font-size:14.5px; color:var(--ink-soft); word-break:keep-all;">한 AI에 넣으면 그 AI가 역할을 번갈아 맡아서 일합니다. 담당 표시는 여러 AI를 쓸 때 이 역할은 어느 AI에 맡기면 좋은지 안내입니다. 한 개만 쓰면 담당과 상관없이 한 AI가 순서대로 다 합니다.</p>' +
       (excluded.length ? '<p class="excluded-line">이번 진단에서는 뺀 역할: ' + excluded.map(function(id){
         return '<span class="xchip">' + esc(MEMBERS[id].name) + "</span>";
       }).join("") + "<br>필요해지면 그때 넣으면 돼요. 팀은 작을수록 선명합니다.</p>" : "");

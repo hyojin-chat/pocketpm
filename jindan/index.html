@@ -782,6 +782,9 @@
     ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r);
     ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath();
   }
+  function shareTitle(){
+    return "내 " + WORK[current.input.work].label + "팀이 생겼어요";
+  }
   function drawShareCard(){
     var team = current.team, t = TOOLS[current.input.tools];
     var members = team.filter(function(id){ return id!=="user" && id!=="chief"; });
@@ -794,7 +797,7 @@
     ctx.fillStyle="#b85c38"; ctx.font="700 44px 'Noto Sans KR',sans-serif";
     ctx.fillText("🎄 AI 팀 진단 결과", W/2, 140);
     ctx.fillStyle="#1f2a37"; ctx.font="700 92px Gaegu,'Noto Sans KR',sans-serif";
-    ctx.fillText("내 AI 팀이 생겼어요", W/2, 245);
+    ctx.fillText(shareTitle(), W/2, 245);
     // chief
     ctx.fillStyle="#1f2a37"; roundRect(ctx,W/2-210,330,420,130,36); ctx.fill();
     ctx.fillStyle="#ffffff"; ctx.font="700 58px 'Noto Sans KR',sans-serif";
@@ -851,8 +854,8 @@
       if(!blob){ msg.textContent="이미지를 만들지 못했어요. 다시 눌러주세요."; return; }
       var file=new File([blob], "my-ai-team.png", {type:"image/png"});
       if(navigator.canShare && navigator.canShare({files:[file]}) && navigator.share){
-        navigator.share({files:[file], title:"내 AI 팀이 생겼어요",
-          text:"🎄 AI 팀 진단 결과 — 내 AI 팀이 생겼어요. 질문 4개로 내 팀 짜기 · 12/25까지 https://hyojin-chat.github.io/pocketpm/jindan/"})
+        navigator.share({files:[file], title:shareTitle(),
+          text:"🎄 AI 팀 진단 결과 — " + shareTitle() + ". 질문 4개로 내 팀 짜기 · 12/25까지 https://hyojin-chat.github.io/pocketpm/jindan/"})
           .then(function(){ msg.textContent="공유했어요 ✓"; })
           .catch(function(e){ if(e && e.name!=="AbortError") msg.textContent="공유가 취소됐어요."; });
       } else {

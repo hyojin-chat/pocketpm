@@ -801,10 +801,28 @@
     ctx.fillText("총괄 비서", W/2, 378);
     ctx.fillStyle="#cbd5e1"; ctx.font="400 38px 'Noto Sans KR',sans-serif";
     ctx.fillText(t.assign.chief, W/2, 428);
-    ctx.fillStyle="#1f2a37"; ctx.fillRect(W/2-3,460,6,52);
     // members grid 3 cols
     var cols=3, rows=Math.ceil(members.length/cols);
     var gap=24, mx=90, gw=(W-mx*2-gap*(cols-1))/cols, gh=rows>1?210:240, gy=512;
+    // org chart connectors: chief -> horizontal bus -> each column, and between rows
+    ctx.strokeStyle="#1f2a37"; ctx.lineWidth=6; ctx.lineCap="round";
+    var busY=488, centers=[];
+    for(var c=0;c<cols;c++) centers.push(mx+c*(gw+gap)+gw/2);
+    ctx.beginPath();
+    ctx.moveTo(W/2,460); ctx.lineTo(W/2,busY);
+    ctx.moveTo(centers[0],busY); ctx.lineTo(centers[cols-1],busY);
+    centers.forEach(function(cx){ ctx.moveTo(cx,busY); ctx.lineTo(cx,gy); });
+    if(rows>1){
+      for(var r=0;r<rows-1;r++){
+        centers.forEach(function(cx,col){
+          if((r+1)*cols+col < members.length){
+            ctx.moveTo(cx, gy+r*(gh+gap)+gh);
+            ctx.lineTo(cx, gy+(r+1)*(gh+gap));
+          }
+        });
+      }
+    }
+    ctx.stroke();
     members.forEach(function(id,i){
       var col=i%cols, row=Math.floor(i/cols);
       var x=mx+col*(gw+gap), y=gy+row*(gh+gap);
@@ -820,8 +838,9 @@
     var footY = gy + rows*gh + (rows-1)*gap + 90;
     ctx.fillStyle="#6b7a8d"; ctx.font="400 42px 'Noto Sans KR',sans-serif";
     ctx.fillText("질문 4개로 내 팀 짜기 · 12/25까지", W/2, footY);
-    ctx.fillStyle="#1f2a37"; ctx.font="700 44px 'Noto Sans KR',sans-serif";
-    ctx.fillText("hyojin-chat.github.io/pocketpm/jindan", W/2, footY+72);
+    ctx.fillStyle="#137333"; roundRect(ctx,W/2-190,footY+30,380,84,42); ctx.fill();
+    ctx.fillStyle="#ffffff"; ctx.font="700 44px 'Noto Sans KR',sans-serif";
+    ctx.fillText("나도 만들기 →", W/2, footY+74);
     return canvas;
   }
   document.getElementById("shareBtn").addEventListener("click", function(){

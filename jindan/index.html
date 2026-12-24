@@ -846,26 +846,54 @@
     ctx.fillText("나도 만들기 →", W/2, footY+74);
     return canvas;
   }
+  function dataUrlToBlob(dataUrl){
+    var parts=dataUrl.split(","), mime=(parts[0].match(/:(.*?);/)||[])[1]||"image/png";
+    var bin=atob(parts[1]), arr=new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++) arr[i]=bin.charCodeAt(i);
+    return new Blob([arr], {type:mime});
+  }
+  function showSaveImage(dataUrl, msg){
+    var old=document.getElementById("shareSaveOverlay");
+    if(old) old.parentNode.removeChild(old);
+    var ov=document.createElement("div");
+    ov.id="shareSaveOverlay";
+    ov.setAttribute("style","position:fixed;inset:0;z-index:9999;background:rgba(31,42,55,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;box-sizing:border-box;");
+    ov.innerHTML='<p style="color:#fff;font-weight:700;font-size:17px;margin:0 0 14px;text-align:center;word-break:keep-all;">이미지를 길게 눌러 사진에 저장하세요</p>'
+      +'<img alt="내 AI 팀 카드" style="max-width:100%;max-height:72vh;border-radius:14px;">'
+      +'<button type="button" style="margin-top:16px;padding:10px 28px;border:0;border-radius:999px;background:#fff;font-weight:700;font-size:15px;cursor:pointer;">닫기</button>';
+    ov.querySelector("img").src=dataUrl;
+    ov.querySelector("button").addEventListener("click", function(){ ov.parentNode.removeChild(ov); });
+    ov.addEventListener("click", function(e){ if(e.target===ov) ov.parentNode.removeChild(ov); });
+    document.body.appendChild(ov);
+    msg.textContent="이미지를 길게 눌러 저장한 뒤 인스타그램에 올려보세요 ✓";
+  }
   document.getElementById("shareBtn").addEventListener("click", function(){
     if(!current) return;
     var msg=document.getElementById("shareMsg");
     var canvas=drawShareCard();
-    canvas.toBlob(function(blob){
-      if(!blob){ msg.textContent="이미지를 만들지 못했어요. 다시 눌러주세요."; return; }
-      var file=new File([blob], "my-ai-team.png", {type:"image/png"});
-      if(navigator.canShare && navigator.canShare({files:[file]}) && navigator.share){
-        navigator.share({files:[file], title:shareTitle(),
-          text:"🎄 AI 팀 진단 결과 — " + shareTitle() + ". 질문 4개로 내 팀 짜기 · 12/25까지 https://hyojin-chat.github.io/pocketpm/jindan/"})
-          .then(function(){ msg.textContent="공유했어요 ✓"; })
-          .catch(function(e){ if(e && e.name!=="AbortError") msg.textContent="공유가 취소됐어요."; });
-      } else {
-        var a=document.createElement("a");
-        a.href=URL.createObjectURL(blob); a.download="my-ai-team.png";
-        document.body.appendChild(a); a.click(); document.body.removeChild(a);
-        setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
-        msg.textContent="이미지를 저장했어요. 인스타그램에 올려보세요 ✓";
-      }
-    }, "image/png");
+    var dataUrl;
+    try{ dataUrl=canvas.toDataURL("image/png"); }
+    catch(e){ msg.textContent="이미지를 만들지 못했어요. 다시 눌러주세요."; return; }
+    var blob=dataUrlToBlob(dataUrl);
+    var file=null;
+    try{ file=new File([blob], "ai-team.png", {type:"image/png"}); }catch(e){}
+    if(file && navigator.canShare && navigator.canShare({files:[file]}) && navigator.share){
+      navigator.share({files:[file], title:shareTitle(),
+        text:"🎄 AI 팀 진단 결과 — " + shareTitle() + ". 질문 4개로 내 팀 짜기 · 12/25까지 https://hyojin-chat.github.io/pocketpm/jindan/"})
+        .then(function(){ msg.textContent="공유했어요 ✓"; })
+        .catch(function(e){
+          if(e && e.name==="AbortError"){ msg.textContent="공유가 취소됐어요."; }
+          else { showSaveImage(dataUrl, msg); }
+        });
+    } else if(/Instagram|FBAN|FBAV|KAKAOTALK|Line\/|iPhone|iPad|iPod|Android/i.test(navigator.userAgent||"")){
+      // 인앱 브라우저·모바일은 blob 다운로드가 "지원하지 않는 형식"으로 실패할 수 있어 길게 눌러 저장으로 안내
+      showSaveImage(dataUrl, msg);
+    } else {
+      var a=document.createElement("a");
+      a.href=dataUrl; a.download="ai-team.png";
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      msg.textContent="이미지를 저장했어요. 인스타그램에 올려보세요 ✓";
+    }
   });
 
   document.getElementById("copyMasterBtn").addEventListener("click", function(){

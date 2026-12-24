@@ -238,6 +238,26 @@
   .reserve-note{margin:12px 0 0; font-size:13.5px; color:var(--ink-soft); word-break:keep-all;}
   .reserve-note b{color:var(--ink);}
 
+
+  /* 공유 카드 */
+  .share-wrap{margin-top:44px; text-align:center;}
+  .share-card{max-width:340px; margin:0 auto; background:#fff8ec; color:#1f2a37;
+    border:2px solid #1f2a37; border-radius:18px; padding:20px 18px 18px; box-shadow:var(--shadow);}
+  .share-card .sc-kicker{font-size:13px; color:#b85c38; font-weight:700;}
+  .share-card .sc-title{font-family:"Gaegu","Noto Sans KR",sans-serif; font-size:30px; font-weight:700; margin:4px 0 0; line-height:1.2;}
+  .share-card .sc-chief{margin:16px auto 0; width:150px; background:#1f2a37; color:#fff;
+    border-radius:12px; padding:9px 6px; font-weight:700; font-size:16px;}
+  .share-card .sc-chief small{display:block; font-weight:400; font-size:12px; color:#cbd5e1;}
+  .share-card .sc-line{width:2px; height:16px; background:#1f2a37; margin:0 auto;}
+  .share-card .sc-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:7px;}
+  .share-card .sc-member{background:#fff; border:1.5px solid #1f2a37; border-radius:10px; padding:9px 3px; font-size:13px; line-height:1.35; word-break:keep-all;}
+  .share-card .sc-member b{display:block; font-size:15px;}
+  .share-card .sc-member span{color:#6b7a8d; font-size:11.5px;}
+  .share-card .sc-foot{font-size:12.5px; color:#6b7a8d; margin-top:16px;}
+  .share-card .sc-handle{font-size:13px; font-weight:700; margin-top:2px;}
+  .share-guide{margin:16px auto 10px; font-size:15px; color:var(--ink-soft); word-break:keep-all;}
+  .share-msg{font-family:"Gaegu"; font-weight:700; font-size:17px; color:var(--green); min-height:24px; margin-top:8px;}
+
   footer{margin-top:56px; text-align:center; color:var(--ink-soft); font-size:13.5px;}
   footer .hand{font-size:19px; color:var(--ink);}
   @media (prefers-reduced-motion: reduce){ *{transition:none!important} html{scroll-behavior:auto} }
@@ -352,6 +372,13 @@
         <span class="copied" id="copyMasterMsg">복사됐어요! 새 대화에 붙여 넣으세요 ✓</span>
       </div>
       <pre class="prompt" id="masterPromptText"></pre>
+    </div>
+
+    <div class="share-wrap" id="shareWrap">
+      <div class="share-card" id="shareCard" aria-label="내 AI 팀 공유 카드"></div>
+      <p class="share-guide">인스타그램에 내 팀을 자랑하고 계속 사용해 보세요</p>
+      <button type="button" class="btn" id="shareBtn" data-goatcounter-click="share-team">공유하기</button>
+      <p class="share-msg" id="shareMsg" aria-live="polite"></p>
     </div>
 
   </section>
@@ -702,6 +729,19 @@
       "<p style='margin:0 0 8px; color:var(--ink-soft); font-size:14.5px;'>아래 항목은 AI가 혼자 정하지 않고, 선택지와 리스크를 제시한 뒤 내 승인을 기다려요.</p>" +
       '<ul class="gate">' + gatesFor(input).map(function(g){ return "<li>" + esc(g) + "</li>"; }).join("") + "</ul>";
 
+
+    var shareMembers = team.filter(function(id){ return id!=="user" && id!=="chief"; });
+    document.getElementById("shareCard").innerHTML =
+      '<div class="sc-kicker">🎄 AI 팀 진단 결과</div>' +
+      '<div class="sc-title">내 AI 팀이 생겼어요</div>' +
+      '<div class="sc-chief">총괄 비서<small>' + esc(t.assign.chief) + '</small></div>' +
+      '<div class="sc-line"></div>' +
+      '<div class="sc-grid">' + shareMembers.map(function(id){
+        return '<div class="sc-member"><b>' + esc(MEMBERS[id].name) + '</b><span>' + esc(t.assign[id].split(" (")[0]) + '</span></div>';
+      }).join("") + '</div>' +
+      '<div class="sc-foot">질문 4개로 내 팀 짜기 · 12/25까지</div>' +
+      '<div class="sc-handle">@pocketpm_chrome 프로필 링크</div>';
+
     document.getElementById("masterPromptText").textContent = current.prompt;
     setDetail(false);
     document.getElementById("result").classList.add("show");
@@ -762,6 +802,76 @@
       navigator.clipboard.writeText(text).then(done, fallback);
     } else fallback();
   }
+
+  function roundRect(ctx,x,y,w,h,r){
+    ctx.beginPath();
+    ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r);
+    ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath();
+  }
+  function drawShareCard(){
+    var team = current.team, t = TOOLS[current.input.tools];
+    var members = team.filter(function(id){ return id!=="user" && id!=="chief"; });
+    var W=1080, H=1350;
+    var canvas=document.createElement("canvas"); canvas.width=W; canvas.height=H;
+    var ctx=canvas.getContext("2d");
+    ctx.fillStyle="#fff8ec"; ctx.fillRect(0,0,W,H);
+    ctx.strokeStyle="#1f2a37"; ctx.lineWidth=8; roundRect(ctx,36,36,W-72,H-72,54); ctx.stroke();
+    ctx.textAlign="center"; ctx.textBaseline="middle";
+    ctx.fillStyle="#b85c38"; ctx.font="700 44px 'Noto Sans KR',sans-serif";
+    ctx.fillText("🎄 AI 팀 진단 결과", W/2, 140);
+    ctx.fillStyle="#1f2a37"; ctx.font="700 92px Gaegu,'Noto Sans KR',sans-serif";
+    ctx.fillText("내 AI 팀이 생겼어요", W/2, 245);
+    // chief
+    ctx.fillStyle="#1f2a37"; roundRect(ctx,W/2-210,330,420,130,36); ctx.fill();
+    ctx.fillStyle="#ffffff"; ctx.font="700 58px 'Noto Sans KR',sans-serif";
+    ctx.fillText("총괄 비서", W/2, 378);
+    ctx.fillStyle="#cbd5e1"; ctx.font="400 38px 'Noto Sans KR',sans-serif";
+    ctx.fillText(t.assign.chief, W/2, 428);
+    ctx.fillStyle="#1f2a37"; ctx.fillRect(W/2-3,460,6,52);
+    // members grid 3 cols
+    var cols=3, rows=Math.ceil(members.length/cols);
+    var gap=24, mx=90, gw=(W-mx*2-gap*(cols-1))/cols, gh=rows>1?210:240, gy=512;
+    members.forEach(function(id,i){
+      var col=i%cols, row=Math.floor(i/cols);
+      var x=mx+col*(gw+gap), y=gy+row*(gh+gap);
+      ctx.fillStyle="#ffffff"; roundRect(ctx,x,y,gw,gh,30); ctx.fill();
+      ctx.strokeStyle="#1f2a37"; ctx.lineWidth=5; roundRect(ctx,x,y,gw,gh,30); ctx.stroke();
+      ctx.fillStyle="#1f2a37"; ctx.font="700 52px 'Noto Sans KR',sans-serif";
+      ctx.fillText(MEMBERS[id].name, x+gw/2, y+gh/2-38);
+      ctx.fillStyle="#6b7a8d"; ctx.font="400 34px 'Noto Sans KR',sans-serif";
+      var ai=t.assign[id].split(" (")[0];
+      if(ai.length>12){ ctx.font="400 29px 'Noto Sans KR',sans-serif"; }
+      ctx.fillText(ai, x+gw/2, y+gh/2+36);
+    });
+    var footY = gy + rows*gh + (rows-1)*gap + 90;
+    ctx.fillStyle="#6b7a8d"; ctx.font="400 42px 'Noto Sans KR',sans-serif";
+    ctx.fillText("질문 4개로 내 팀 짜기 · 12/25까지", W/2, footY);
+    ctx.fillStyle="#1f2a37"; ctx.font="700 44px 'Noto Sans KR',sans-serif";
+    ctx.fillText("@pocketpm_chrome 프로필 링크", W/2, footY+72);
+    return canvas;
+  }
+  document.getElementById("shareBtn").addEventListener("click", function(){
+    if(!current) return;
+    var msg=document.getElementById("shareMsg");
+    var canvas=drawShareCard();
+    canvas.toBlob(function(blob){
+      if(!blob){ msg.textContent="이미지를 만들지 못했어요. 다시 눌러주세요."; return; }
+      var file=new File([blob], "my-ai-team.png", {type:"image/png"});
+      if(navigator.canShare && navigator.canShare({files:[file]}) && navigator.share){
+        navigator.share({files:[file], title:"내 AI 팀이 생겼어요",
+          text:"🎄 AI 팀 진단 결과 — 내 AI 팀이 생겼어요. 질문 4개로 내 팀 짜기 · 12/25까지 @pocketpm_chrome 프로필 링크"})
+          .then(function(){ msg.textContent="공유했어요 ✓"; })
+          .catch(function(e){ if(e && e.name!=="AbortError") msg.textContent="공유가 취소됐어요."; });
+      } else {
+        var a=document.createElement("a");
+        a.href=URL.createObjectURL(blob); a.download="my-ai-team.png";
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+        msg.textContent="이미지를 저장했어요. 인스타그램에 올려보세요 ✓";
+      }
+    }, "image/png");
+  });
+
   document.getElementById("copyMasterBtn").addEventListener("click", function(){
     if(current) copyText(current.prompt, document.getElementById("copyMasterMsg"));
   });

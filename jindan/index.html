@@ -740,7 +740,7 @@
         return '<div class="sc-member"><b>' + esc(MEMBERS[id].name) + '</b><span>' + esc(t.assign[id].split(" (")[0]) + '</span></div>';
       }).join("") + '</div>' +
       '<div class="sc-foot">질문 4개로 내 팀 짜기 · 12/25까지</div>' +
-      '<div class="sc-handle">@pocketpm_chrome 프로필 링크</div>';
+      '<div class="sc-handle">hyojin-chat.github.io/pocketpm/jindan</div>';
 
     document.getElementById("masterPromptText").textContent = current.prompt;
     setDetail(false);
@@ -847,7 +847,7 @@
     ctx.fillStyle="#6b7a8d"; ctx.font="400 42px 'Noto Sans KR',sans-serif";
     ctx.fillText("질문 4개로 내 팀 짜기 · 12/25까지", W/2, footY);
     ctx.fillStyle="#1f2a37"; ctx.font="700 44px 'Noto Sans KR',sans-serif";
-    ctx.fillText("@pocketpm_chrome 프로필 링크", W/2, footY+72);
+    ctx.fillText("hyojin-chat.github.io/pocketpm/jindan", W/2, footY+72);
     return canvas;
   }
   document.getElementById("shareBtn").addEventListener("click", function(){
@@ -859,7 +859,7 @@
       var file=new File([blob], "my-ai-team.png", {type:"image/png"});
       if(navigator.canShare && navigator.canShare({files:[file]}) && navigator.share){
         navigator.share({files:[file], title:"내 AI 팀이 생겼어요",
-          text:"🎄 AI 팀 진단 결과 — 내 AI 팀이 생겼어요. 질문 4개로 내 팀 짜기 · 12/25까지 @pocketpm_chrome 프로필 링크"})
+          text:"🎄 AI 팀 진단 결과 — 내 AI 팀이 생겼어요. 질문 4개로 내 팀 짜기 · 12/25까지 https://hyojin-chat.github.io/pocketpm/jindan/"})
           .then(function(){ msg.textContent="공유했어요 ✓"; })
           .catch(function(e){ if(e && e.name!=="AbortError") msg.textContent="공유가 취소됐어요."; });
       } else {

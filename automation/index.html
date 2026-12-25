@@ -180,7 +180,7 @@
     <p class="sec-sub">고른 상태에 맞춘 시작점입니다.</p>
 
     <div class="summary sketch">
-      <h3>내 자동화 지도</h3>
+      <h3 id="mapTitle">내 자동화 지도</h3>
       <div class="chips" id="resultChips"></div>
     </div>
 
@@ -224,53 +224,219 @@
   var TALLY_MEETING_URL = "https://tally.so/r/DqePBb?utm_source=automation&utm_campaign=jindan2027";
   document.getElementById("meetingBtn").href = TALLY_MEETING_URL;
 
-  var WHAT = {
+  var WHAT_LABEL = { content:"콘텐츠", product:"제품", research:"조사", promo:"홍보", undecided:"미정" };
+  var STAGE_LABEL = { chat:"챗 AI", context:"맥락 이어가기", agent:"에이전트", deploy:"배포" };
+
+  var MAPS = {
     content: {
-      label: "콘텐츠",
-      first: "반복해서 만드는 콘텐츠 한 종류를 고르고, 재료 모으기부터 초안까지의 순서를 한 장으로 적어보기"
+      chat: {
+        title: "한 종류만 골라, 챗 AI로 세 번 굴려보기",
+        todos: [
+          "반복해서 만드는 콘텐츠 한 종류를 고르고, 재료 모으기부터 초안까지의 순서를 한 장으로 적어보기",
+          "같은 양식으로 챗 AI에게 세 번 시켜보고, 잘 되는 질문 방식을 메모해두기",
+          "초안은 내 말투로 고쳐서 내보내고, 걸린 시간을 적어두기"
+        ],
+        combo: "무료 챗 AI 하나로 시작",
+        caution: "처음부터 채널과 도구를 늘리지 마세요. 발행 전 사실과 말투 확인은 사람이 합니다."
+      },
+      context: {
+        title: "콘텐츠 대화를 프로젝트로 쌓아 이어가기",
+        todos: [
+          "콘텐츠 프로젝트 이름을 정하고, PocketPM “내 프로젝트”에서 그 대화를 열기",
+          "아이디어, 초안, 결정한 제목을 한 프로젝트에 쌓아 지금/다음이 보이게 하기",
+          "다음 콘텐츠는 처음부터 묻지 말고, 쌓인 맥락을 이어받아 시작하기"
+        ],
+        combo: "무료 챗 AI + PocketPM",
+        caution: "쌓이는 건 연 대화입니다. 열지 않은 옛 대화까지 자동으로 쌓이지는 않아요. 발행 결정은 사람이 합니다."
+      },
+      agent: {
+        title: "재료 모으기는 맡기고, 발행은 내가 누르기",
+        todos: [
+          "콘텐츠 재료 링크와 메모를 모아 요약·분류하는 일부터 에이전트에게 맡기기",
+          "초안 후보를 세 개 만들게 하고, 고르는 기준을 한 줄로 적어두기",
+          "발행과 댓글 답글은 자동 실행하지 말고, 내가 확인한 뒤에 하기"
+        ],
+        combo: "무료 챗 AI + PocketPM + 에이전트 한 가지",
+        caution: "제작·홍보 실행은 유료 층이라 품질과 계정 위험이 있습니다. 자동 발행, 자동 댓글은 하지 마세요."
+      },
+      deploy: {
+        title: "작은 콘텐츠 하나를 실제로 내보내 반응 보기",
+        todos: [
+          "완성도보다 발행 날짜를 먼저 정하고, 콘텐츠 한 편을 실제로 내보내기",
+          "제목과 첫 문장에 대한 반응을 기록해두기",
+          "반응을 본 뒤 다음 편의 주제와 순서를 고치기"
+        ],
+        combo: "무료 챗 AI + PocketPM + 무료 발행처 한 곳",
+        caution: "배포를 자동화하기 전에 반응 확인이 먼저입니다. 예약 발행을 써도 최종 확인은 사람이 하세요."
+      }
     },
     product: {
-      label: "제품",
-      first: "제품에서 반복되는 일 한 가지를 고르고, 입력과 결과물이 무엇인지 한 줄씩 적어보기"
+      chat: {
+        title: "반복되는 제품 일 하나를 챗 AI로 줄여보기",
+        todos: [
+          "제품에서 반복되는 일 한 가지를 고르고, 입력과 결과물이 무엇인지 한 줄씩 적어보기",
+          "챗 AI로 양식이나 체크리스트 초안을 세 번 만들어보기",
+          "실제 일에 써보고, 틀린 곳을 고쳐서 내 양식으로 확정하기"
+        ],
+        combo: "무료 챗 AI 하나로 시작",
+        caution: "고객 정보, 결제, 삭제 같은 일은 챗에 넣지 마세요. 그건 사람이 직접 처리합니다."
+      },
+      context: {
+        title: "제품 결정을 대화에 쌓아 잃지 않기",
+        todos: [
+          "제품 프로젝트를 열어 기능 결정과 그 이유를 쌓기",
+          "지금/다음/결정이 보이게 인수인계를 갱신하기",
+          "다른 AI로 옮길 때도 프로젝트 맥락을 이어받아 시작하기"
+        ],
+        combo: "무료 챗 AI + PocketPM",
+        caution: "결정 이유는 사람이 확정합니다. AI 요약만 믿고 제품 방향을 바꾸지 마세요."
+      },
+      agent: {
+        title: "읽고 정리하는 제품 일부터 에이전트에게",
+        todos: [
+          "문의와 버그 메모를 분류·요약하는 일부터 에이전트에게 맡기기",
+          "수정 후보와 우선순위 초안을 만들게 하기",
+          "코드 반영과 고객 답변은 내가 승인한 뒤에 실행하기"
+        ],
+        combo: "무료 챗 AI + PocketPM + 에이전트 한 가지",
+        caution: "실행 층은 유료이고 위험이 있습니다. 자동 수정, 자동 고객 답변은 하지 마세요."
+      },
+      deploy: {
+        title: "작은 기능을 내보내고 쓰는 사람 반응 받기",
+        todos: [
+          "기능 하나를 작게 잘라 배포 날짜를 정하기",
+          "쓰는 사람 세 명에게 써보게 하고, 막힌 곳을 기록하기",
+          "반응을 보고 다음 기능과 고칠 것을 정하기"
+        ],
+        combo: "무료 챗 AI + PocketPM + 무료 배포처 한 곳",
+        caution: "배포 전 개인정보, 결제, 삭제 경로는 사람이 점검하세요. 되돌릴 방법도 준비해두세요."
+      }
     },
     research: {
-      label: "조사",
-      first: "자주 조사하는 주제 하나를 고르고, 질문 목록과 출처를 남기는 양식을 먼저 정하기"
+      chat: {
+        title: "질문 목록부터 만들어 조사 흔들리지 않기",
+        todos: [
+          "자주 조사하는 주제 하나의 질문 다섯 개와 출처를 남기는 양식을 정하기",
+          "챗 AI 답마다 출처와 날짜를 요구하기",
+          "모르는 건 모른다고 표시하게 하고, 중요한 건 원문을 직접 확인하기"
+        ],
+        combo: "무료 챗 AI 하나로 시작",
+        caution: "출처 없는 답은 사실로 쓰지 마세요. 숫자와 날짜는 사람이 확인합니다."
+      },
+      context: {
+        title: "조사 대화를 쌓아 다음 질문으로 잇기",
+        todos: [
+          "조사 프로젝트를 열어 질문, 출처, 결론을 쌓기",
+          "지금 아는 것, 모르는 것, 다음 질문을 한 줄씩 정리하기",
+          "새 조사를 시작하기 전에 지난 결론을 이어받기"
+        ],
+        combo: "무료 챗 AI + PocketPM",
+        caution: "쌓인 요약도 원문 출처와 함께 남기세요. 오래된 정보는 날짜를 확인해야 합니다."
+      },
+      agent: {
+        title: "자료 모으기는 맡기고, 판단은 내가 하기",
+        todos: [
+          "자료 수집과 표 정리를 에이전트에게 맡기기",
+          "찬반과 근거의 강약을 나눠 요약하게 하기",
+          "최종 판단과 인용은 원문을 보고 내가 정하기"
+        ],
+        combo: "무료 챗 AI + PocketPM + 에이전트 한 가지",
+        caution: "에이전트 요약만으로 결정하지 마세요. 계정 접근이 필요한 실행은 사람이 확인합니다."
+      },
+      deploy: {
+        title: "조사 결과를 한 장으로 내보내 검증받기",
+        todos: [
+          "조사 결과를 한 장으로 요약하고 출처를 붙여 공개하기",
+          "읽은 사람 질문을 모아 빈곳 찾기",
+          "그 질문으로 다음 조사 주제를 정하기"
+        ],
+        combo: "무료 챗 AI + PocketPM + 무료 발행처 한 곳",
+        caution: "공개 전 출처, 숫자, 인용을 확인하세요. 틀린 게 나오면 정정을 표시합니다."
+      }
     },
     promo: {
-      label: "홍보",
-      first: "홍보 글 한 종류를 고르고, 재료와 발행까지의 순서를 한 장으로 적어보기"
+      chat: {
+        title: "홍보 글 한 종류를 챗 AI로 빠르게 초안 내기",
+        todos: [
+          "홍보 글 한 종류를 고르고, 재료와 발행까지의 순서를 한 장으로 적어보기",
+          "챗 AI 초안 세 개 중 내 말투에 맞는 것을 고르기",
+          "발행 후 반응과 문의를 기록해두기"
+        ],
+        combo: "무료 챗 AI 하나로 시작",
+        caution: "과장하거나 없는 혜택을 쓰지 마세요. 가격과 날짜는 사람이 확인합니다."
+      },
+      context: {
+        title: "홍보 맥락을 쌓아 매번 처음부터 쓰지 않기",
+        todos: [
+          "홍보 프로젝트에 상품 설명, 자주 묻는 질문, 지난 반응을 쌓기",
+          "지난 글 반응을 보고 다음 글의 각도를 정하기",
+          "다른 AI에서도 같은 설명을 이어받아 쓰기"
+        ],
+        combo: "무료 챗 AI + PocketPM",
+        caution: "쌓인 설명이 낡으면 가격과 혜택이 틀어집니다. 발행 전 최신 정보를 확인하세요."
+      },
+      agent: {
+        title: "재료 정리는 맡기고, 발행 버튼은 내가",
+        todos: [
+          "댓글과 문의 분류, 홍보 재료 모으기를 에이전트에게 맡기기",
+          "글 후보와 답글은 초안까지만 만들게 하기",
+          "자동 발행, 자동 DM, 자동 댓글은 하지 않기"
+        ],
+        combo: "무료 챗 AI + PocketPM + 에이전트 한 가지",
+        caution: "홍보 실행은 계정 위험이 큽니다. 자동 발송은 금지하고, 사람 승인을 남기세요."
+      },
+      deploy: {
+        title: "홍보 글 하나를 내보내고 문의까지 확인하기",
+        todos: [
+          "글 하나를 발행하고, 신청·문의 경로를 직접 눌러보기",
+          "어디서 멈추는지 기록해 문구와 버튼을 고치기",
+          "반응 좋은 각도를 다음 글에 다시 쓰기"
+        ],
+        combo: "무료 챗 AI + PocketPM + 무료 발행처 한 곳",
+        caution: "신청 폼과 메일 알림까지 테스트하세요. 오지 않는 문의는 없는 셈입니다."
+      }
     },
     undecided: {
-      label: "미정",
-      first: "자동화할 일 한 가지를 먼저 고르기. 매주 반복되고, 결과가 눈에 보이는 일이면 충분합니다"
-    }
-  };
-
-  var STAGE = {
-    chat: {
-      label: "챗 AI",
-      todo: "무료 챗 AI 하나로 같은 일을 세 번 해보고, 잘 되는 질문 방식을 메모해두기",
-      combo: "무료 챗 AI 하나로 시작",
-      note: "처음부터 도구를 늘리지 마세요. 한 가지 일을 끝까지 해보는 게 먼저입니다."
-    },
-    context: {
-      label: "맥락 이어가기",
-      todo: "프로젝트로 쌓기 → 인수인계 갱신. 대화가 끊겨도 지금/다음이 보이게 하기",
-      combo: "무료 챗 AI + PocketPM",
-      note: "맥락을 이어가는 단계에서는 이 조합이 기본입니다."
-    },
-    agent: {
-      label: "에이전트",
-      todo: "읽고 정리하는 일부터 에이전트에게 맡기고, 실행은 사람이 확인한 뒤에 하기",
-      combo: "무료 챗 AI + PocketPM 위에 에이전트 한 가지 얹기",
-      note: "실행까지 맡기는 층은 품질과 계정 위험이 있어, 사람 확인을 남겨두세요."
-    },
-    deploy: {
-      label: "배포",
-      todo: "작은 결과물 하나를 실제로 내보내고, 반응을 본 뒤 다음을 정하기",
-      combo: "무료 챗 AI + PocketPM + 무료 배포처 한 곳",
-      note: "배포와 홍보 실행 층은 품질과 계정 위험이 있어, 사람 확인을 남겨두세요."
+      chat: {
+        title: "자동화할 일 한 가지를 챗 AI로 찾아보기",
+        todos: [
+          "매주 반복되고 귀찮은 일 다섯 개를 적어보기",
+          "챗 AI와 함께, 시간이 줄고 결과가 눈에 보이는 일 하나를 고르기",
+          "그 일만 세 번 해보고 계속할지 정하기"
+        ],
+        combo: "무료 챗 AI 하나로 시작",
+        caution: "도구부터 사지 마세요. 일 하나가 정해지기 전에는 구독도 미루는 게 좋습니다."
+      },
+      context: {
+        title: "아직 미정이어도, 대화부터 쌓아 방향 찾기",
+        todos: [
+          "관심 주제 대화들을 프로젝트 하나로 열어 쌓기",
+          "반복해서 나오는 주제와 막힌 점을 표시하기",
+          "그중 매주 할 일 하나를 골라 이름을 붙이기"
+        ],
+        combo: "무료 챗 AI + PocketPM",
+        caution: "쌓기만 하고 고르지 않으면 창고가 됩니다. 2주 뒤에는 하나를 정하세요."
+      },
+      agent: {
+        title: "에이전트 전에, 맡길 일부터 한 가지 정하기",
+        todos: [
+          "읽고 정리하는 반복 일 후보를 적어보기",
+          "에이전트에게 요약과 분류만 시험 삼아 맡기기",
+          "시간이 줄면 그 일 하나만 정식으로 맡기기"
+        ],
+        combo: "무료 챗 AI + PocketPM + 에이전트 한 가지",
+        caution: "맡길 일 없이 에이전트부터 깔면 관리만 늘어납니다. 실행 승인은 사람이 합니다."
+      },
+      deploy: {
+        title: "작게 내보내보고, 반응으로 방향 정하기",
+        todos: [
+          "만들 수 있는 작은 결과물 하나를 골라 날짜를 정하기",
+          "무료 배포처에 내보내고 아는 사람 세 명의 반응 받기",
+          "반응이나 재미 중 하나라도 있으면 다음을 정하기"
+        ],
+        combo: "무료 챗 AI + PocketPM + 무료 배포처 한 곳",
+        caution: "크게 만들지 마세요. 공개 전 개인정보와 저작권을 확인합니다."
+      }
     }
   };
 
@@ -329,25 +495,21 @@
     }
     document.getElementById("warn").classList.remove("show");
 
-    var w = WHAT[what], s = STAGE[stage], b = BUDGET[budget];
+    var map = MAPS[what][stage], b = BUDGET[budget];
 
+    document.getElementById("mapTitle").textContent = map.title;
     document.getElementById("resultChips").innerHTML =
-      [w.label, s.label, b.label].map(function (label) {
+      [WHAT_LABEL[what], STAGE_LABEL[stage], b.label].map(function (label) {
         return '<span class="chip">' + label + "</span>";
       }).join("");
 
-    var todos = [
-      w.first,
-      s.todo,
-      b.todo,
-      "2주 뒤, 실제로 줄었는지 한 번 확인하고 다음 한 걸음 정하기"
-    ];
+    var todos = map.todos.concat([b.todo]);
     document.getElementById("todoList").innerHTML = todos.map(function (todo) {
       return "<li>" + todo + "</li>";
     }).join("");
 
-    document.getElementById("comboText").textContent = s.combo;
-    document.getElementById("budgetNote").textContent = s.note + " " + b.note;
+    document.getElementById("comboText").textContent = map.combo;
+    document.getElementById("budgetNote").textContent = map.caution + " " + b.note;
 
     var result = document.getElementById("result");
     result.classList.add("show");

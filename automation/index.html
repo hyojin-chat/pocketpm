@@ -112,7 +112,23 @@
   .card p b{color:var(--ink);}
   .card .btn{width:100%;}
   .card img.shot{width:100%; height:auto; border:2px solid var(--line); border-radius:14px; margin:0 0 16px; display:block;}
-  .meeting-card{background:var(--gold-soft);}
+  .meeting-card{background:var(--gold-soft); grid-column:1/-1;}
+  .meeting-card .tagline{font-size:16.5px; color:var(--ink); margin-bottom:16px;}
+  .meeting-first{background:var(--paper2); border:2px solid var(--line); border-radius:16px; padding:14px 16px; margin-bottom:18px;}
+  .meeting-first b{font-family:"Gaegu"; font-size:22px; line-height:1.35; display:block;}
+  .meeting-first p{margin:6px 0 0; flex:none;}
+  .meeting-grid{display:grid; grid-template-columns:1fr 1fr; gap:18px 26px; margin-bottom:18px;}
+  @media (max-width:640px){ .meeting-grid{grid-template-columns:1fr;} }
+  .meeting-card h4{font-family:"Gaegu"; font-size:21px; margin:0 0 7px; line-height:1.3;}
+  .meeting-card ul{margin:0; padding-left:20px; font-size:15px; color:var(--ink-soft);}
+  .meeting-card li{margin:4px 0; word-break:keep-all;}
+  .meeting-card .sheet{margin:0; flex:none;}
+  .meeting-flow{display:grid; grid-template-columns:1fr 1fr; gap:9px; margin:0 0 18px;}
+  @media (max-width:640px){ .meeting-flow{grid-template-columns:1fr;} }
+  .meeting-step{display:flex; gap:10px; background:var(--paper2); border:2px solid var(--line); border-radius:14px; padding:10px 12px; font-size:15px; line-height:1.55; word-break:keep-all;}
+  .meeting-step .time{font-weight:900; white-space:nowrap;}
+  .meeting-rules{border-top:2px dashed var(--gold); padding-top:15px; margin-bottom:18px;}
+  .meeting-note{text-align:center; font-size:13.5px; margin:11px 0 0 !important; flex:none !important;}
 
   .bio{margin-top:18px; padding:18px 22px; font-size:14.5px; color:var(--ink-soft); word-break:keep-all;}
   .bio .hand{font-size:20px; color:var(--ink); display:block; margin-bottom:6px;}
@@ -203,14 +219,54 @@
       </div>
       <div class="card sketch meeting-card">
         <h3>종이 위의 AI</h3>
-        <p>수요일 저녁 7:30, 무료. 손그림 한 장으로 프로젝트를 공유하는 모임.<br><br>자기 프로젝트를 손그림 한 장으로 1~2분 발표하고, 서로 질문하고 도움을 주고받으며, 다음 한 걸음을 정합니다.</p>
+        <p class="tagline"><b>혼자 시작했지만, 함께 키우는 모임.</b><br>자기 프로젝트를 손그림 한 장으로 공유하고, 서로 질문하고 도우며 다음 한 걸음을 정합니다.</p>
+
+        <div class="meeting-first">
+          <b>첫 온라인 모임 · 1월 6일 수요일 17:30–18:30</b>
+          <p>무료 · 온라인 · <b>3명만 모이면 진행합니다.</b><br>준비물은 프로젝트 소개 1장. 간단한 손그림이면 더 좋습니다.</p>
+        </div>
+
+        <div class="meeting-grid">
+          <div>
+            <h4>이런 분이 오면 좋아요</h4>
+            <ul>
+              <li>자기 프로젝트를 혼자 시작했거나 시작하려는 분</li>
+              <li>기술적인 AI가 아니어도, 내 프로젝트와 AI를 연결하고 싶은 분</li>
+              <li>막힌 지점을 한 장으로 정리해 보고 싶은 분</li>
+            </ul>
+          </div>
+          <div>
+            <h4>손그림 한 장에는 이것만</h4>
+            <p class="sheet"><b>무엇을 / 누구를 위해 / 지금 막힌 것</b> 중 하나만 담아 주세요. 잘 그릴 필요 없습니다. 단순할수록 좋습니다.</p>
+          </div>
+        </div>
+
+        <h4>60분 진행</h4>
+        <div class="meeting-flow">
+          <div class="meeting-step"><span class="time">0–5분</span><span>인사하고 오늘 가져온 한 장을 소개합니다.</span></div>
+          <div class="meeting-step"><span class="time">5–45분</span><span>한 사람씩 1–2분 발표하고, 서로 질문과 도움을 주고받습니다.</span></div>
+          <div class="meeting-step"><span class="time">45–55분</span><span>각자의 지금과 다음을 한 줄로 정리합니다.</span></div>
+          <div class="meeting-step"><span class="time">55–60분</span><span>다음 모임까지 할 한 가지를 정합니다.</span></div>
+        </div>
+
+        <div class="meeting-rules">
+          <h4>모임 규칙</h4>
+          <ul>
+            <li>구경만 하지 않고, 매회 한 장을 가져옵니다.</li>
+            <li>도움을 받기만 하지 않고, 각자 경험으로 서로 돕습니다.</li>
+            <li>피드백은 평가가 아니라 질문과 제안으로 합니다.</li>
+            <li>다른 멤버의 프로젝트 내용은 모임 밖으로 가져가지 않습니다.</li>
+          </ul>
+        </div>
+
         <a class="btn red" id="meetingBtn" href="https://tally.so/r/DqePBb?utm_source=automation&amp;utm_campaign=jindan2027" data-goatcounter-click="automation-meeting">모임 신청하기</a>
+        <p class="meeting-note">운영자도 자기 프로젝트를 발표하는 한 명의 멤버입니다.</p>
       </div>
     </div>
 
     <div class="bio sketch2">
       <span class="hand">운영자 소개</span>
-      10년 넘게 남의 프로젝트를 굴리다가, 이제 제 프로젝트를 굴리는 중입니다. PocketPM을 혼자 만들고, 어려운 AI 이야기는 손그림으로 바꿉니다. 잘하는 건 막힌 일을 한 장으로 정리하고 다음 한 걸음을 정하는 것. 못하는 건 혼자 다 하려는 것. 그래서 이 모임을 엽니다.
+      10년 넘게 남의 프로젝트를 굴리다가, 이제 제 프로젝트를 굴리는 중입니다. PocketPM을 혼자 만들고, 어려운 AI 이야기는 손그림으로 바꿉니다. 잘하는 건 막힌 일을 한 장으로 정리하고 다음 한 걸음을 정하는 것. 못하는 건 피드백 없이 혼자 하는 것. 그래서 이 모임을 엽니다.
     </div>
   </section>
 

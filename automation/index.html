@@ -580,8 +580,8 @@
     if (budget === "sub1") return chatSub + " + " + pocket;
     if (budget === "sub2") return chatSub + " + " + SECOND_TOOL[what] + " + " + pocket;
     if (budget === "sub3") return chatSub + " + " + SECOND_TOOL[what] + " + " + THIRD_TOOL[what] + " + " + pocket;
-    return tool("역할별 구독", "대표 도구: ChatGPT · Claude · Gemini") + " + " +
-      tool("유료 실행 도구", "대표 도구: Canva · Cursor · Perplexity") + " + " + pocket + ", 최종 확인은 사람";
+    return chatSub + " + " + SECOND_TOOL[what] + " + " + THIRD_TOOL[what] + " + " +
+      tool("유료 API·자동화 연결", "대표 도구: OpenAI API · Claude API · Make") + " + " + pocket + ", 최종 확인은 사람";
   }
 
   document.getElementById("generateBtn").addEventListener("click", function () {

@@ -450,10 +450,13 @@
   var VERSION = "0.7.3";
   // Count the install against the channel the landing page remembered.
   window.addEventListener("load", function () {
-    var source = "none";
-    try { source = localStorage.getItem("pocketpm_source") || "none"; } catch (e) {}
+    var source = "none", campaign = "";
+    try {
+      source = localStorage.getItem("pocketpm_source") || "none";
+      campaign = localStorage.getItem("pocketpm_campaign") || "";
+    } catch (e) {}
     if (window.goatcounter && window.goatcounter.count) {
-      window.goatcounter.count({ path: "install-complete/" + source, title: "설치 완료", event: true });
+      window.goatcounter.count({ path: "install-complete/" + source + (campaign ? "/" + campaign : ""), title: "설치 완료", event: true });
     }
   });
   // Record the answer together with the channel the landing remembered, so

@@ -512,10 +512,13 @@
     var params = new URLSearchParams(location.search);
     var source = window.ppmClean(params.get("utm_source"));
     var campaign = window.ppmClean(params.get("utm_campaign"));
-    var label = source || "direct";
     try {
       if (source) localStorage.setItem("pocketpm_source", source);
+      else source = window.ppmClean(localStorage.getItem("pocketpm_source"));
+      if (campaign) localStorage.setItem("pocketpm_campaign", campaign);
+      else campaign = window.ppmClean(localStorage.getItem("pocketpm_campaign"));
     } catch (error) {}
+    var label = source || "direct";
     document
       .querySelectorAll('a[href*="chromewebstore.google.com"]')
       .forEach(function (link) {

@@ -248,6 +248,33 @@
   footer .hand{font-size:19px; color:var(--ink);}
   @media (prefers-reduced-motion: reduce){ *{transition:none!important} html{scroll-behavior:auto} }
 </style>
+<script>
+/* utm-chain: keep the room/source through page moves to install */
+(function(){
+  function clean(v){return String(v||"").toLowerCase().replace(/[^a-z0-9_-]+/g,"-").replace(/^-+|-+$/g,"").slice(0,40);}
+  var p=new URLSearchParams(location.search);
+  var source=clean(p.get("utm_source")), campaign=clean(p.get("utm_campaign"));
+  try{
+    if(source)localStorage.setItem("pocketpm_source",source);
+    else source=clean(localStorage.getItem("pocketpm_source"));
+    if(campaign)localStorage.setItem("pocketpm_campaign",campaign);
+    else campaign=clean(localStorage.getItem("pocketpm_campaign"));
+  }catch(e){}
+  window.goatcounter={referrer:function(){return source||document.referrer;}};
+  document.addEventListener("DOMContentLoaded",function(){
+    document.querySelectorAll('a[href*="hyojin-chat.github.io/pocketpm"]').forEach(function(a){
+      try{var u=new URL(a.href);
+        if(source)u.searchParams.set("utm_source",source);
+        if(campaign)u.searchParams.set("utm_campaign",campaign);
+        a.href=u.toString();}catch(e){}
+    });
+    if(source)document.querySelectorAll("[data-goatcounter-click]").forEach(function(el){
+      var b=el.getAttribute("data-goatcounter-click");
+      if(b&&b.indexOf("/")<0)el.setAttribute("data-goatcounter-click",b+"/"+source);
+    });
+  });
+})();
+</script>
 <script data-goatcounter="https://pocketpm.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>

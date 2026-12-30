@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>PocketPM 만든 것 트래킹</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  /* 파란색은 PocketPM을 나타내는 곳에만 씁니다. 나머지는 전부 중립색입니다. */
+  :root{
+    --bg:#f4f4f5; --card:#ffffff; --ink:#18181b; --sub:#52525b;
+    --line:#d4d4d8; --soft:#f4f4f5; --shadow:0 10px 30px rgba(24,24,27,.07);
+    --pm:#1d6ff2; --pm-deep:#0f4fc4; --pm-soft:#e3eeff; --pm-line:#bcd4fb;
+    --footer-bg:#18181b; --footer-ink:#fafafa; --footer-sub:#d4d4d8; --footer-pm:#7db1ff;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#121214; --card:#1c1c1f; --ink:#f4f4f5; --sub:#a1a1aa;
+      --line:#3f3f46; --soft:#27272a; --shadow:0 10px 30px rgba(0,0,0,.35);
+      --pm:#6aa6ff; --pm-deep:#8ab4ff; --pm-soft:#16294d; --pm-line:#2c4a85;
+      --footer-bg:#27272a; --footer-ink:#fafafa; --footer-sub:#d4d4d8; --footer-pm:#8ab4ff;
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; color:var(--ink); background:var(--bg);
+    font-family:"Pretendard Variable",Pretendard,-apple-system,"Segoe UI","Malgun Gothic",sans-serif;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    line-height:1.55;
+  }
+  main{max-width:920px;margin:0 auto;padding:28px 18px 56px}
+  .kicker{font-size:13px;font-weight:800;letter-spacing:.08em;color:var(--sub);margin:0 0 8px}
+  h1{font-size:clamp(28px,6vw,42px);line-height:1.2;margin:0 0 10px;letter-spacing:-.02em}
+  /* PocketPM 표시 */
+  .pm{color:var(--pm);font-weight:800}
+  .lead{margin:0;color:var(--sub);font-size:16px;max-width:640px}
+  .lead b{color:var(--ink)}
+  .legend{
+    display:inline-flex;align-items:center;gap:8px;margin:14px 0 0;
+    font-size:13.5px;font-weight:700;color:var(--sub);
+  }
+  .legend .dot{width:11px;height:11px;border-radius:50%;background:var(--pm);flex:none}
+  .summary{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 8px}
+  .summary div{
+    background:var(--card);border:1.5px solid var(--line);border-radius:14px;
+    padding:10px 16px;box-shadow:var(--shadow);font-size:14px;color:var(--sub);
+  }
+  .summary b{font-size:20px;color:var(--ink);margin-right:6px}
+  .flow{
+    display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:18px 0 26px;
+    font-size:14px;font-weight:700;
+  }
+  .flow span{background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:999px;padding:7px 14px}
+  .flow i{font-style:normal;color:var(--sub);font-weight:900}
+
+  .list{position:relative;display:grid;gap:18px}
+  .list::before{
+    content:"";position:absolute;left:23px;top:14px;bottom:14px;width:3px;border-radius:3px;
+    background:var(--line);
+  }
+  @media (max-width:560px){ .list::before{left:17px} }
+  article{
+    position:relative;margin-left:58px;background:var(--card);
+    border:1.5px solid var(--line);border-radius:20px;box-shadow:var(--shadow);
+    padding:22px 22px 18px;
+  }
+  @media (max-width:560px){ article{margin-left:44px;padding:18px 16px 14px} }
+  .num{
+    position:absolute;left:-58px;top:20px;width:48px;height:48px;border-radius:50%;
+    background:var(--ink);color:var(--card);display:grid;place-items:center;
+    font-size:20px;font-weight:900;box-shadow:0 6px 16px rgba(24,24,27,.18);
+    border:3px solid var(--bg);
+  }
+  @media (max-width:560px){ .num{left:-44px;width:36px;height:36px;font-size:16px;top:18px} }
+  .top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+  h2{font-size:clamp(20px,4.5vw,26px);margin:0;letter-spacing:-.01em}
+  .status{
+    font-size:12.5px;font-weight:800;color:var(--sub);background:var(--soft);
+    border:1.5px solid var(--line);border-radius:999px;padding:3px 11px;white-space:nowrap;
+  }
+  .status::before{content:"● ";font-size:10px;color:var(--ink)}
+  .date{margin-left:auto;font-size:13px;font-weight:700;color:var(--sub);white-space:nowrap}
+  @media (max-width:560px){ .date{margin-left:0;width:100%} }
+  .desc{margin:10px 0 0;color:var(--sub);font-size:15.5px}
+  .desc b{color:var(--ink)}
+  .desc b.pm{color:var(--pm)}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 4px}
+  .chips span{
+    font-size:13px;font-weight:700;color:var(--sub);background:var(--soft);
+    border:1.5px solid var(--line);border-radius:8px;padding:5px 10px;
+  }
+  /* PocketPM 단계만 파란 칩 */
+  .chips span.pm-chip{color:var(--pm-deep);background:var(--pm-soft);border-color:var(--pm-line)}
+  .chips i{font-style:normal;color:var(--sub);align-self:center;font-weight:900}
+  dl{
+    display:grid;grid-template-columns:repeat(2,1fr);gap:0;margin:16px 0 0;
+    border-top:1.5px dashed var(--line);
+  }
+  @media (max-width:640px){ dl{grid-template-columns:1fr} }
+  .row{padding:11px 14px 11px 0;border-bottom:1px solid var(--soft)}
+  dt{font-size:12px;font-weight:800;letter-spacing:.06em;color:var(--sub);margin-bottom:2px}
+  dd{margin:0;font-size:14.5px}
+  dd .muted{color:var(--sub)}
+  .actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+  .open{
+    display:inline-flex;align-items:center;gap:7px;min-height:42px;
+    background:var(--ink);color:var(--card);text-decoration:none;font-weight:800;font-size:15px;
+    border-radius:12px;padding:9px 18px;
+  }
+  .copy{
+    min-height:42px;background:var(--card);color:var(--ink);cursor:pointer;
+    border:1.5px solid var(--line);border-radius:12px;padding:9px 16px;
+    font:inherit;font-weight:700;font-size:14.5px;
+  }
+  .url{
+    align-self:center;font-size:13px;color:var(--sub);word-break:break-all;
+  }
+  .next{
+    margin-top:14px;background:var(--soft);border-radius:12px;padding:12px 15px;
+    font-size:14.5px;
+  }
+  .next b{color:var(--ink)}
+  footer{
+    margin-top:30px;background:var(--footer-bg);color:var(--footer-ink);border-radius:20px;
+    padding:22px;box-shadow:var(--shadow);
+  }
+  footer h2{color:var(--footer-ink);font-size:20px;margin-bottom:8px}
+  footer p{margin:0 0 14px;color:var(--footer-sub);font-size:15px}
+  footer p .pm{color:var(--footer-pm)}
+  /* PocketPM 랜딩으로 가는 버튼이라 파란색 */
+  footer a{
+    display:inline-flex;align-items:center;min-height:42px;background:#1d6ff2;color:#fff;
+    font-weight:800;text-decoration:none;border-radius:12px;padding:9px 18px;font-size:15px;
+  }
+  .stamp{margin:18px 2px 0;font-size:13px;color:var(--sub)}
+  @media (prefers-reduced-motion:no-preference){
+    .open,.copy,footer a{transition:transform .12s ease}
+    .open:hover,.copy:hover,footer a:hover{transform:translateY(-1px)}
+  }
+</style>
+</head>
+<body>
+<main>
+  <p class="kicker">만든 것 트래킹 · 2026-12-30 기준</p>
+  <h1><span class="pm">PocketPM</span>으로 만든 것,<br>한 페이지에</h1>
+  <p class="lead">지금껏 만든 <b>에이전트 팀 진단</b>, <b>자동화 진단 페이지</b>, <b>대시보드 매뉴얼</b> 세 가지를 나열했습니다. 이 페이지에서 <span class="pm">파란색은 PocketPM뿐</span>이라, 파란 곳만 따라가면 어떤 맥락에서 쓰이는지 보입니다.</p>
+  <p class="legend"><span class="dot" aria-hidden="true"></span>파란색 = <span class="pm">PocketPM</span>이 쓰이는 곳</p>
+
+  <div class="summary" aria-label="요약">
+    <div><b>3</b>만든 것</div>
+    <div><b>3</b>공개 중</div>
+    <div><b>2</b>진단 페이지</div>
+    <div><b>1</b>매뉴얼</div>
+  </div>
+
+  <div class="flow" aria-label="이어지는 흐름">
+    <span>① AI 팀 짜기</span><i>→</i>
+    <span>② 자동화 지도 그리기</span><i>→</i>
+    <span>③ 대시보드 만들기</span>
+  </div>
+
+  <div class="list">
+
+    <article>
+      <div class="num" aria-hidden="true">1</div>
+      <div class="top">
+        <h2>AI 팀 진단</h2>
+        <span class="status">공개 중 · 상시</span>
+        <span class="date">2026-12-23~25 공개</span>
+      </div>
+      <p class="desc">질문 <b>네 개</b>에 답하면 내 <b>AI 팀 구성</b>이 짜이고, 그대로 붙여 넣는 <b>주입 프롬프트</b>까지 나옵니다. 크리스마스 선물로 시작해 <b>12월 27일 상시 페이지로 전환</b>했고, 선물 기간에 신규 사용자 4명이 들어왔습니다.</p>
+      <div class="chips"><span>질문 4개</span><i>→</i><span>AI 팀 구성</span><i>→</i><span>주입 프롬프트 복사</span><i>→</i><span class="pm-chip">PocketPM으로 맥락 잇기</span></div>
+      <dl>
+        <div class="row"><dt>만든 날짜</dt><dd>2026-12-23~25 크리스마스 선물로 공개<br><span class="muted">12-27 크리스마스 문구 빼고 상시 전환</span></dd></div>
+        <div class="row"><dt>상태</dt><dd>공개 중 · 주소 아는 누구나 접속<br><span class="muted">인스타 댓글 ‘팀’ → DMpop으로 직접 링크 DM</span></dd></div>
+        <div class="row"><dt>측정</dt><dd>GoatCounter 방문 집계<br><span class="muted"><span class="pm">PocketPM</span> 이동·예약 버튼 클릭 이벤트 포함</span></dd></div>
+        <div class="row"><dt>연결</dt><dd>예약 폼(Tally) · 인스타 프로필 첫 링크<br><span class="muted">릴스 시리즈로 재활용 예정 (8역할, 주 2회 4주)</span></dd></div>
+      </dl>
+      <div class="next"><b>다음 확인 ·</b> 공유 카드와 공유 문구에 남은 ‘12/25까지’·크리스마스 문구를 뺄지 결정하기 (빼는 안은 이미 만들어 둠)</div>
+      <div class="actions">
+        <a class="open" href="https://hyojin-chat.github.io/pocketpm/jindan/" target="_blank" rel="noopener">페이지 열기 ↗</a>
+        <button class="copy" type="button" data-copy="https://hyojin-chat.github.io/pocketpm/jindan/">링크 복사</button>
+        <span class="url">hyojin-chat.github.io/pocketpm/jindan/</span>
+      </div>
+    </article>
+
+    <article>
+      <div class="num" aria-hidden="true">2</div>
+      <div class="top">
+        <h2>2027 자동화 지도</h2>
+        <span class="status">공개 중</span>
+        <span class="date">2026-12-26 공개</span>
+      </div>
+      <p class="desc">바 <b>세 개</b>(무엇을 · 어디까지 · 금액대)를 움직이면 금액대에 맞는 <b>도구 조합</b>이 나옵니다. 모든 조합에 <b class="pm">PocketPM이 굵은 파란색</b>으로 들어가고, 옆에는 <b>종이 위의 AI</b> 모임 신청이 붙어 있습니다.</p>
+      <div class="chips"><span>바 3개</span><i>→</i><span>도구 조합</span><i>→</i><span class="pm-chip">PocketPM</span><i>+</i><span>종이 위의 AI 모임 신청</span></div>
+      <dl>
+        <div class="row"><dt>만든 날짜</dt><dd>2026-12-26 공개<br><span class="muted">12-27 ‘제한 없음’ 단계 보강 · 자동 DM 링크 UAT 통과 (100조합)</span></dd></div>
+        <div class="row"><dt>상태</dt><dd>공개 중 · 12-29 연말 홍보 진행<br><span class="muted">오픈채팅·긱뉴스·OKKY, 장소별 링크 분리</span></dd></div>
+        <div class="row"><dt>측정</dt><dd>GoatCounter 방문 집계<br><span class="muted">utm_source를 장소별로 나눠 어느 곳에서 왔는지 확인</span></dd></div>
+        <div class="row"><dt>연결</dt><dd>종이 위의 AI 첫 모임 신청(Tally)<br><span class="muted">2027-01-06 수요일 19:30–20:30 · 무료</span></dd></div>
+      </dl>
+      <div class="next"><b>다음 확인 ·</b> ReplyRush와 인스타 연결이 끊긴 것(12-28 확인) 다시 연결하고 자동 DM 재테스트하기</div>
+      <div class="actions">
+        <a class="open" href="https://hyojin-chat.github.io/pocketpm/automation/" target="_blank" rel="noopener">페이지 열기 ↗</a>
+        <button class="copy" type="button" data-copy="https://hyojin-chat.github.io/pocketpm/automation/">링크 복사</button>
+        <span class="url">hyojin-chat.github.io/pocketpm/automation/</span>
+      </div>
+    </article>
+
+    <article>
+      <div class="num" aria-hidden="true">3</div>
+      <div class="top">
+        <h2>대시보드 매뉴얼</h2>
+        <span class="status">공개 중 · 오늘</span>
+        <span class="date">2026-12-30 공개</span>
+      </div>
+      <p class="desc"><b class="pm">PocketPM</b>에 쌓인 대화를 <b>Antigravity + GBrain</b>에 연결해 내 <b>대시보드</b>를 만드는 법을, 그림 많이 넣어 단계별로 정리한 매뉴얼입니다. 맨 위에 대시보드 샘플을 목표처럼 먼저 보여줍니다.</p>
+      <div class="chips"><span class="pm-chip">PocketPM 파일 쌓기</span><i>→</i><span>Antigravity + GBrain 연결</span><i>→</i><span>대시보드 주문</span></div>
+      <dl>
+        <div class="row"><dt>만든 날짜</dt><dd>2026-12-30 오늘 공개<br><span class="muted">대시보드 샘플 → 매뉴얼 → 웹사이트 순서로 완성</span></dd></div>
+        <div class="row"><dt>상태</dt><dd>공개 중 · <span class="pm">PocketPM</span>만 파란색<br><span class="muted">실제 <span class="pm">PocketPM</span> 랜딩 연결, 대외용 풀네임 표기</span></dd></div>
+        <div class="row"><dt>측정</dt><dd>GoatCounter 방문·클릭 집계<br><span class="muted">UAT 포함해 측정 달아 둠</span></dd></div>
+        <div class="row"><dt>연결</dt><dd><span class="pm">PocketPM</span> 랜딩으로 이동<br><span class="muted">대부분은 <span class="pm">PocketPM</span>만으로 충분하다는 안내 포함</span></dd></div>
+      </dl>
+      <div class="next"><b>다음 확인 ·</b> 링크 공유 후 방문·클릭 수치 보고, 매뉴얼 따라 대시보드 만든 사람 반응 확인하기</div>
+      <div class="actions">
+        <a class="open" href="https://hyojin-chat.github.io/pocketpm/manual/" target="_blank" rel="noopener">페이지 열기 ↗</a>
+        <button class="copy" type="button" data-copy="https://hyojin-chat.github.io/pocketpm/manual/">링크 복사</button>
+        <span class="url">hyojin-chat.github.io/pocketpm/manual/</span>
+      </div>
+    </article>
+
+  </div>
+
+  <footer>
+    <h2>세 개를 관통하는 것</h2>
+    <p>팀을 짜고(①), 자동화 지도를 그리고(②), 대시보드까지 만드는(③) 흐름의 가운데에 늘 <span class="pm">PocketPM</span>이 파란색으로 있습니다. 흩어진 대화를 프로젝트로 묶는 일이 세 페이지 모두의 출발점입니다.</p>
+    <a href="https://hyojin-chat.github.io/pocketpm/" target="_blank" rel="noopener">PocketPM 랜딩 열기 ↗</a>
+  </footer>
+
+  <p class="stamp">기준: 2026-12-30 · 새것을 만들면 이 페이지에 한 칸씩 추가해 트래킹합니다.</p>
+</main>
+<script>
+  document.querySelectorAll("[data-copy]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var url = btn.getAttribute("data-copy");
+      var done = function () {
+        var old = btn.textContent;
+        btn.textContent = "복사했어요 ✓";
+        setTimeout(function () { btn.textContent = old; }, 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(done, function () { fallback(); });
+      } else { fallback(); }
+      function fallback() {
+        var ta = document.createElement("textarea");
+        ta.value = url; ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand("copy"); done(); } catch (e) { btn.textContent = url; }
+        document.body.removeChild(ta);
+      }
+    });
+  });
+</script>
+</body>
+</html>
